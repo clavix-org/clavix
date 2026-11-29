@@ -50,8 +50,10 @@ const SSH_AGENT_CONFIRM_DEFAULT: SshAgentConfirm = "never";
 
 /** "Ask the phone too" for SSH-agent confirmations. Off by default; the
  *  delay is how long the dialog is up alone before the paired phone is
- *  asked too (0 = both at once). Mirrors the Rust `PhoneApprovalOptions`. */
-const PHONE_APPROVAL_DEFAULT: PhoneApprovalOptions = { enabled: false, delayS: 0 };
+ *  asked too (0 = both at once). 10 s by default, so a prompt answered
+ *  at the desk never buzzes the phone. Mirrors the Rust
+ *  `PhoneApprovalOptions`. */
+const PHONE_APPROVAL_DEFAULT: PhoneApprovalOptions = { enabled: false, delayS: 10 };
 const PHONE_APPROVAL_MAX_DELAY_S = 60;
 
 function parsePhoneApproval(raw: string | null): PhoneApprovalOptions {
@@ -62,7 +64,9 @@ function parsePhoneApproval(raw: string | null): PhoneApprovalOptions {
     const enabled = v.enabled === true;
     const d = Number(v.delayS);
     const delayS =
-      Number.isInteger(d) && d >= 0 ? Math.min(d, PHONE_APPROVAL_MAX_DELAY_S) : 0;
+      Number.isInteger(d) && d >= 0
+        ? Math.min(d, PHONE_APPROVAL_MAX_DELAY_S)
+        : PHONE_APPROVAL_DEFAULT.delayS;
     return { enabled, delayS };
   } catch {
     return { ...PHONE_APPROVAL_DEFAULT };
