@@ -12,6 +12,9 @@ their identity, so the publisher that Windows displays is
 "Open Source Developer" followed by the name of the maintainer who holds
 the certificate, not "Clavix".
 
+The certificate is held by Jériel Belaïch, who created Clavix and
+maintains this repository.
+
 ## What gets signed
 
 Only the Windows release bundles that the
@@ -60,7 +63,7 @@ requests from forks.
 | Role | Members |
 | --- | --- |
 | Committers and reviewers | [Upellift99](https://github.com/Upellift99) |
-| Certificate holder | [Upellift99](https://github.com/Upellift99) |
+| Certificate holder | Jériel Belaïch ([Upellift99](https://github.com/Upellift99)) |
 
 - **Committers** may push to this repository. Every change to `master`
   goes through a pull request and the required CI checks.
