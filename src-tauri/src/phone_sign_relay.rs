@@ -144,7 +144,7 @@ pub fn describe(e: SignError) -> String {
 
 impl PhoneSigner for RelayPhoneSigner {
     fn sign(&self, req: SignRequest) -> PhoneSignFuture {
-        let hints = crate::commands::ssh::phone_hints(&req.hops);
+        let hints = crate::commands::ssh::phone_hints(&req);
         let signature = self.requester.sign(&to_request(req, hints));
         Box::pin(async move {
             let outcome = signature.await;

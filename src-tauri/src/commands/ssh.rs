@@ -331,14 +331,98 @@ fn machine_label() -> String {
         .unwrap_or_else(|| "Clavix desktop".into())
 }
 
-/// Host key fingerprint → `known_hosts` names, for the phone's hints.
-pub(crate) fn phone_hints(
+/// The command line of the process asking for a signature, for guessing
+/// which host it is connecting to. Linux-only via `/proc`; empty when it
+/// cannot be read. Like the process name, it is whatever the process
+/// chose to show.
+#[cfg(phone_approval)]
+fn caller_args(pid: Option<u32>) -> Vec<String> {
+    #[cfg(target_os = "linux")]
+    {
+        pid.and_then(|pid| std::fs::read(format!("/proc/{pid}/cmdline")).ok())
+            .map(|raw| {
+                raw.split(|b| *b == 0)
+                    .map(|arg| String::from_utf8_lossy(arg).into_owned())
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = pid;
+        Vec::new()
+    }
+}
+
+/// A name for `key_blob` when `known_hosts` has no plain-text entry for
+/// it: a hashed entry (`HashKnownHosts yes`, the default on Debian) is
+/// named from what the caller was asked to reach, when that hashes to
+/// the entry; failing that, the destination typed on an `ssh` command
+/// line, when the request has a single host. Same rules as
+/// `clavix-agent`, from the shared library.
+#[cfg(phone_approval)]
+fn guessed_host_name(
+    known_hosts: &str,
+    key_blob: &[u8],
+    args: &[String],
+    sole_hop: bool,
+) -> Option<String> {
+    let name = clavix_approve_core::hosts::suggested_name(known_hosts, key_blob, args, sole_hop)?;
+    // Taken from a command line: display text, capped like the rest.
+    let name: String = name.chars().filter(|c| !c.is_control()).take(64).collect();
+    (!name.is_empty()).then_some(name)
+}
+
+#[cfg(not(phone_approval))]
+fn guessed_host_name(_: &str, _: &[u8], _: &[String], _: bool) -> Option<String> {
+    None
+}
+
+/// Host key fingerprint → host name, for the phone's hints.
+///
+/// The plain-text `known_hosts` names when there are some, else a name
+/// worked out from the caller's command line (see `guessed_host_name`).
+/// The desktop dialog keeps to the former; the phone shows every hint as
+/// unverified, so it can take the guess too rather than "unknown host".
+fn phone_hints_from(
     hops: &[ssh_agent::HostHop],
+    known_hosts: &str,
+    args: &[String],
 ) -> std::collections::BTreeMap<String, String> {
-    confirm_hops(hops)
-        .into_iter()
-        .filter_map(|h| h.host.map(|name| (h.fingerprint, name)))
+    let sole_hop = hops.len() == 1;
+    hops.iter()
+        .filter_map(|h| {
+            known_host_names(&h.key_blob, known_hosts)
+                .or_else(|| guessed_host_name(known_hosts, &h.key_blob, args, sole_hop))
+                .map(|name| (h.fingerprint.clone(), name))
+        })
         .collect()
+}
+
+/// Hints for the phone about the hosts of `req`, read from the user's
+/// `known_hosts` files and the command line of the calling process.
+pub(crate) fn phone_hints(req: &SignRequest) -> std::collections::BTreeMap<String, String> {
+    if req.hops.is_empty() {
+        return Default::default();
+    }
+    #[cfg(phone_approval)]
+    let args = caller_args(req.caller.as_ref().map(|c| c.pid));
+    #[cfg(not(phone_approval))]
+    let args = Vec::new();
+    let hints = phone_hints_from(&req.hops, &read_known_hosts(), &args);
+    if hints.len() < req.hops.len() {
+        let why = if req.caller.is_none() {
+            "caller unknown"
+        } else if args.is_empty() {
+            "caller's command line unreadable"
+        } else if req.hops.len() > 1 {
+            "not in known_hosts, and reached through a forwarded agent"
+        } else {
+            "not in known_hosts, and the caller is not a plain ssh command"
+        };
+        eprintln!("[clavix agent] no name to suggest to the phone for a host key: {why}");
+    }
+    hints
 }
 
 /// Confirm one signature: the dialog alone, or the dialog raced against
@@ -360,8 +444,7 @@ async fn confirm_signature(app: AppHandle, req: SignRequest) -> bool {
         }
         return approved;
     }
-    let approval =
-        ApprovalRequest::from_sign_request(&req, machine_label(), phone_hints(&req.hops));
+    let approval = ApprovalRequest::from_sign_request(&req, machine_label(), phone_hints(&req));
     let dialog = DialogPrompt { app, id, req };
     let probe: LockProbe = Arc::new(|| Box::pin(crate::screen_lock::probe()));
     let verdict = phone_approval::race(
@@ -1132,6 +1215,87 @@ mod known_hosts_tests {
             known_host_names(key, &text).as_deref(),
             Some("evil[31mhost")
         );
+    }
+}
+
+#[cfg(all(test, phone_approval))]
+mod phone_hints_tests {
+    use super::phone_hints_from;
+    use crate::ssh_agent::HostHop;
+    use base64::Engine as _;
+    use hmac::{Hmac, Mac};
+
+    fn b64(b: &[u8]) -> String {
+        base64::engine::general_purpose::STANDARD.encode(b)
+    }
+
+    fn hop(key: &[u8], forwarded: bool) -> HostHop {
+        HostHop {
+            key_blob: key.to_vec(),
+            fingerprint: format!("SHA256:{}", b64(key)),
+            forwarded,
+            session_id: Vec::new(),
+            signature: Vec::new(),
+        }
+    }
+
+    /// A `HashKnownHosts yes` line for `name`.
+    fn hashed(name: &str, key: &[u8]) -> String {
+        let salt = b"0123456789abcdefghij";
+        let mut mac = Hmac::<sha1::Sha1>::new_from_slice(salt).unwrap();
+        mac.update(name.as_bytes());
+        let hash = mac.finalize().into_bytes();
+        format!("|1|{}|{} ssh-ed25519 {}\n", b64(salt), b64(&hash), b64(key))
+    }
+
+    fn args(line: &str) -> Vec<String> {
+        line.split(' ').map(str::to_string).collect()
+    }
+
+    #[test]
+    fn plain_entries_keep_all_their_names() {
+        let key = b"host-key";
+        let text = format!("web1.example,10.0.0.1 ssh-ed25519 {}\n", b64(key));
+        let hints = phone_hints_from(&[hop(key, false)], &text, &args("ssh other.example"));
+        assert_eq!(
+            hints.get(&hop(key, false).fingerprint).map(String::as_str),
+            Some("web1.example, 10.0.0.1")
+        );
+    }
+
+    // The Debian default: the entry cannot be read back, but the host
+    // the caller was asked to reach hashes to it.
+    #[test]
+    fn a_hashed_entry_is_named_from_the_callers_command_line() {
+        let key = b"host-key";
+        let text = hashed("web1.example", key);
+        let hops = [hop(key, false)];
+        let hints = phone_hints_from(&hops, &text, &args("ssh -A admin@web1.example uptime"));
+        assert_eq!(
+            hints.get(&hops[0].fingerprint).map(String::as_str),
+            Some("web1.example")
+        );
+        // Without the command line there is nothing to try.
+        assert!(phone_hints_from(&hops, &text, &[]).is_empty());
+        // A command line naming another host proves nothing about a
+        // second hop: no destination fallback there.
+        let two = [hop(b"jump-key", true), hop(key, false)];
+        assert!(phone_hints_from(&two, &text, &args("ssh -A jump.example")).is_empty());
+    }
+
+    // An alias from ~/.ssh/config hashes to nothing; with a single host
+    // it is still what the user typed for this very connection.
+    #[test]
+    fn the_typed_ssh_destination_names_a_sole_unknown_host() {
+        let key = b"host-key";
+        let hops = [hop(key, false)];
+        let hints = phone_hints_from(&hops, "", &args("/usr/bin/ssh -p 2222 prod-db"));
+        assert_eq!(
+            hints.get(&hops[0].fingerprint).map(String::as_str),
+            Some("prod-db:2222")
+        );
+        // Not an ssh command line: no guess.
+        assert!(phone_hints_from(&hops, "", &args("git fetch origin")).is_empty());
     }
 }
 

@@ -909,7 +909,7 @@ dependencies = [
 [[package]]
 name = "clavix-approve-core"
 version = "0.1.0"
-source = "git+https://github.com/clavix-org/clavix-approve?rev=3d1321a#3d1321adc163c062d8bb929498958bb09b14c114"
+source = "git+https://github.com/clavix-org/clavix-approve?rev=600802c#600802ceeb9386d64a3f612a51b740afe70e6959"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -920,6 +920,7 @@ dependencies = [
  "reqwest 0.12.28",
  "serde",
  "serde_json",
+ "sha1",
  "sha2 0.10.9",
  "signature",
  "ssh-key",
