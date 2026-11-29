@@ -355,3 +355,39 @@ describe("locale", () => {
     expect(bootstrapWithSystemLanguage("de-DE").currentLocale).toBe("en");
   });
 });
+
+describe("phoneApproval", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  // Off, and with a head start for the dialog: a prompt answered at the
+  // desk within those seconds never reaches the phone.
+  it("defaults to off with a 10 s delay", () => {
+    const prefs = new PrefsController();
+    prefs.bootstrap();
+    expect(prefs.phoneApproval).toEqual({ enabled: false, delayS: 10 });
+  });
+
+  // 0 ("ask both at once") is a choice the user can make, and one that
+  // installs from before the default changed have stored: it must not be
+  // read back as the default.
+  it("keeps an explicit 0 s delay across a reload", () => {
+    const a = new PrefsController();
+    a.setPhoneApproval({ enabled: true, delayS: 0 });
+
+    const b = new PrefsController();
+    b.bootstrap();
+    expect(b.phoneApproval).toEqual({ enabled: true, delayS: 0 });
+  });
+
+  it.each(['{"enabled":true}', '{"enabled":true,"delayS":-3}', '{"enabled":true,"delayS":"x"}'])(
+    "falls back to the default delay for %j",
+    (saved) => {
+      localStorage.setItem("clavix.phoneApproval", saved);
+      const prefs = new PrefsController();
+      prefs.bootstrap();
+      expect(prefs.phoneApproval).toEqual({ enabled: true, delayS: 10 });
+    },
+  );
+});
