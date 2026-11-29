@@ -909,7 +909,7 @@ dependencies = [
 [[package]]
 name = "clavix-approve-core"
 version = "0.1.0"
-source = "git+https://github.com/clavix-org/clavix-approve?rev=600802c#600802ceeb9386d64a3f612a51b740afe70e6959"
+source = "git+https://github.com/clavix-org/clavix-approve?rev=f772e42#f772e4217b0c4e401db70378504f50c9bf3cb674"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
