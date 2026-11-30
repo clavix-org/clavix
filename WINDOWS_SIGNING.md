@@ -11,11 +11,9 @@ holds the two secrets below. This page explains how a maintainer gets
 them. The public rules that apply to signing are in
 [CODE_SIGNING.md](CODE_SIGNING.md).
 
-> **Partly proven.** With the real certificate, signing an installer with
-> `ssign` (a code from the app, then the seed alone) and signing the MSI
-> with `osslsigncode` and the PKCS#11 module have been checked by hand.
-> The release workflow itself has not run yet; expect to adjust it on the
-> first release.
+> **Proven on v0.39.1**, the first signed release: both installers, the
+> `clavix.exe` inside each of them and the uninstaller carry a valid,
+> timestamped signature.
 
 ## How it works
 
@@ -36,7 +34,11 @@ it.
   only handles `.exe` and `.dll` files.
 
 Both jobs check the signatures before anything is attached to the
-release.
+release. The Windows job checks the files inside the installers, not
+`target/release/clavix.exe`: Tauri signs and packs a copy patched for
+each bundle, then puts the unsigned build back. The MSI job runs on
+Ubuntu 26.04 because `osslsigncode` crashes with this module on 24.04's
+packages.
 
 ## 1. Buy and activate the certificate
 

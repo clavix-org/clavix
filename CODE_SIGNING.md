@@ -1,9 +1,9 @@
 # Code signing policy
 
-> **Status:** the Windows certificate is being obtained. Until the first
-> signed release, Windows release binaries are **not** signed and
-> SmartScreen warns on first launch. This page describes the policy that
-> will apply from that release onward.
+> **Status:** Windows releases are signed from v0.39.1 onward. Earlier
+> Windows binaries are **not** signed. SmartScreen builds its reputation
+> per certificate, so it may still warn on first launch for a while; the
+> warning now names the publisher instead of "Unknown publisher".
 
 Windows releases are signed with a
 [Certum Open Source Code Signing](https://shop.certum.eu/open-source-code-signing-on-simplysign.html)

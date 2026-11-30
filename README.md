@@ -603,9 +603,10 @@ clavix/
   `gh attestation verify <file> --repo clavix-org/clavix`. It proves
   where the binary came from, not that the code is free of bugs, and it
   is not OS code signing. macOS builds are also signed with a Developer ID
-  and notarized by Apple, so Gatekeeper opens them without a warning;
-  Windows SmartScreen still warns on first launch. Windows signing with a
-  Certum open source certificate is in progress, see the
+  and notarized by Apple, so Gatekeeper opens them without a warning.
+  Windows builds are signed with a Certum open source certificate from
+  v0.39.1 onward; SmartScreen may still warn on first launch while the
+  certificate builds its reputation, see the
   [code signing policy](CODE_SIGNING.md). Maintainers set up the macOS
   signing secrets with [MACOS_SIGNING.md](MACOS_SIGNING.md) and the
   Windows ones with [WINDOWS_SIGNING.md](WINDOWS_SIGNING.md).
