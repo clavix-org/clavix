@@ -434,11 +434,17 @@ jobs:
   # than more steps on the Windows runner. The steps are skipped when the
   # Certum secrets are not set (forks), where tauri-action has already
   # published an unsigned MSI.
+  #
+  # Ubuntu 26.04, not 24.04 like the other jobs: with 24.04's packages
+  # (osslsigncode 2.8, libp11 0.4.12) osslsigncode segfaults inside the
+  # PKCS#11 engine as soon as it signs with this module, for an MSI and a PE
+  # file alike. The same command succeeds with 26.04's (2.13, 0.4.18) and
+  # Debian 13's (2.9, 0.4.13).
   sign-msi:
     name: Sign the Windows MSI
     needs: build
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - name: Check for the Certum signing secrets

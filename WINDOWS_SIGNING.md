@@ -11,9 +11,11 @@ holds the two secrets below. This page explains how a maintainer gets
 them. The public rules that apply to signing are in
 [CODE_SIGNING.md](CODE_SIGNING.md).
 
-> **Not run yet.** These steps were written before the certificate
-> existed. Step 3 is the first real test; expect to adjust the workflow
-> on the first release.
+> **Partly proven.** With the real certificate, signing an installer with
+> `ssign` (a code from the app, then the seed alone) and signing the MSI
+> with `osslsigncode` and the PKCS#11 module have been checked by hand.
+> The release workflow itself has not run yet; expect to adjust it on the
+> first release.
 
 ## How it works
 
