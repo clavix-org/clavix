@@ -5,6 +5,13 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.39.1](https://github.com/clavix-org/clavix/compare/v0.39.0...v0.39.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **release:** sign the MSI on Ubuntu 26.04 ([#570](https://github.com/clavix-org/clavix/issues/570)) ([c954984](https://github.com/clavix-org/clavix/commit/c9549840f41f2516bbc0d8a68c132eecced05f00))
+
 ## [0.39.0](https://github.com/clavix-org/clavix/compare/v0.38.0...v0.39.0) (2026-11-29)
 
 
