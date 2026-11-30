@@ -148,10 +148,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/plugin-message-format/-/plugin-message-format-4.6.0.tgz",
-    "sha512": "0cad8666fca90f280b7219d46852bf45d0889b66da8919507ed3a27ac18d283b6336a8a8a961e79eed3383a34a365a37903e36879c6544291eef3123045cd9ae",
+    "url": "https://registry.npmjs.org/@inlang/plugin-message-format/-/plugin-message-format-4.6.2.tgz",
+    "sha512": "77dd69e300a1c170f81e97831874e11134dc5b91d908b489882da2d3c4aed404217edbc4297d00622507466e40e7fccb547e9ceae968f4e88d309ae9a1ce9f06",
     "dest": "npm-registry/@inlang/plugin-message-format/-",
-    "dest-filename": "plugin-message-format-4.6.0.tgz"
+    "dest-filename": "plugin-message-format-4.6.2.tgz"
   },
   {
     "type": "file",
@@ -166,6 +166,13 @@
     "sha512": "0a66aabe7df8c2cc62176ef7d7c670dab83ed35ec71cd256579307f2b7f254a540359369ce5cedc7345b1627a713f80048c2c3f2896e6071e89486ffa7a120af",
     "dest": "npm-registry/@inlang/sdk/-",
     "dest-filename": "sdk-4.2.0.tgz"
+  },
+  {
+    "type": "file",
+    "url": "https://registry.npmjs.org/@inlang/sdk/-/sdk-4.3.0.tgz",
+    "sha512": "64f5fd9ea7b1f43825bcc3bd511a58e84b69c335244de02b1d92dc1f1d3784efafea3b103ceb4a81f922da76e0284cac7e1255332d090ce0226b1f733d9b85e3",
+    "dest": "npm-registry/@inlang/sdk/-",
+    "dest-filename": "sdk-4.3.0.tgz"
   },
   {
     "type": "file",
@@ -3628,7 +3635,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.6.0\"}, \"name\": \"@inlang/plugin-message-format\", \"time\": {\"4.6.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.6.0\": {\"dist\": {\"integrity\": \"sha512-DK2GZvypDygLchnUaFK/RdCIm2baiRlQftOiesGNKDtjNqioqWHnnu0zg6NKNlo3kD42h5xlRCke7zEjBFzZrg==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/plugin-message-format/-/plugin-message-format-4.6.0.tgz\"}, \"name\": \"@inlang/plugin-message-format\", \"version\": \"4.6.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.6.2\"}, \"name\": \"@inlang/plugin-message-format\", \"time\": {\"4.6.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.6.2\": {\"dist\": {\"integrity\": \"sha512-d91p4wChwXD4HpeDGHThETTcW5HZCLSJiC2i08Su1AQhftvEKX0AYiUHRm5A5/zLVH6c6ulo9OiNMJrpoc6fBg==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/plugin-message-format/-/plugin-message-format-4.6.2.tgz\"}, \"name\": \"@inlang/plugin-message-format\", \"version\": \"4.6.2\"}}}",
     "dest": "npm-registry/@inlang/plugin-message-format",
     "dest-filename": "packument.json"
   },
@@ -3640,7 +3647,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.2.0\"}, \"name\": \"@inlang/sdk\", \"time\": {\"4.2.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.2.0\": {\"dist\": {\"integrity\": \"sha512-Cmaqvn34wsxiF27318Zw2rg+017HHNJWV5MH8rfyVKVANZNpzlztxzRbFienE/gASMLD8oluYHHolIb/p6Egrw==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.2.0.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.2.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.2.0\"}, \"name\": \"@inlang/sdk\", \"time\": {\"4.2.0\": \"2000-01-01T00:00:00.000Z\", \"4.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.2.0\": {\"dist\": {\"integrity\": \"sha512-Cmaqvn34wsxiF27318Zw2rg+017HHNJWV5MH8rfyVKVANZNpzlztxzRbFienE/gASMLD8oluYHHolIb/p6Egrw==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.2.0.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.2.0\"}, \"4.3.0\": {\"dist\": {\"integrity\": \"sha512-ZPX9nqex9DglvMO9URpY6EtpwzUkTeArHZLcHx03hO+v6jsQPOtKgfki2nbgKEysfhJVMy0JDOAiax9zPZuF4w==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.3.0.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.3.0\"}}}",
     "dest": "npm-registry/@inlang/sdk",
     "dest-filename": "packument.json"
   },
