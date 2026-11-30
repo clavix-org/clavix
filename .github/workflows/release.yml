@@ -308,30 +308,65 @@ jobs:
       # Checks what a user's Windows will check, so a sign command that
       # Tauri never called (or that signed with something untrusted) fails
       # the release job instead of reaching users as a SmartScreen warning.
-      # The clavix.exe checked here is the one Tauri signed in place and
-      # then packed into both installers.
+      #
+      # The binaries are checked where users get them, inside the installers.
+      # target/release/clavix.exe proves nothing: for each bundle Tauri
+      # patches the bundle type into it, signs and packs that copy, then puts
+      # the unpatched, unsigned build back (v0.39.1 failed on exactly that,
+      # with every packed file correctly signed). The MSI itself is still
+      # unsigned here; the "Sign the Windows MSI" job signs and checks it.
       - name: Verify the Windows signatures
         if: steps.windows-signing.outputs.enabled == 'true'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $release = 'src-tauri/target/release'
-          $files = @(Get-Item "$release/clavix.exe") + @(Get-ChildItem "$release/bundle/nsis/*-setup.exe")
-          if ($files.Count -ne 2) {
-            Write-Host "::error::Expected clavix.exe and one -setup.exe, found $($files.Count) file(s)."
+          $bundle = 'src-tauri/target/release/bundle'
+          $setup = @(Get-ChildItem "$bundle/nsis/*-setup.exe")
+          $msi = @(Get-ChildItem "$bundle/msi/*.msi")
+          if ($setup.Count -ne 1 -or $msi.Count -ne 1) {
+            Write-Host "::error::Expected one -setup.exe and one .msi, found $($setup.Count) and $($msi.Count)."
             exit 1
           }
-          foreach ($f in $files) {
-            $sig = Get-AuthenticodeSignature -LiteralPath $f.FullName
+
+          $work = Join-Path $env:RUNNER_TEMP 'signature-check'
+          foreach ($pair in @(@('nsis', $setup[0].FullName), @('msi', $msi[0].FullName))) {
+            7z x -y "-o$work/$($pair[0])" $pair[1] | Out-Null
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "::error::7z could not unpack $($pair[1])."
+              exit 1
+            }
+          }
+          # An MSI stores its files under their File table key, without an
+          # extension: the application is the one large file in there.
+          $packed = @(Get-ChildItem "$work/msi" -File -Recurse | Where-Object { $_.Length -gt 10MB })
+          if ($packed.Count -ne 1) {
+            Write-Host "::error::Expected one application binary in the MSI, found $($packed.Count)."
+            exit 1
+          }
+          Copy-Item -LiteralPath $packed[0].FullName -Destination "$work/msi-clavix.exe"
+
+          $files = [ordered]@{
+            'the NSIS installer'               = $setup[0].FullName
+            'clavix.exe in the NSIS installer' = "$work/nsis/clavix.exe"
+            'the NSIS uninstaller'             = "$work/nsis/uninstall.exe"
+            'clavix.exe in the MSI'            = "$work/msi-clavix.exe"
+          }
+          foreach ($name in $files.Keys) {
+            $path = $files[$name]
+            if (-not (Test-Path -LiteralPath $path)) {
+              Write-Host "::error::Cannot find ${name}: $path"
+              exit 1
+            }
+            $sig = Get-AuthenticodeSignature -LiteralPath $path
             if ($sig.Status -ne 'Valid') {
-              Write-Host "::error::$($f.Name) is not validly signed: $($sig.Status) $($sig.StatusMessage)"
+              Write-Host "::error::${name} is not validly signed: $($sig.Status) $($sig.StatusMessage)"
               exit 1
             }
             if (-not $sig.TimeStamperCertificate) {
-              Write-Host "::error::$($f.Name) carries no timestamp: its signature would die with the certificate."
+              Write-Host "::error::${name} carries no timestamp: its signature would die with the certificate."
               exit 1
             }
-            Write-Host "OK $($f.Name) -- $($sig.SignerCertificate.Subject)"
+            Write-Host "OK ${name} -- $($sig.SignerCertificate.Subject)"
           }
 
       # What tauri-action does on the other runners, for the NSIS installer
