@@ -645,6 +645,13 @@
   },
   {
     "type": "file",
+    "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+    "sha512": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482",
+    "dest": "npm-registry/@types/estree/-",
+    "dest-filename": "estree-1.0.11.tgz"
+  },
+  {
+    "type": "file",
     "url": "https://registry.npmjs.org/@types/istanbul-lib-coverage/-/istanbul-lib-coverage-2.0.6.tgz",
     "sha512": "d9017fb7f6ae5a6d25b32f17b4a54f1b5f6fdec48e42525efd81d981f8dbfca0411ce19257e276abf4baef5adcabdb9306b2c05e6669a8989a41b313fb3354d7",
     "dest": "npm-registry/@types/istanbul-lib-coverage/-",
@@ -736,10 +743,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@vitest/mocker/-/mocker-5.1.1.tgz",
-    "sha512": "6f63a04c1e3edc899621569f5ca6b3257c0b2b043150d9e2c7a6f7c54bd44cc87b4725e5aedce8c5f66bf1a133f7390738c012e0ae65bb74ef156a2255e55342",
+    "url": "https://registry.npmjs.org/@vitest/mocker/-/mocker-5.1.2.tgz",
+    "sha512": "50673def0508cb4262dbef46c731c42623a18b091aba4804ed561c50d9e3a57dec5a7c10f17a2098d5d7e16c8eba4c5880a6fc361d9715aeca21dd198e999585",
     "dest": "npm-registry/@vitest/mocker/-",
-    "dest-filename": "mocker-5.1.1.tgz"
+    "dest-filename": "mocker-5.1.2.tgz"
   },
   {
     "type": "file",
@@ -757,10 +764,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@vitest/spy/-/spy-5.1.1.tgz",
-    "sha512": "e8af02e9a9501b5fd873cfd9236da2252ec912cc4f755ceab6a0eafbfc4ce19d26195ca47a63158cb86a332feaebf207606de4283f21292c117a7fd977223dbd",
+    "url": "https://registry.npmjs.org/@vitest/spy/-/spy-5.1.2.tgz",
+    "sha512": "3d0974ff7fa9f46698ef5f8c1f2c0dea8c877cb8550c3e6471b9bba0d465740d85d04c4c5374bc450767a6d789f6014074ae4fe8a0a013a2ea0a9520cb9ecacc",
     "dest": "npm-registry/@vitest/spy/-",
-    "dest-filename": "spy-5.1.1.tgz"
+    "dest-filename": "spy-5.1.2.tgz"
   },
   {
     "type": "file",
@@ -2941,17 +2948,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/tinybench/-/tinybench-6.2.3.tgz",
-    "sha512": "025d350b62480673b60970803dba4097ab1488e647793846b4760d4dae75251c3d3f258e09dafef4e9e0d39478aa0fd2937f87eb8e44f28bf5876739f22b7237",
+    "url": "https://registry.npmjs.org/tinybench/-/tinybench-6.2.5.tgz",
+    "sha512": "6fff0644c76763872a91f08bc9a1694c622fd6ac1f8b7a13d2659a7a9c13fbee99fd9ad87a135f659d890ca54b28684da04912dc8201d442ed093d174b90ed38",
     "dest": "npm-registry/tinybench/-",
-    "dest-filename": "tinybench-6.2.3.tgz"
+    "dest-filename": "tinybench-6.2.5.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/tinyexec/-/tinyexec-1.3.1.tgz",
-    "sha512": "182bc1ddaa32b3de88b8314131c4c1e3a24e47a99d32d013a2ac225bc2655a1b288759a11e2ff19fdb2cfc383b379e791a227212ddaace81bf3470b033a87510",
+    "url": "https://registry.npmjs.org/tinyexec/-/tinyexec-1.4.0.tgz",
+    "sha512": "3d5ea521c250879eda15e243c31d7a24d1e6805461e7182ecda965ac35b5a9ef2702085882be4c2b3d8ae64ef013257fca06617672003fcf876526ab1cf042b2",
     "dest": "npm-registry/tinyexec/-",
-    "dest-filename": "tinyexec-1.3.1.tgz"
+    "dest-filename": "tinyexec-1.4.0.tgz"
   },
   {
     "type": "file",
@@ -3151,10 +3158,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/vitest/-/vitest-5.1.1.tgz",
-    "sha512": "b6b566cd414e4ab68265c237b9920c0f916a061e1ab45902fd7b893ff214eeab7241acb4142b3721afb4422436249c06c961bfc6b701a0935e976f8eee4119d2",
+    "url": "https://registry.npmjs.org/vitest/-/vitest-5.1.2.tgz",
+    "sha512": "5486b6c17576d3c5ab69751bcc7f9d414ac6705a4fb9a89103c1e58574bc47afeccbd7329f0e8e32a1a3f1f980947d61a2dee1b930ad594135e3e15d5d4dde2f",
     "dest": "npm-registry/vitest/-",
-    "dest-filename": "vitest-5.1.1.tgz"
+    "dest-filename": "vitest-5.1.2.tgz"
   },
   {
     "type": "file",
@@ -4246,7 +4253,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.0.10\"}, \"name\": \"@types/estree\", \"time\": {\"1.0.10\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.10\": {\"dist\": {\"integrity\": \"sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==\", \"tarball\": \"http://127.0.0.1:4873/@types/estree/-/estree-1.0.10.tgz\"}, \"name\": \"@types/estree\", \"version\": \"1.0.10\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.0.10\"}, \"name\": \"@types/estree\", \"time\": {\"1.0.10\": \"2000-01-01T00:00:00.000Z\", \"1.0.11\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.10\": {\"dist\": {\"integrity\": \"sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==\", \"tarball\": \"http://127.0.0.1:4873/@types/estree/-/estree-1.0.10.tgz\"}, \"name\": \"@types/estree\", \"version\": \"1.0.10\"}, \"1.0.11\": {\"dist\": {\"integrity\": \"sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==\", \"tarball\": \"http://127.0.0.1:4873/@types/estree/-/estree-1.0.11.tgz\"}, \"name\": \"@types/estree\", \"version\": \"1.0.11\"}}}",
     "dest": "npm-registry/@types/estree",
     "dest-filename": "packument.json"
   },
@@ -4324,7 +4331,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.1.1\"}, \"name\": \"@vitest/mocker\", \"time\": {\"5.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.1.1\": {\"dist\": {\"integrity\": \"sha512-b2OgTB4+3ImWIVafXKazJXwLKwQxUNnix6b3xUvUTMh7RyXlrtzoxfZr8aEz9zkHOMAS4K5lu3TvFWoiVeVTQg==\", \"tarball\": \"http://127.0.0.1:4873/@vitest/mocker/-/mocker-5.1.1.tgz\"}, \"name\": \"@vitest/mocker\", \"version\": \"5.1.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.1.2\"}, \"name\": \"@vitest/mocker\", \"time\": {\"5.1.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.1.2\": {\"dist\": {\"integrity\": \"sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==\", \"tarball\": \"http://127.0.0.1:4873/@vitest/mocker/-/mocker-5.1.2.tgz\"}, \"name\": \"@vitest/mocker\", \"version\": \"5.1.2\"}}}",
     "dest": "npm-registry/@vitest/mocker",
     "dest-filename": "packument.json"
   },
@@ -4342,7 +4349,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.1.1\"}, \"name\": \"@vitest/spy\", \"time\": {\"5.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.1.1\": {\"dist\": {\"integrity\": \"sha512-6K8C6alQG1/Yc8/ZI22iJS7JEsxPdVzqtqDq+/xM4Z0mGVykemMVjLhqMy/q6/IHYG3kKD8hKSwRen/ZdyI9vQ==\", \"tarball\": \"http://127.0.0.1:4873/@vitest/spy/-/spy-5.1.1.tgz\"}, \"name\": \"@vitest/spy\", \"version\": \"5.1.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.1.2\"}, \"name\": \"@vitest/spy\", \"time\": {\"5.1.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.1.2\": {\"dist\": {\"integrity\": \"sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==\", \"tarball\": \"http://127.0.0.1:4873/@vitest/spy/-/spy-5.1.2.tgz\"}, \"name\": \"@vitest/spy\", \"version\": \"5.1.2\"}}}",
     "dest": "npm-registry/@vitest/spy",
     "dest-filename": "packument.json"
   },
@@ -6058,13 +6065,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"6.2.3\"}, \"name\": \"tinybench\", \"time\": {\"6.2.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.2.3\": {\"dist\": {\"integrity\": \"sha512-Al01C2JIBnO2CXCAPbpAl6sUiOZHeThGtHYNTa51JRw9PyWOCdr+9Ong05R4qg/Sk3+H645E8ov1h2c58ityNw==\", \"tarball\": \"http://127.0.0.1:4873/tinybench/-/tinybench-6.2.3.tgz\"}, \"name\": \"tinybench\", \"version\": \"6.2.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"6.2.5\"}, \"name\": \"tinybench\", \"time\": {\"6.2.5\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.2.5\": {\"dist\": {\"integrity\": \"sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==\", \"tarball\": \"http://127.0.0.1:4873/tinybench/-/tinybench-6.2.5.tgz\"}, \"name\": \"tinybench\", \"version\": \"6.2.5\"}}}",
     "dest": "npm-registry/tinybench",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.1\"}, \"name\": \"tinyexec\", \"time\": {\"1.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.1\": {\"dist\": {\"integrity\": \"sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==\", \"tarball\": \"http://127.0.0.1:4873/tinyexec/-/tinyexec-1.3.1.tgz\"}, \"name\": \"tinyexec\", \"version\": \"1.3.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"tinyexec\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==\", \"tarball\": \"http://127.0.0.1:4873/tinyexec/-/tinyexec-1.4.0.tgz\"}, \"name\": \"tinyexec\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/tinyexec",
     "dest-filename": "packument.json"
   },
@@ -6208,7 +6215,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.1.1\"}, \"name\": \"vitest\", \"time\": {\"5.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.1.1\": {\"dist\": {\"integrity\": \"sha512-trVmzUFOSraCZcI3uZIMD5FqBh4atFkC/XuJP/IU7qtyQay0FCs3Ia+0QiQ2JJwGyWG/xrcBoJNel2+O7kEZ0g==\", \"tarball\": \"http://127.0.0.1:4873/vitest/-/vitest-5.1.1.tgz\"}, \"name\": \"vitest\", \"version\": \"5.1.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.1.2\"}, \"name\": \"vitest\", \"time\": {\"5.1.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.1.2\": {\"dist\": {\"integrity\": \"sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==\", \"tarball\": \"http://127.0.0.1:4873/vitest/-/vitest-5.1.2.tgz\"}, \"name\": \"vitest\", \"version\": \"5.1.2\"}}}",
     "dest": "npm-registry/vitest",
     "dest-filename": "packument.json"
   },
