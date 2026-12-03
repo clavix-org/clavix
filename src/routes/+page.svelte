@@ -38,7 +38,7 @@
   import { setupAutoSync } from "#lib/auto-sync.svelte.ts";
   import { formatError } from "#lib/format.ts";
   import { startSplitterDrag } from "#lib/splitter.ts";
-  import { isQuitShortcut, makeVaultKeyHandler } from "#lib/keyboard.ts";
+  import { isPageSelectAll, isQuitShortcut, makeVaultKeyHandler } from "#lib/keyboard.ts";
   import { findNode, folderPathFromKey, splitPath } from "#lib/tree.ts";
   import { isInlineEditable } from "#lib/detail.ts";
   import { openUrl } from "@tauri-apps/plugin-opener";
@@ -945,7 +945,9 @@
       api.quitApp().catch((err) => {
         console.warn("[clavix] quitApp failed:", err);
       });
+      return;
     }
+    if (isPageSelectAll(e)) e.preventDefault();
   }}
   onkeydown={(e) => {
     if (e.key === "Escape" && menuCipher) {

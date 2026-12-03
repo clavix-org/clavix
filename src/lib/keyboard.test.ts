@@ -6,7 +6,7 @@ vi.mock("@tauri-apps/plugin-opener", () => ({
 }));
 
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { focusedRowId, isQuitShortcut, makeVaultKeyHandler, type VaultKeyDeps } from "./keyboard";
+import { focusedRowId, isPageSelectAll, isQuitShortcut, makeVaultKeyHandler, type VaultKeyDeps } from "./keyboard";
 import type { CipherDetail, CipherSummary } from "./types";
 
 const LOGIN_ROW: CipherSummary = {
@@ -377,5 +377,32 @@ describe("isQuitShortcut", () => {
 
   it("ignores Ctrl+Alt+Q, which AltGr produces on some layouts", () => {
     expect(isQuitShortcut(key({ key: "q", ctrlKey: true, altKey: true }))).toBe(false);
+  });
+});
+
+describe("isPageSelectAll", () => {
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  it("matches Ctrl+A and Cmd+A outside a text field", () => {
+    expect(isPageSelectAll(ctrl("a"))).toBe(true);
+    expect(isPageSelectAll(new KeyboardEvent("keydown", { key: "A", metaKey: true }))).toBe(true);
+  });
+
+  it("leaves Ctrl+A to an input or textarea that has focus", () => {
+    for (const tag of ["input", "textarea"]) {
+      const field = document.createElement(tag);
+      document.body.appendChild(field);
+      field.focus();
+      expect(isPageSelectAll(ctrl("a"))).toBe(false);
+    }
+  });
+
+  it("ignores a plain a and Ctrl+Alt+A", () => {
+    expect(isPageSelectAll(new KeyboardEvent("keydown", { key: "a" }))).toBe(false);
+    expect(
+      isPageSelectAll(new KeyboardEvent("keydown", { key: "a", ctrlKey: true, altKey: true })),
+    ).toBe(false);
   });
 });

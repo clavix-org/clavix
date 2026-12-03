@@ -147,6 +147,25 @@ describe("CipherDetail notes", () => {
     expect(container.querySelector("p.notes")).toBeNull();
   });
 
+  it("copies the whole notes block through the reprompt gate", async () => {
+    const onCopy = vi.fn();
+    const { container, onReprompt } = mountNotes({ onCopy });
+    (container.querySelector(".notes-copy") as HTMLButtonElement).click();
+    await flush();
+    expect(onReprompt).toHaveBeenCalledTimes(1);
+    expect(onCopy).toHaveBeenCalledWith("Codes de secours : 1111-2222", "notes");
+    // Copying does not reveal them.
+    expect(container.querySelector(".notes-blurred")).not.toBeNull();
+  });
+
+  it("copies nothing when the reprompt is refused", async () => {
+    const onCopy = vi.fn();
+    const { container } = mountNotes({ onCopy, onReprompt: vi.fn().mockResolvedValue(false) });
+    (container.querySelector(".notes-copy") as HTMLButtonElement).click();
+    await flush();
+    expect(onCopy).not.toHaveBeenCalled();
+  });
+
   it("shows notes plainly when the preference is off", async () => {
     const { container } = mountNotes({ blurNotes: false });
     expect(container.querySelector(".notes-blurred")).toBeNull();

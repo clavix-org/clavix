@@ -169,6 +169,15 @@
     notesShown = true;
   }
 
+  /** Copy the whole notes block (an armored PGP key, recovery codes):
+      selecting a multi-line block by hand is error-prone. Same reprompt
+      gate as revealing them, and the clipboard is cleared like a secret. */
+  async function copyNotes() {
+    if (!detail.notes) return;
+    if (!(await passReprompt())) return;
+    await onCopy(detail.notes, "notes");
+  }
+
   /** Reveal-toggle a secret field: fetch it before showing. */
   async function toggleSecret(field: string, shown: boolean, set: (v: boolean) => void) {
     if (!shown) {
@@ -792,6 +801,15 @@
             <Icon name={hidden ? "eye" : "eye-off"} size={14} />
           </button>
         {/if}
+        <button
+          type="button"
+          class="icon-btn notes-copy"
+          title={m.notes_copy()}
+          aria-label={m.notes_copy()}
+          onclick={copyNotes}
+        >
+          <Icon name="copy" size={14} />
+        </button>
       </div>
       {#if hidden}
         <!-- The text stays out of the accessibility tree while blurred;

@@ -23,6 +23,20 @@ export function isQuitShortcut(event: KeyboardEvent): boolean {
   return (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "q";
 }
 
+/**
+ * Ctrl+A (Cmd+A) outside a text field. The WebView's default selects
+ * every label, button and heading on screen, which a native app never
+ * does; inside an input or textarea it keeps selecting that field.
+ */
+export function isPageSelectAll(event: KeyboardEvent): boolean {
+  return (
+    (event.ctrlKey || event.metaKey) &&
+    !event.altKey &&
+    event.key.toLowerCase() === "a" &&
+    !isTypingContext()
+  );
+}
+
 export type VaultKeyDeps = {
   isLoggedIn: () => boolean;
   getDetail: () => CipherDetail | null;
