@@ -30,6 +30,8 @@
         return m.clipboard_kind_command();
       case "sshSock":
         return m.clipboard_kind_ssh_sock();
+      case "notes":
+        return m.clipboard_kind_notes();
       case "field":
         return label ?? "";
     }

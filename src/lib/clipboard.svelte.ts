@@ -19,6 +19,7 @@ export type ClipboardKind =
   | "securityCode"
   | "command"
   | "sshSock"
+  | "notes"
   | "field";
 
 /** Toast tint, derived from the kind. */
@@ -30,6 +31,7 @@ export function clipboardVariant(kind: ClipboardKind): ClipboardVariant {
     case "privateKey":
     case "cardNumber":
     case "securityCode":
+    case "notes":
       return "password";
     case "username":
       return "username";
