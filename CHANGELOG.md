@@ -5,6 +5,15 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.39.2](https://github.com/clavix-org/clavix/compare/v0.39.1...v0.39.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** clear six npm advisories and the yanked pin-project-lite ([#576](https://github.com/clavix-org/clavix/issues/576)) ([d92109e](https://github.com/clavix-org/clavix/commit/d92109e182f9b13230cdd36b9b97b1d4fe43dcd3))
+* **release:** verify the Windows binaries inside the installers ([#572](https://github.com/clavix-org/clavix/issues/572)) ([680b5d1](https://github.com/clavix-org/clavix/commit/680b5d15d1b5b4789bbfe81e6402226ae58360c3))
+* **ui:** keep Ctrl+A in fields and add a copy button to notes ([#575](https://github.com/clavix-org/clavix/issues/575)) ([3c267c1](https://github.com/clavix-org/clavix/commit/3c267c1ec153398b1765f21720e3526cae37c059))
+
 ## [0.39.1](https://github.com/clavix-org/clavix/compare/v0.39.0...v0.39.1) (2026-11-30)
 
 
