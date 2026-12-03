@@ -5,6 +5,13 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.40.0](https://github.com/clavix-org/clavix/compare/v0.39.2...v0.40.0) (2026-12-03)
+
+
+### Features
+
+* **ui:** show when the next automatic sync is due ([#578](https://github.com/clavix-org/clavix/issues/578)) ([780abde](https://github.com/clavix-org/clavix/commit/780abde11c4aecde193b5770705788cab1bc0340))
+
 ## [0.39.2](https://github.com/clavix-org/clavix/compare/v0.39.1...v0.39.2) (2026-12-03)
 
 
