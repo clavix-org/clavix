@@ -28,7 +28,35 @@ export type AutoSyncConfig = {
   onSync: () => void;
 };
 
-export function setupAutoSync(cfg: AutoSyncConfig): void {
+export type AutoSyncHandle = {
+  /** Epoch ms the timer next fires at, or null when it is off (logged
+   *  out, or set to 0 minutes). The tick may still skip it, see canSync. */
+  readonly nextAt: number | null;
+};
+
+/**
+ * When the next automatic sync is due: a full window after the later of
+ * the last attempt (skipped ones included) and the last sync that landed.
+ */
+export function nextAutoSyncAt(
+  minutes: number,
+  lastAttemptAt: number | null,
+  lastSyncAt: number | null,
+): number | null {
+  if (minutes <= 0 || lastAttemptAt === null) return null;
+  return Math.max(lastAttemptAt, lastSyncAt ?? 0) + minutes * 60 * 1000;
+}
+
+export function setupAutoSync(cfg: AutoSyncConfig): AutoSyncHandle {
+  // State, not a local, so the toolbar's "next sync" tooltip follows a
+  // skipped tick (an open editor) as well as a sync that landed.
+  const timer = $state<{ lastAttemptAt: number | null }>({ lastAttemptAt: null });
+  const nextAt = $derived(
+    cfg.isLoggedIn()
+      ? nextAutoSyncAt(cfg.getMinutes(), timer.lastAttemptAt, cfg.getLastSyncAt())
+      : null,
+  );
+
   $effect(() => {
     if (!cfg.isLoggedIn()) return;
     const minutes = cfg.getMinutes();
@@ -40,6 +68,7 @@ export function setupAutoSync(cfg: AutoSyncConfig): void {
     // lastSyncAt forever and never retry; with it, the retry cadence is
     // the configured window.
     let lastAttemptAt = Date.now();
+    timer.lastAttemptAt = lastAttemptAt;
     // Same adaptive cadence as the auto-lock poll: cheap in production,
     // fine-grained enough that an E2E-seeded sub-minute window fires
     // without the suite waiting a quarter of an hour.
@@ -51,10 +80,17 @@ export function setupAutoSync(cfg: AutoSyncConfig): void {
       // Stamp the attempt even when we skip, so a long-open editor
       // doesn't queue a sync that fires the instant it closes.
       lastAttemptAt = Date.now();
+      timer.lastAttemptAt = lastAttemptAt;
       if (!cfg.canSync()) return;
       cfg.onSync();
     }, pollMs);
 
     return () => clearInterval(interval);
   });
+
+  return {
+    get nextAt() {
+      return nextAt;
+    },
+  };
 }

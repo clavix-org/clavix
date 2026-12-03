@@ -252,3 +252,10 @@ export function formatDateTime(iso: string, locale: string): string {
     timeStyle: "short",
   }).format(date);
 }
+
+/** Hour and minute of an epoch-ms instant, in the UI locale. */
+export function formatTime(ms: number, locale: string): string {
+  return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-US", {
+    timeStyle: "short",
+  }).format(new Date(ms));
+}
