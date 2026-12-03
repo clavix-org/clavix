@@ -1,9 +1,11 @@
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
   import * as m from "#lib/paraglide/messages.js";
+  import { getLocale } from "#lib/paraglide/runtime.js";
   import {
     computeSessionStatus,
     formatRelativeAgo,
+    formatTime,
     type SessionStatus,
   } from "./format";
   import Icon from "./Icon.svelte";
@@ -17,6 +19,10 @@
     hasSync: boolean;
     lastSyncAt: number | null;
     lastSyncError: string | null;
+    /** When the automatic sync is next due; null when it is turned off. */
+    nextSyncAt?: number | null;
+    /** The editor is open, so the automatic sync waits for it to close. */
+    syncPostponed?: boolean;
     /** Vault opened without a server (offline cache, or an export
         file): everything that writes is hidden rather than left to
         fail against the Rust-side refusal. */
@@ -39,6 +45,8 @@
     hasSync,
     lastSyncAt,
     lastSyncError,
+    nextSyncAt = null,
+    syncPostponed = false,
     readOnly = false,
     onSync,
     onLock,
@@ -89,6 +97,22 @@
   $effect(() => {
     void status;
     announced = untrack(() => statusLabel);
+  });
+
+  // Hover detail on the status: when the automatic sync comes next. An
+  // hour rather than a countdown, so it never has to tick, and it says
+  // so plainly when the timer is off or waiting on the editor.
+  // The status line leads, because below 760px the label is hidden and
+  // this tooltip is all that is left of it.
+  let nextSyncTitle = $derived.by(() => {
+    if (readOnly || syncing) return statusLabel;
+    const next =
+      nextSyncAt === null
+        ? m.auto_sync_next_off()
+        : syncPostponed
+          ? m.auto_sync_next_postponed()
+          : m.auto_sync_next_at({ time: formatTime(nextSyncAt, getLocale()) });
+    return `${statusLabel}\n${next}`;
   });
 
   let syncTitle = $derived(
@@ -225,12 +249,14 @@
   <!-- Session indicator, right-aligned in both modes -->
   <div class="tb-status">
     <RelayStatus separator />
-    <span
-      class="tb-dot tb-dot--{status}"
-      class:pulse={status === "syncing"}
-      aria-hidden="true"
-    ></span>
-    <span class="tb-status-label" aria-hidden="true">{statusLabel}</span>
+    <span class="tb-session" title={nextSyncTitle} data-testid="session-status">
+      <span
+        class="tb-dot tb-dot--{status}"
+        class:pulse={status === "syncing"}
+        aria-hidden="true"
+      ></span>
+      <span class="tb-status-label" aria-hidden="true">{statusLabel}</span>
+    </span>
     <span class="visually-hidden" aria-live="polite">{announced}</span>
   </div>
 </nav>
@@ -355,6 +381,12 @@
     font-size: 0.8rem;
     color: var(--text-muted);
     padding-right: 0.2rem;
+  }
+
+  .tb-session {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .tb-status-label {

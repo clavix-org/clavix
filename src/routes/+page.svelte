@@ -787,7 +787,7 @@
     onLock: lockAndReset,
   });
 
-  setupAutoSync({
+  const autoSync = setupAutoSync({
     getMinutes: () => prefs.autoSyncMinutes,
     isLoggedIn: () => auth.phase === "loggedIn",
     getLastSyncAt: () => vault.lastSyncAt,
@@ -997,6 +997,8 @@
         hasSync={vault.summary !== null}
         lastSyncAt={vault.lastSyncAt}
         lastSyncError={vault.lastSyncError}
+        nextSyncAt={autoSync.nextAt}
+        syncPostponed={vault.editorOpen}
         readOnly={auth.isReadOnly}
         onSync={() => vault.sync()}
         onLock={lockAndReset}
