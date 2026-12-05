@@ -202,9 +202,26 @@ pub(crate) mod imp {
             REFUSAL.set(refusal);
             match refusal {
                 Some(refusal) => crate::relay_notice::refused(&NOTIFIED, refusal),
-                None => NOTIFIED.reset(),
+                None => {
+                    NOTIFIED.reset();
+                    if let Some(relay) = own_relay() {
+                        crate::commands::phone::relay_served(&relay);
+                    }
+                }
             }
         }
+    }
+
+    /// Clear this pairing's refusal when it is on `relay`, which just
+    /// served an approval request; see `phone::relay_served`.
+    pub(crate) fn relay_served(relay: &str) {
+        crate::commands::phone::clear_if_served(&REFUSAL, &NOTIFIED, own_relay().as_deref(), relay);
+    }
+
+    /// The relay of the stored sign pairing, if there is one.
+    fn own_relay() -> Option<String> {
+        let dir = sign_dir().ok()?;
+        load_pairing(&dir).ok().flatten().map(|p| p.relay)
     }
 
     /// What `note_request` records: `None` leaves the last refusal as it
