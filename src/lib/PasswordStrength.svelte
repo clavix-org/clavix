@@ -38,17 +38,38 @@
 
   const filled = $derived(bandIndex(band));
 
+  /**
+   * Two vocabularies, like the two scales (#581). "Weak…Strong" stays
+   * with bits, which measure; a zxcvbn score is worded as how hard the
+   * password is to guess, because that is all an estimate on a
+   * human-chosen string can claim. Same word, same claim.
+   */
   const label = $derived(
     band === "empty"
       ? ""
-      : band === "weak"
-        ? m.strength_weak()
-        : band === "fair"
-          ? m.strength_fair()
-          : band === "good"
-            ? m.strength_good()
-            : m.strength_strong(),
+      : bits !== undefined
+        ? band === "weak"
+          ? m.strength_weak()
+          : band === "fair"
+            ? m.strength_fair()
+            : band === "good"
+              ? m.strength_good()
+              : m.strength_strong()
+        : band === "weak"
+          ? m.strength_guess_very_easy()
+          : band === "fair"
+            ? m.strength_guess_easy()
+            : band === "good"
+              ? m.strength_guess_fairly_hard()
+              : m.strength_guess_hard(),
   );
+
+  /**
+   * zxcvbn saturates at 4 from about twelve characters, far below what
+   * resists an offline attack. A full bar on an estimate gets a line
+   * saying so; the bits scale needs none.
+   */
+  const estimateHint = $derived(bits === undefined && band === "strong" && !compact);
 
   /**
    * zxcvbn's warning enum, mapped slug by slug. Paraglide compiles one
@@ -110,6 +131,9 @@
   {/if}
   {#if warningText}
     <p class="strength-warning">{warningText}</p>
+  {/if}
+  {#if estimateHint}
+    <p class="strength-hint">{m.strength_estimate_hint()}</p>
   {/if}
 </div>
 
@@ -186,5 +210,11 @@
     margin: 0.2rem 0 0;
     font-size: 0.8rem;
     color: var(--strength-fair);
+  }
+
+  .strength-hint {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
   }
 </style>
