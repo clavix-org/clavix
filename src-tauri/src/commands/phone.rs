@@ -151,8 +151,39 @@ mod imp {
             REFUSAL.set(refusal);
             match refusal {
                 Some(refusal) => crate::relay_notice::refused(&NOTIFIED, refusal),
-                None => NOTIFIED.reset(),
+                None => {
+                    NOTIFIED.reset();
+                    let relay = CHANNEL.lock().as_ref().map(|c| c.relay.clone());
+                    if let Some(relay) = relay {
+                        crate::commands::phone_sign::imp::relay_served(&relay);
+                    }
+                }
             }
+        }
+    }
+
+    /// The approval and sign pairings can sit on the same relay, and what
+    /// it refuses them for (`subscription_required`, `machine_limit`) is
+    /// the subscription, not one pairing. So a request of either kind that
+    /// the relay serves clears the refusal of both; otherwise the other
+    /// pairing kept one from before the fix, and the status bar stayed on
+    /// "action required", until a request of its own kind went through.
+    pub(crate) fn relay_served(relay: &str) {
+        let own = CHANNEL.lock().as_ref().map(|c| c.relay.clone());
+        clear_if_served(&REFUSAL, &NOTIFIED, own.as_deref(), relay);
+    }
+
+    /// Clear `slot` when the pairing it belongs to, on `own`, is on the
+    /// relay that just served a request.
+    pub(crate) fn clear_if_served(
+        slot: &RefusalSlot,
+        notified: &crate::relay_notice::Notified,
+        own: Option<&str>,
+        served: &str,
+    ) {
+        if own.is_some_and(|own| own.trim_end_matches('/') == served.trim_end_matches('/')) {
+            slot.set(None);
+            notified.reset();
         }
     }
 
@@ -715,6 +746,24 @@ mod imp {
             }
         }
 
+        /// #580: a request served on the relay clears the other pairing's
+        /// refusal when, and only when, that pairing is on the same relay.
+        #[test]
+        fn a_served_request_clears_the_other_pairing_on_the_same_relay() {
+            use super::super::RelayRefusal::MachineLimit;
+            let notified = crate::relay_notice::Notified::new();
+            let slot = RefusalSlot::new();
+
+            slot.set(Some(MachineLimit));
+            clear_if_served(&slot, &notified, Some("https://other.example"), RELAY);
+            assert_eq!(slot.get(), Some(MachineLimit), "another relay");
+            clear_if_served(&slot, &notified, None, RELAY);
+            assert_eq!(slot.get(), Some(MachineLimit), "no pairing");
+
+            clear_if_served(&slot, &notified, Some(&format!("{RELAY}/")), RELAY);
+            assert_eq!(slot.get(), None, "same relay, trailing slash aside");
+        }
+
         fn sample_channel() -> ApproveChannel {
             ApproveChannel {
                 relay: RELAY.into(),
@@ -798,8 +847,8 @@ mod imp {
 
 #[cfg(phone_approval)]
 pub(crate) use imp::{
-    no_pairing, note_request, outdated, phone_error, qr_svg, refusal_of, relay_call_error,
-    relay_client,
+    clear_if_served, no_pairing, note_request, outdated, phone_error, qr_svg, refusal_of,
+    relay_call_error, relay_client, relay_served,
 };
 
 /// Logout: revoke the approve-mode pairing on the relay, best effort. A
