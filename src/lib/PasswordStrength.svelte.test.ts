@@ -98,3 +98,37 @@ describe("PasswordStrength", () => {
     expect(container.querySelectorAll(".strength-seg.on").length).toBeGreaterThan(0);
   });
 });
+
+describe("PasswordStrength wording (#581)", () => {
+  function verdict(container: HTMLElement): string {
+    return container.querySelector(".strength-verdict")?.textContent ?? "";
+  }
+  function hint(container: HTMLElement): Element | null {
+    return container.querySelector(".strength-hint");
+  }
+
+  it("never words an estimate like a measurement", () => {
+    // A full zxcvbn bar (≈ 33 estimated bits) must not read like the
+    // generator's top band (≥ 100 exact bits).
+    const generated = render(PasswordStrength, { props: { bits: 128 } });
+    const strong = verdict(generated.container);
+    cleanup();
+    for (const score of [0, 1, 2, 3, 4]) {
+      const { container } = render(PasswordStrength, { props: { score } });
+      expect(verdict(container), `score ${score}`).not.toBe(strong);
+      cleanup();
+    }
+  });
+
+  it("explains a full bar on an estimate, and only there", () => {
+    const four = render(PasswordStrength, { props: { score: 4 } });
+    expect(hint(four.container)?.textContent?.length).toBeGreaterThan(0);
+    cleanup();
+
+    for (const props of [{ score: 3 }, { bits: 128 }, { score: 4, compact: true }]) {
+      const { container } = render(PasswordStrength, { props });
+      expect(hint(container), JSON.stringify(props)).toBeNull();
+      cleanup();
+    }
+  });
+});
