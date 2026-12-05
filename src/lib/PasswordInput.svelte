@@ -56,6 +56,9 @@
     {disabled}
     {autocomplete}
     {placeholder}
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
     aria-label={ariaLabel}
     onkeydown={(event) => {
       if (event.key === "Enter" && onEnter && !disabled) {

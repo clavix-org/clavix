@@ -333,6 +333,10 @@
       onblur={() => (searchFocused = false)}
       placeholder={m.items_search_placeholder()}
       class="search"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
     />
     {#if search.trim()}
       <button

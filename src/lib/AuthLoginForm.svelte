@@ -71,7 +71,7 @@
   {#if region === "selfhosted"}
     <label>
       {m.form_server()}
-      <input type="url" bind:this={serverInput} bind:value={serverUrl} required {disabled} />
+      <input type="url" bind:this={serverInput} bind:value={serverUrl} required {disabled} autocorrect="off" autocapitalize="off" spellcheck="false" />
     </label>
   {:else}
     <p class="hint region-note">{m.region_cloud_experimental()}</p>
@@ -83,6 +83,9 @@
       bind:this={emailInput}
       bind:value={email}
       placeholder={m.form_email_placeholder()}
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
       required
       {disabled}
     />

@@ -557,6 +557,9 @@
             type={showPassword ? "text" : "password"}
             bind:value={password}
             autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
           />
           <button
             type="button"
@@ -589,7 +592,7 @@
       <label>
         {m.detail_field_totp()}
         <div class="totp-row">
-          <input type="text" bind:value={totp} autocomplete="off" placeholder="otpauth://…" />
+          <input type="text" bind:value={totp} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="otpauth://…" />
           <button
             type="button"
             class="secondary small"
@@ -751,7 +754,7 @@
       </label>
       <label>
         {m.detail_field_fingerprint()}
-        <input type="text" bind:value={sshKey.keyFingerprint} autocomplete="off" placeholder="SHA256:…" />
+        <input type="text" bind:value={sshKey.keyFingerprint} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="SHA256:…" />
       </label>
     {/if}
 
@@ -801,6 +804,9 @@
               placeholder={m.editor_field_value()}
               aria-label={m.editor_field_value()}
               autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
               readonly={field.kind === 3}
             />
           {/if}
