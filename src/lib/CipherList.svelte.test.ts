@@ -227,3 +227,16 @@ describe("CipherList keyboard flow", () => {
     expect(name.getAttribute("title")).toBe("Alpha");
   });
 });
+
+describe("CipherList search field", () => {
+  // macOS WebKit autocorrects text fields by default: on Enter it could
+  // swap the typed query for a "corrected" word and search for that (#582).
+  it("turns off autocorrect, auto-capitalisation and spell check", async () => {
+    const { search } = mount();
+    await flush();
+    expect(search.getAttribute("autocorrect")).toBe("off");
+    expect(search.getAttribute("autocapitalize")).toBe("off");
+    expect(search.getAttribute("spellcheck")).toBe("false");
+    expect(search.getAttribute("autocomplete")).toBe("off");
+  });
+});

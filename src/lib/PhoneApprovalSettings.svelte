@@ -223,7 +223,7 @@
       >
         <label>
           {m.phone_approval_relay()}
-          <input type="url" bind:value={relay} required disabled={busy} />
+          <input type="url" bind:value={relay} required disabled={busy} autocorrect="off" autocapitalize="off" spellcheck="false" />
         </label>
         <label>
           {m.phone_approval_enroll_secret()}
