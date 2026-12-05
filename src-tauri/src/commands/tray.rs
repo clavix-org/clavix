@@ -587,9 +587,9 @@ fn lock_session(app: &AppHandle) {
 /// fires on every minimise path so `is_minimized()` confirms cleanly.
 /// On GNOME Mutter the minimise button is observed *not* to emit
 /// `Resized` — Mutter sends focus loss + an `_NET_WM_STATE_HIDDEN`
-/// change instead. `Focused(false)` catches that path. macOS minimise
-/// (cmd-M to dock) is still best-effort: neither signal is reliable
-/// there until upstream tao exposes a dedicated minimise event.
+/// change instead. `Focused(false)` catches that path. On macOS
+/// (cmd-M or the yellow button) one of the two does fire, but the
+/// window must not be unminimised before the hide; see below.
 ///
 /// Both hide paths go through `hide_main_window`; see there for what
 /// it does besides hiding.
@@ -630,6 +630,14 @@ pub fn handle_window_event(app: &AppHandle, event: &WindowEvent) {
                     // animate minimise is acceptable for the
                     // intended UX (the window disappears into the
                     // tray, not the taskbar).
+                    //
+                    // Not on macOS: `deminiaturize:` is animated and
+                    // finishes *after* the `orderOut:` behind
+                    // `hide()`, so the window came straight back
+                    // instead of going to the tray. `orderOut:` takes
+                    // a miniaturised window out of the Dock as is, and
+                    // `raise_main_window` unminimises on the way back.
+                    #[cfg(not(target_os = "macos"))]
                     let _ = window.unminimize();
                     if state
                         .hide_dock_on_tray
