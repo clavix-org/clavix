@@ -5,6 +5,21 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.40.0](https://github.com/clavix-org/clavix/compare/v0.39.2...v0.40.0) (2026-12-05)
+
+
+### Features
+
+* **ui:** show when the next automatic sync is due ([#578](https://github.com/clavix-org/clavix/issues/578)) ([780abde](https://github.com/clavix-org/clavix/commit/780abde11c4aecde193b5770705788cab1bc0340))
+
+
+### Bug Fixes
+
+* **phone:** clear both pairings' relay refusal when either is served ([#585](https://github.com/clavix-org/clavix/issues/585)) ([b3914df](https://github.com/clavix-org/clavix/commit/b3914df789154e61777f55075430e6b3cfdb6b5f)), closes [#580](https://github.com/clavix-org/clavix/issues/580)
+* **tray:** keep a minimised window in the tray on macOS ([#584](https://github.com/clavix-org/clavix/issues/584)) ([f0a9039](https://github.com/clavix-org/clavix/commit/f0a9039c6f06ca81164a714dd816ef3d928149f8))
+* **ui:** stop macOS autocorrect from rewriting the search query ([#583](https://github.com/clavix-org/clavix/issues/583)) ([0277975](https://github.com/clavix-org/clavix/commit/02779757d9647ffd9b2df2b938f064611067641f)), closes [#582](https://github.com/clavix-org/clavix/issues/582)
+* **ui:** word a zxcvbn estimate apart from measured entropy ([#586](https://github.com/clavix-org/clavix/issues/586)) ([bb5361c](https://github.com/clavix-org/clavix/commit/bb5361c6123beb22baf20be377e37dbf78e40cd6)), closes [#581](https://github.com/clavix-org/clavix/issues/581)
+
 ## [0.39.2](https://github.com/clavix-org/clavix/compare/v0.39.1...v0.39.2) (2026-12-03)
 
 
