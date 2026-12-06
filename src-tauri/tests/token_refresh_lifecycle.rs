@@ -50,7 +50,7 @@ use clavix_lib::state::AppState;
 use tempfile::TempDir;
 
 // SAFETY: `std::env::set_var` is process-wide. Cargo runs tests in
-// parallel; this Mutex serialises every `XDG_DATA_HOME` mutation so
+// parallel; this Mutex serialises every `CLAVIX_DATA_HOME` mutation so
 // no two tests see a torn view of the env. Same trick as in
 // `persisted_session_disk.rs`.
 static ENV_LOCK: Mutex<()> = Mutex::new(());
@@ -131,8 +131,8 @@ impl Drop for EnvGuard {
         // SAFETY: still serialised under ENV_LOCK; no concurrent reader.
         unsafe {
             match self.prev.take() {
-                Some(v) => std::env::set_var("XDG_DATA_HOME", v),
-                None => std::env::remove_var("XDG_DATA_HOME"),
+                Some(v) => std::env::set_var(store::DATA_HOME_ENV, v),
+                None => std::env::remove_var(store::DATA_HOME_ENV),
             }
         }
     }
@@ -141,10 +141,13 @@ impl Drop for EnvGuard {
 fn temp_data_home() -> EnvGuard {
     let lock = ENV_LOCK.lock().expect("env lock not poisoned");
     let dir = TempDir::new().expect("tempdir");
-    let prev = std::env::var_os("XDG_DATA_HOME");
+    let prev = std::env::var_os(store::DATA_HOME_ENV);
     // SAFETY: serialised under ENV_LOCK; no other test thread reads
-    // XDG_DATA_HOME while we own the guard.
-    unsafe { std::env::set_var("XDG_DATA_HOME", dir.path()) };
+    // CLAVIX_DATA_HOME while we own the guard.
+    unsafe { std::env::set_var(store::DATA_HOME_ENV, dir.path()) };
+    // Refuse to touch anything if the redirect did not take: a test
+    // writing here would overwrite the developer's real session.json.
+    assert_eq!(store::data_home().expect("data home"), dir.path());
     EnvGuard {
         prev,
         _lock: lock,

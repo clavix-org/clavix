@@ -90,11 +90,29 @@ struct DeviceFile {
     device_id: String,
 }
 
-fn data_dir() -> Result<PathBuf> {
-    let base = dirs::data_local_dir().ok_or_else(|| Error::Storage {
+/// Environment variable that moves Clavix's local data (session, device
+/// id, vault cache) under another base directory, on every platform.
+///
+/// Tests must redirect through this and never through `XDG_DATA_HOME`:
+/// `dirs::data_local_dir()` only reads `XDG_DATA_HOME` on Linux, so on
+/// macOS and Windows a test that set it wrote its fake session over the
+/// user's real `session.json` (and deleted it), logging them out and
+/// dropping their phone pairing.
+pub const DATA_HOME_ENV: &str = "CLAVIX_DATA_HOME";
+
+/// Base directory that holds the `clavix` data folder: `CLAVIX_DATA_HOME`
+/// when set and non-empty, else the platform's local data directory.
+pub fn data_home() -> Result<PathBuf> {
+    if let Some(dir) = std::env::var_os(DATA_HOME_ENV).filter(|v| !v.is_empty()) {
+        return Ok(PathBuf::from(dir));
+    }
+    dirs::data_local_dir().ok_or_else(|| Error::Storage {
         reason: "could not locate the local data directory for this platform".into(),
-    })?;
-    let dir = base.join("clavix");
+    })
+}
+
+fn data_dir() -> Result<PathBuf> {
+    let dir = data_home()?.join("clavix");
     fs::create_dir_all(&dir).map_err(|e| Error::Storage {
         reason: format!("create data dir {}: {e}", dir.display()),
     })?;
