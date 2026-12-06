@@ -6,10 +6,7 @@ use rusqlite::{params, Connection};
 use crate::error::{Error, Result};
 
 fn data_dir() -> Result<PathBuf> {
-    let base = dirs::data_local_dir().ok_or_else(|| Error::Storage {
-        reason: "could not locate the local data directory".into(),
-    })?;
-    let dir = base.join("clavix");
+    let dir = crate::store::data_home()?.join("clavix");
     fs::create_dir_all(&dir).map_err(|e| Error::Storage {
         reason: format!("create data dir {}: {e}", dir.display()),
     })?;

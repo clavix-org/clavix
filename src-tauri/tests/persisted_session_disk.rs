@@ -8,11 +8,11 @@
 //! migration are described in #9 and tracked under #24. WDIO can't
 //! reach these without a debug-only command exposing filesystem
 //! state; here we just call `store::load_session` /
-//! `store::save_session` directly with a temp `XDG_DATA_HOME` so
+//! `store::save_session` directly with a temp `CLAVIX_DATA_HOME` so
 //! the tests don't trample the dev machine's real Clavix dir.
 //!
 //! The two tests here run sequentially in a single binary because
-//! they all mutate `XDG_DATA_HOME`; a Mutex around the shared env
+//! they all mutate `CLAVIX_DATA_HOME`; a Mutex around the shared env
 //! var keeps them serialised regardless of `--test-threads` value.
 
 use std::sync::Mutex;
@@ -24,22 +24,25 @@ use tempfile::TempDir;
 
 // SAFETY: `std::env::set_var` is process-wide and not thread-safe.
 // Cargo runs tests in parallel by default; serialise around this
-// Mutex so any test that mutates XDG_DATA_HOME sees a consistent
+// Mutex so any test that mutates CLAVIX_DATA_HOME sees a consistent
 // view. Same trick as in the standard library's own env tests.
 static ENV_LOCK: Mutex<()> = Mutex::new(());
 
 fn with_temp_data_home<R>(f: impl FnOnce(&TempDir) -> R) -> R {
     let _guard = ENV_LOCK.lock().expect("env lock not poisoned");
     let dir = TempDir::new().expect("tempdir");
-    let prev = std::env::var_os("XDG_DATA_HOME");
+    let prev = std::env::var_os(store::DATA_HOME_ENV);
     // SAFETY: serialised under ENV_LOCK; no other thread can read
     // these vars while we're inside the closure.
-    unsafe { std::env::set_var("XDG_DATA_HOME", dir.path()) };
+    unsafe { std::env::set_var(store::DATA_HOME_ENV, dir.path()) };
+    // Refuse to touch anything if the redirect did not take: a test
+    // writing here would overwrite the developer's real session.json.
+    assert_eq!(store::data_home().expect("data home"), dir.path());
     let out = f(&dir);
     unsafe {
         match prev {
-            Some(v) => std::env::set_var("XDG_DATA_HOME", v),
-            None => std::env::remove_var("XDG_DATA_HOME"),
+            Some(v) => std::env::set_var(store::DATA_HOME_ENV, v),
+            None => std::env::remove_var(store::DATA_HOME_ENV),
         }
     }
     out
