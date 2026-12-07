@@ -470,6 +470,13 @@
   },
   {
     "type": "file",
+    "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz",
+    "sha512": "825148243bcb343b49853f6aacc1562cf6ef4beb24c60b782f42bc122d98b6784fcac0099ec23b9f2c522712a3e000de297d0e2e30b89ed464c292cea12debc0",
+    "dest": "npm-registry/@rolldown/pluginutils/-",
+    "dest-filename": "pluginutils-1.1.1.tgz"
+  },
+  {
+    "type": "file",
     "url": "https://registry.npmjs.org/@sec-ant/readable-stream/-/readable-stream-0.4.1.tgz",
     "sha512": "f37d6aa24f6bdadf009712e4a38d32d9e6e048385e9de9c26ad2d5796fee06d9c73f28473af1b40bb4ef7e079c57ec07cc89b9294202833995a564be20c1007a",
     "dest": "npm-registry/@sec-ant/readable-stream/-",
@@ -2759,10 +2766,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.4.tgz",
-    "sha512": "27b66332f1ddf4ed5f713ff9574f5059a69297605b5b1dc5e8ed3cb2975ef3635a99ff540741b145520f88d6d5b1d2a4a22cc7892a53a1da37be9d9b032f7530",
+    "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+    "sha512": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5",
     "dest": "npm-registry/source-map-js/-",
-    "dest-filename": "source-map-js-1.2.4.tgz"
+    "dest-filename": "source-map-js-1.3.0.tgz"
   },
   {
     "type": "file",
@@ -3137,10 +3144,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
-    "sha512": "5f69d4260fbd72eb65cf7873ab23baa7e593c24f47db9ec38f00047fd11061416b41b0c8b667ad69d8bd81899bfa5ed50f2e2bdd55cb52798b4f0b8f9b37a30f",
+    "url": "https://registry.npmjs.org/vite/-/vite-8.4.1.tgz",
+    "sha512": "d9b97c9f7f8690a04a41047c0990beb7edcdbe358204d87d4b40db7eeee1afbf898de83bd6371993bb8a17a9a8f066578c8c2cf8d97a8e1bc07c750edf6d15b9",
     "dest": "npm-registry/vite/-",
-    "dest-filename": "vite-8.4.0.tgz"
+    "dest-filename": "vite-8.4.1.tgz"
   },
   {
     "type": "file",
@@ -4066,7 +4073,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.0.1\"}, \"name\": \"@rolldown/pluginutils\", \"time\": {\"1.0.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.1\": {\"dist\": {\"integrity\": \"sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz\"}, \"name\": \"@rolldown/pluginutils\", \"version\": \"1.0.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.0.1\"}, \"name\": \"@rolldown/pluginutils\", \"time\": {\"1.0.1\": \"2000-01-01T00:00:00.000Z\", \"1.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.1\": {\"dist\": {\"integrity\": \"sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz\"}, \"name\": \"@rolldown/pluginutils\", \"version\": \"1.0.1\"}, \"1.1.1\": {\"dist\": {\"integrity\": \"sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz\"}, \"name\": \"@rolldown/pluginutils\", \"version\": \"1.1.1\"}}}",
     "dest": "npm-registry/@rolldown/pluginutils",
     "dest-filename": "packument.json"
   },
@@ -5932,7 +5939,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.2.4\"}, \"name\": \"source-map-js\", \"time\": {\"1.2.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.2.4\": {\"dist\": {\"integrity\": \"sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==\", \"tarball\": \"http://127.0.0.1:4873/source-map-js/-/source-map-js-1.2.4.tgz\"}, \"name\": \"source-map-js\", \"version\": \"1.2.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.3.0\"}, \"name\": \"source-map-js\", \"time\": {\"1.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.0\": {\"dist\": {\"integrity\": \"sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==\", \"tarball\": \"http://127.0.0.1:4873/source-map-js/-/source-map-js-1.3.0.tgz\"}, \"name\": \"source-map-js\", \"version\": \"1.3.0\"}}}",
     "dest": "npm-registry/source-map-js",
     "dest-filename": "packument.json"
   },
@@ -6208,7 +6215,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"8.4.0\"}, \"name\": \"vite\", \"time\": {\"8.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.4.0\": {\"dist\": {\"integrity\": \"sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==\", \"tarball\": \"http://127.0.0.1:4873/vite/-/vite-8.4.0.tgz\"}, \"name\": \"vite\", \"version\": \"8.4.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"8.4.1\"}, \"name\": \"vite\", \"time\": {\"8.4.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.4.1\": {\"dist\": {\"integrity\": \"sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==\", \"tarball\": \"http://127.0.0.1:4873/vite/-/vite-8.4.1.tgz\"}, \"name\": \"vite\", \"version\": \"8.4.1\"}}}",
     "dest": "npm-registry/vite",
     "dest-filename": "packument.json"
   },
