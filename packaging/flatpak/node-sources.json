@@ -533,10 +533,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.2.tgz",
-    "sha512": "f3a2789c12de4ea618231fe9681211a9824c1589694d2dac7a951d43ab54c94d63c6a455ef67a33ab215db0b2a94eb0a96433e8741b54a0c281c8df437e9fd08",
+    "url": "https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.3.tgz",
+    "sha512": "0d195b74047824f0728b3fbd3085024b5d35331e712c7440763f39a9cd1026eaf08ec692fb4c2dfa9c833ea8bb88df79ee6a3e2ea56a80a78dfc5f62bfbbea79",
     "dest": "npm-registry/@sveltejs/vite-plugin-svelte/-",
-    "dest-filename": "vite-plugin-svelte-7.3.2.tgz"
+    "dest-filename": "vite-plugin-svelte-7.3.3.tgz"
   },
   {
     "type": "file",
@@ -642,6 +642,13 @@
     "sha512": "953c8e32739c991073742bfaff8cd4642ac4855d31aea422519059b5571b98b1c15ca2e737cabcf6fff029117f4341dbc15b2a6c81b7a391c3a0597db1db8cfa",
     "dest": "npm-registry/@types/estree/-",
     "dest-filename": "estree-1.0.10.tgz"
+  },
+  {
+    "type": "file",
+    "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+    "sha512": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482",
+    "dest": "npm-registry/@types/estree/-",
+    "dest-filename": "estree-1.0.11.tgz"
   },
   {
     "type": "file",
@@ -1412,13 +1419,6 @@
     "sha512": "baa6efa8b50cadcea9d0c3be58146d4f1639e619b287de164702396bef8f65ee785fe6df561e7d15237bb96081096d420958f38e7af0cdf23cce2744da86cc33",
     "dest": "npm-registry/deepmerge-ts/-",
     "dest-filename": "deepmerge-ts-8.0.2.tgz"
-  },
-  {
-    "type": "file",
-    "url": "https://registry.npmjs.org/deepmerge/-/deepmerge-4.3.1.tgz",
-    "sha512": "dec52a6cc11cefb5eaa5d34eec547246883e796de987e19809b8feacafae63244cbb0b15cb4acc895b4f9fe40994a16f58fff53d8a5aa6a627d0c7b6927167f8",
-    "dest": "npm-registry/deepmerge/-",
-    "dest-filename": "deepmerge-4.3.1.tgz"
   },
   {
     "type": "file",
@@ -2899,17 +2899,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/svelte-check/-/svelte-check-4.7.8.tgz",
-    "sha512": "95a678f461476776f4cf63d68a72562f4b327a173f3d347c68769469388191627ee18dfc9e1c63997b12cfb09b19add574aa2956255bac11f76c636a2002346d",
+    "url": "https://registry.npmjs.org/svelte-check/-/svelte-check-4.7.9.tgz",
+    "sha512": "86bd6628864e758f49481b75282ec6a163096d9afac7de70cdd17130e39b00249ff99f2d044afa769fb1a4fb80426dff6304d74142d454c283cb25aa47b68f07",
     "dest": "npm-registry/svelte-check/-",
-    "dest-filename": "svelte-check-4.7.8.tgz"
+    "dest-filename": "svelte-check-4.7.9.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/svelte/-/svelte-5.59.2.tgz",
-    "sha512": "5ec4a0258ce8449d467c3e48389a2bc11cbbede204bfc235a7edf00d01a40c811b55df011570b2e0f4d0f1d88fb6e6b34511eae885a27418369b7ac3aea36d70",
+    "url": "https://registry.npmjs.org/svelte/-/svelte-5.60.2.tgz",
+    "sha512": "025b2c7036d7d7b40d875315e193bfedaf17a630eb5930d7f16bf74231f31404ef0bb34bfb3fcf46fbb4a6804091565ef1dbe9be278606a7098a8edaa29921d0",
     "dest": "npm-registry/svelte/-",
-    "dest-filename": "svelte-5.59.2.tgz"
+    "dest-filename": "svelte-5.60.2.tgz"
   },
   {
     "type": "file",
@@ -3144,10 +3144,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/vitefu/-/vitefu-1.1.3.tgz",
-    "sha512": "b9be28907ed9e4a2e36fa843ca3aab197a96b56be861d5372069bf368ae98079dc2a82d309f4486ef961066eebd18b2d21a411625a78c846c5a8370a4b35d24a",
+    "url": "https://registry.npmjs.org/vitefu/-/vitefu-1.1.4.tgz",
+    "sha512": "a9b1080ecc1f5c7df1dc8611312725fdb7f50155b4767ed9f2a92bee0ee7a2192eb1fb82eed7056bbb791284cecfad00ba7a2c2ccf6c0eb0e31f1b17f94a7e09",
     "dest": "npm-registry/vitefu/-",
-    "dest-filename": "vitefu-1.1.3.tgz"
+    "dest-filename": "vitefu-1.1.4.tgz"
   },
   {
     "type": "file",
@@ -4120,7 +4120,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.3.2\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"time\": {\"7.3.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.3.2\": {\"dist\": {\"integrity\": \"sha512-86J4nBLeTqYYIx/paBIRqYJMFYlpTS2sepUdQ6tUyU1jxqRV72ejOrIV2wsqlOsKlkM+h0G1SgwoHI30N+n9CA==\", \"tarball\": \"http://127.0.0.1:4873/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.2.tgz\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"version\": \"7.3.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"7.3.3\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"time\": {\"7.3.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.3.3\": {\"dist\": {\"integrity\": \"sha512-DRlbdAR4JPByiz+9MIUCS101Mx5xLHRAdj85qc0QJurwjsaS+0wt+pyDPqi7iN957mo+LqVqgKeN/F9iv7vqeQ==\", \"tarball\": \"http://127.0.0.1:4873/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.3.tgz\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"version\": \"7.3.3\"}}}",
     "dest": "npm-registry/@sveltejs/vite-plugin-svelte",
     "dest-filename": "packument.json"
   },
@@ -4252,7 +4252,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.0.10\"}, \"name\": \"@types/estree\", \"time\": {\"1.0.10\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.10\": {\"dist\": {\"integrity\": \"sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==\", \"tarball\": \"http://127.0.0.1:4873/@types/estree/-/estree-1.0.10.tgz\"}, \"name\": \"@types/estree\", \"version\": \"1.0.10\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.0.10\"}, \"name\": \"@types/estree\", \"time\": {\"1.0.10\": \"2000-01-01T00:00:00.000Z\", \"1.0.11\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.10\": {\"dist\": {\"integrity\": \"sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==\", \"tarball\": \"http://127.0.0.1:4873/@types/estree/-/estree-1.0.10.tgz\"}, \"name\": \"@types/estree\", \"version\": \"1.0.10\"}, \"1.0.11\": {\"dist\": {\"integrity\": \"sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==\", \"tarball\": \"http://127.0.0.1:4873/@types/estree/-/estree-1.0.11.tgz\"}, \"name\": \"@types/estree\", \"version\": \"1.0.11\"}}}",
     "dest": "npm-registry/@types/estree",
     "dest-filename": "packument.json"
   },
@@ -4830,12 +4830,6 @@
     "type": "inline",
     "contents": "{\"dist-tags\": {\"latest\": \"10.6.0\"}, \"name\": \"decimal.js\", \"time\": {\"10.6.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"10.6.0\": {\"dist\": {\"integrity\": \"sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==\", \"tarball\": \"http://127.0.0.1:4873/decimal.js/-/decimal.js-10.6.0.tgz\"}, \"name\": \"decimal.js\", \"version\": \"10.6.0\"}}}",
     "dest": "npm-registry/decimal.js",
-    "dest-filename": "packument.json"
-  },
-  {
-    "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.3.1\"}, \"name\": \"deepmerge\", \"time\": {\"4.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.3.1\": {\"dist\": {\"integrity\": \"sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==\", \"tarball\": \"http://127.0.0.1:4873/deepmerge/-/deepmerge-4.3.1.tgz\"}, \"name\": \"deepmerge\", \"version\": \"4.3.1\"}}}",
-    "dest": "npm-registry/deepmerge",
     "dest-filename": "packument.json"
   },
   {
@@ -6034,13 +6028,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.59.2\"}, \"name\": \"svelte\", \"time\": {\"5.59.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.59.2\": {\"dist\": {\"integrity\": \"sha512-XsSgJYzoRJ1GfD5IOJorwRy77eIEv8I1p+3wDQGkDIEbVd8BFXCy4PTQ8diPtuazRRHq6IWidBg2m3rDrqNtcA==\", \"tarball\": \"http://127.0.0.1:4873/svelte/-/svelte-5.59.2.tgz\"}, \"name\": \"svelte\", \"version\": \"5.59.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.60.2\"}, \"name\": \"svelte\", \"time\": {\"5.60.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.60.2\": {\"dist\": {\"integrity\": \"sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==\", \"tarball\": \"http://127.0.0.1:4873/svelte/-/svelte-5.60.2.tgz\"}, \"name\": \"svelte\", \"version\": \"5.60.2\"}}}",
     "dest": "npm-registry/svelte",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.7.8\"}, \"name\": \"svelte-check\", \"time\": {\"4.7.8\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.7.8\": {\"dist\": {\"integrity\": \"sha512-laZ49GFHZ3b0z2PWinJWL0syehc/PTR8aHaUaTiBkWJ+4Y38nhxjmXsSz7CbGa3VdKopViVbrBH3bGNqIAI0bQ==\", \"tarball\": \"http://127.0.0.1:4873/svelte-check/-/svelte-check-4.7.8.tgz\"}, \"name\": \"svelte-check\", \"version\": \"4.7.8\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.7.9\"}, \"name\": \"svelte-check\", \"time\": {\"4.7.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.7.9\": {\"dist\": {\"integrity\": \"sha512-hr1mKIZOdY9JSBt1KC7GoWMJbZr6x95wzdFxMOObACSf+Z8tBEr6dp+xpPuAQm3/YwTXQULUVMKDyyWqR7aPBw==\", \"tarball\": \"http://127.0.0.1:4873/svelte-check/-/svelte-check-4.7.9.tgz\"}, \"name\": \"svelte-check\", \"version\": \"4.7.9\"}}}",
     "dest": "npm-registry/svelte-check",
     "dest-filename": "packument.json"
   },
@@ -6214,7 +6208,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.1.3\"}, \"name\": \"vitefu\", \"time\": {\"1.1.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.1.3\": {\"dist\": {\"integrity\": \"sha512-ub4okH7Z5KLjb6hDyjqrGXqWtWvoYdU3IGm/NorpgHncKoLTCfRIbvlhBm7r0YstIaQRYlp4yEbFqDcKSzXSSg==\", \"tarball\": \"http://127.0.0.1:4873/vitefu/-/vitefu-1.1.3.tgz\"}, \"name\": \"vitefu\", \"version\": \"1.1.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.1.4\"}, \"name\": \"vitefu\", \"time\": {\"1.1.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.1.4\": {\"dist\": {\"integrity\": \"sha512-qbEIDswfXH3x3IYRMScl/bf1AVW0dn7Z8qkr7g7nohkusfuC7tcFa7t5EoTOz60AunosLM9sDrDjHxsX+Up+CQ==\", \"tarball\": \"http://127.0.0.1:4873/vitefu/-/vitefu-1.1.4.tgz\"}, \"name\": \"vitefu\", \"version\": \"1.1.4\"}}}",
     "dest": "npm-registry/vitefu",
     "dest-filename": "packument.json"
   },
