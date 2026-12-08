@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.40.1](https://github.com/clavix-org/clavix/compare/v0.40.0...v0.40.1) (2026-12-08)
 
+Maintenance release, no change in behaviour. The serde_json advisory does not reach Clavix through any known path: our code never uses `RawValue`, and Tauri only parses it from JSON text sent by the bundled interface, which the advisory lists as unaffected. It is updated so the build's audit gate stays meaningful, not because installs are at risk. This release also carries routine dependency updates, the most visible being keepass 0.18 for KeePass (.kdbx) import, checked against a KeePassXC-made database, and the zbus D-Bus client used for screen-lock detection on Linux.
+
 
 ### Bug Fixes
 
