@@ -27,6 +27,7 @@ const UNPAIRED = {
   lockedAgentRunning: false,
   socketPath: null,
   relayRefusal: null,
+  agentRefusal: null,
 };
 const PAIRED = {
   ...UNPAIRED,

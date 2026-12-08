@@ -201,6 +201,17 @@
                 : m.err_phone_subscription_required()}
             </p>
           {/if}
+          {#if status.agentRefusal}
+            <!-- Refused by Clavix itself, before the phone: `ssh` only
+                 said "agent refused operation". -->
+            <p class="hint phone-sign-warning phone-sign-agent-refusal" role="alert">
+              {status.agentRefusal === "plain_publickey"
+                ? m.phone_sign_refused_plain_publickey()
+                : status.agentRefusal === "no_session_binding"
+                  ? m.phone_sign_refused_no_binding()
+                  : m.phone_sign_refused_not_a_login()}
+            </p>
+          {/if}
           {#if forgetFailed}
             <p class="hint phone-sign-warning" role="alert">
               {m.phone_sign_forget_local_warning()}

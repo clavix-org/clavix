@@ -131,6 +131,7 @@ describe("PreferencesDialog", () => {
       useWhenLocked: true,
       lockedAgentRunning: false,
       relayRefusal: null,
+      agentRefusal: null,
     };
     vi.mocked(api.phoneSignStatus).mockResolvedValue(paired as never);
     const { component, container, tabs } = mount();

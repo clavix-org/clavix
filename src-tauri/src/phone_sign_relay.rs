@@ -21,7 +21,7 @@ use clavix_approve_core::sign_requester::{
 };
 use clavix_approve_core::state::State;
 
-use crate::ssh_agent::{AgentKey, PhoneSignFuture, PhoneSigner, SignRequest};
+use crate::ssh_agent::{AgentKey, PhoneKeyRefusal, PhoneSignFuture, PhoneSigner, SignRequest};
 
 /// With several phones: one that has not fetched a request after this
 /// long is given up on, so that `ssh` moves on to the next phone's key
@@ -144,6 +144,8 @@ pub fn describe(e: SignError) -> String {
 
 impl PhoneSigner for RelayPhoneSigner {
     fn sign(&self, req: SignRequest) -> PhoneSignFuture {
+        // This one the phone can check: the last refusal is history.
+        crate::commands::phone_sign::imp::note_agent_refusal(None);
         let hints = crate::commands::ssh::phone_hints(&req);
         let signature = self.requester.sign(&to_request(req, hints));
         Box::pin(async move {
@@ -151,6 +153,10 @@ impl PhoneSigner for RelayPhoneSigner {
             crate::commands::phone_sign::imp::note_request(&outcome);
             outcome.map_err(describe)
         })
+    }
+
+    fn refused(&self, why: PhoneKeyRefusal) {
+        crate::commands::phone_sign::imp::note_agent_refusal(Some(why));
     }
 }
 

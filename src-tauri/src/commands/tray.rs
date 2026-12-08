@@ -27,7 +27,7 @@ use tauri::{AppHandle, Emitter, Manager, State, WebviewWindow, WindowEvent};
 use tauri_plugin_window_state::{AppHandleExt, StateFlags};
 
 use crate::state::AppState;
-use crate::tray_status::{self, TrayState};
+use crate::tray_status::{self, TrayState, TrayView};
 use clavix_core::error::Result;
 
 const TRAY_ID: &str = "clavix-tray";
@@ -35,6 +35,12 @@ const ITEM_OPEN: &str = "tray.open";
 const ITEM_LOCK: &str = "tray.lock";
 const ITEM_QUIT: &str = "tray.quit";
 const ITEM_STATUS: &str = "tray.status";
+const ITEM_NOTICE: &str = "tray.notice";
+
+/// Asks the front end to open the SSH settings (now, or once the vault is
+/// unlocked): from the tray's notice line, and from a click on the
+/// desktop notification (`relay_notice`).
+pub(crate) const EVENT_OPEN_SSH_SETTINGS: &str = "clavix:open-ssh-settings";
 
 /// What the tray is drawn with, kept to redraw it when the vault's state
 /// changes (`tray_status`): the style and language the renderer set.
@@ -163,9 +169,9 @@ pub fn build_tray(app: &AppHandle) -> bool {
         }
     };
 
-    let state = tray_status::current(app);
+    let view = tray_status::view(app);
     let result = (|| -> tauri::Result<()> {
-        let menu = build_menu(app, "fr", state)?;
+        let menu = build_menu(app, "fr", view)?;
 
         let builder = TrayIconBuilder::with_id(TRAY_ID);
         #[cfg(target_os = "linux")]
@@ -175,11 +181,12 @@ pub fn build_tray(app: &AppHandle) -> bool {
         };
         builder
             .icon(icon)
-            .tooltip(tooltip(state, "fr"))
+            .tooltip(tooltip(view, "fr"))
             .menu(&menu)
             .on_menu_event(|app, event| match event.id.as_ref() {
                 ITEM_OPEN => show_main_window(app),
                 ITEM_LOCK => lock_session(app),
+                ITEM_NOTICE => open_ssh_settings(app),
                 ITEM_QUIT => app.exit(0),
                 _ => {}
             })
@@ -209,14 +216,14 @@ pub fn build_tray(app: &AppHandle) -> bool {
     true
 }
 
-/// Redraw the tray for `state`: icon marks, tooltip, menu.
-fn apply_state(app: &AppHandle, state: TrayState) {
+/// Redraw the tray for `view`: icon marks, tooltip, menu.
+fn apply_state(app: &AppHandle, view: TrayView) {
     let Some(tray) = app.tray_by_id(TRAY_ID) else {
         return;
     };
     let style = *STYLE.lock();
     let locale = LOCALE.lock().clone();
-    match tray_icon(style, state) {
+    match tray_icon(style, view) {
         Ok(icon) => {
             if let Err(e) = tray.set_icon(Some(icon)) {
                 eprintln!("[clavix] tray set_icon failed (non-fatal): {e}");
@@ -224,8 +231,8 @@ fn apply_state(app: &AppHandle, state: TrayState) {
         }
         Err(e) => eprintln!("[clavix] tray icon decode failed (non-fatal): {e}"),
     }
-    let _ = tray.set_tooltip(Some(tooltip(state, &locale)));
-    match build_menu(app, &locale, state) {
+    let _ = tray.set_tooltip(Some(tooltip(view, &locale)));
+    match build_menu(app, &locale, view) {
         Ok(menu) => {
             if let Err(e) = tray.set_menu(Some(menu)) {
                 eprintln!("[clavix] tray set_menu failed (non-fatal): {e}");
@@ -238,14 +245,27 @@ fn apply_state(app: &AppHandle, state: TrayState) {
 /// Redraw now with the current state (a style or language change).
 fn redraw(app: &AppHandle) {
     tray_status::invalidate();
-    apply_state(app, tray_status::current(app));
+    apply_state(app, tray_status::view(app));
 }
 
-fn tooltip(state: TrayState, locale: &str) -> String {
-    match tray_status::status_label(state, locale) {
-        Some(status) => format!("Clavix — {status}"),
-        None => "Clavix".into(),
+fn tooltip(view: TrayView, locale: &str) -> String {
+    let mut text = String::from("Clavix");
+    if let Some(status) = tray_status::status_label(view.state, locale) {
+        text.push_str(" — ");
+        text.push_str(status);
     }
+    if let Some(notice) = view.notice {
+        text.push_str(" — ");
+        text.push_str(tray_status::notice_label(notice, locale));
+    }
+    text
+}
+
+/// The notice line was clicked: raise the window on the SSH settings,
+/// where the reason is spelled out next to the pairing.
+fn open_ssh_settings(app: &AppHandle) {
+    raise_main_window(app);
+    let _ = app.emit(EVENT_OPEN_SSH_SETTINGS, ());
 }
 
 /// Read the OS registration instead of keeping a second, possibly stale,
@@ -292,7 +312,7 @@ pub async fn set_autostart(app: AppHandle, enabled: bool) -> std::result::Result
 /// file's bit depth. `include_bytes!` bakes the asset into the binary
 /// so there is no runtime I/O.
 fn decode_tray_icon() -> std::result::Result<tauri::image::Image<'static>, image::ImageError> {
-    tray_icon(TrayIconStyle::Color, TrayState::NoAccount)
+    tray_icon(TrayIconStyle::Color, TrayState::NoAccount.into())
 }
 
 #[derive(Clone, Copy, serde::Deserialize)]
@@ -305,7 +325,7 @@ pub enum TrayIconStyle {
 
 fn tray_icon(
     style: TrayIconStyle,
-    state: TrayState,
+    view: TrayView,
 ) -> std::result::Result<tauri::image::Image<'static>, image::ImageError> {
     let bytes: &[u8] = match style {
         TrayIconStyle::Color => include_bytes!("../../icons/32x32.png"),
@@ -324,7 +344,10 @@ fn tray_icon(
         TrayIconStyle::Black => (image::Rgba([0, 0, 0, 255]), tray_status::CLEAR),
         TrayIconStyle::White => (image::Rgba([255; 4]), tray_status::CLEAR),
     };
-    tray_status::decorate(&mut img, state, ink, halo);
+    tray_status::decorate(&mut img, view.state, ink, halo);
+    if view.notice.is_some() {
+        tray_status::decorate_notice(&mut img, halo);
+    }
     let (w, h) = img.dimensions();
     Ok(tauri::image::Image::new_owned(img.into_raw(), w, h))
 }
@@ -340,8 +363,8 @@ pub fn set_tray_icon_style(
     let Some(tray) = app.tray_by_id(TRAY_ID) else {
         return Ok(());
     };
-    let icon = tray_icon(style, tray_status::current(&app))
-        .map_err(|e| format!("decode tray icon: {e}"))?;
+    let icon =
+        tray_icon(style, tray_status::view(&app)).map_err(|e| format!("decode tray icon: {e}"))?;
     tray.set_icon(Some(icon))
         .map_err(|e| format!("set tray icon: {e}"))
 }
@@ -349,10 +372,12 @@ pub fn set_tray_icon_style(
 /// The menu for `state`: what the vault and the agent are doing (a line
 /// that cannot be clicked), then the actions that make sense now. A
 /// locked vault offers to unlock, not to lock.
-fn build_menu(app: &AppHandle, locale: &str, state: TrayState) -> tauri::Result<Menu<tauri::Wry>> {
+fn build_menu(app: &AppHandle, locale: &str, view: TrayView) -> tauri::Result<Menu<tauri::Wry>> {
     let s = tray_strings(locale);
+    let state = view.state;
     let menu = Menu::new(app)?;
-    if let Some(status) = tray_status::status_label(state, locale) {
+    let status = tray_status::status_label(state, locale);
+    if let Some(status) = status {
         menu.append(&MenuItem::with_id(
             app,
             ITEM_STATUS,
@@ -360,6 +385,19 @@ fn build_menu(app: &AppHandle, locale: &str, state: TrayState) -> tauri::Result<
             false,
             None::<&str>,
         )?)?;
+    }
+    // Why the phone was not asked, when it was not: a line that opens
+    // the SSH settings, where the reason is spelled out.
+    if let Some(notice) = view.notice {
+        menu.append(&MenuItem::with_id(
+            app,
+            ITEM_NOTICE,
+            tray_status::notice_label(notice, locale),
+            true,
+            None::<&str>,
+        )?)?;
+    }
+    if status.is_some() || view.notice.is_some() {
         menu.append(&PredefinedMenuItem::separator(app)?)?;
     }
     let open = tray_status::open_label(state, locale);
