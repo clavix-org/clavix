@@ -5,6 +5,14 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.40.1](https://github.com/clavix-org/clavix/compare/v0.40.0...v0.40.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** move serde_json to 1.0.157 for RUSTSEC-2026-0649 ([#600](https://github.com/clavix-org/clavix/issues/600)) ([fd0e837](https://github.com/clavix-org/clavix/commit/fd0e8379d7e9951548ed295d7f441874a2a9bc11))
+* **tests:** keep session tests out of the real data dir on macOS ([#587](https://github.com/clavix-org/clavix/issues/587)) ([4161744](https://github.com/clavix-org/clavix/commit/41617445aaf924d95c723c7f6bc0e35406c06e23))
+
 ## [0.40.0](https://github.com/clavix-org/clavix/compare/v0.39.2...v0.40.0) (2026-12-05)
 
 
