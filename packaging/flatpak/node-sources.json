@@ -141,17 +141,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/paraglide-js/-/paraglide-js-3.2.2.tgz",
-    "sha512": "6284366879b34a00bec9f5202b07097b0dc5d2515fc0b26cae21826f04078897e32863638509db46bd0e5e8c6ccb6ba5636fe02bcbd8a62a61b93bf6274c1fe5",
+    "url": "https://registry.npmjs.org/@inlang/paraglide-js/-/paraglide-js-3.5.0.tgz",
+    "sha512": "fc5bbda95ae551606737c974211a9727eae56b2f3f2ac2f9b0390b4e2334acc84a5be1e014f6ae983654370882dd4ac737a2a81a800b15adf095162bf7d5add6",
     "dest": "npm-registry/@inlang/paraglide-js/-",
-    "dest-filename": "paraglide-js-3.2.2.tgz"
+    "dest-filename": "paraglide-js-3.5.0.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/plugin-message-format/-/plugin-message-format-4.6.2.tgz",
-    "sha512": "77dd69e300a1c170f81e97831874e11134dc5b91d908b489882da2d3c4aed404217edbc4297d00622507466e40e7fccb547e9ceae968f4e88d309ae9a1ce9f06",
+    "url": "https://registry.npmjs.org/@inlang/plugin-message-format/-/plugin-message-format-4.6.3.tgz",
+    "sha512": "bb46b6c7c3214b210471e8e5b5c80036129655f887fef246ed8b4833186e70a0441a14df99f978c70e164df7cea2f04422d404ecc2ba16284fb276038b1deac5",
     "dest": "npm-registry/@inlang/plugin-message-format/-",
-    "dest-filename": "plugin-message-format-4.6.2.tgz"
+    "dest-filename": "plugin-message-format-4.6.3.tgz"
   },
   {
     "type": "file",
@@ -162,10 +162,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/sdk/-/sdk-4.3.0.tgz",
-    "sha512": "64f5fd9ea7b1f43825bcc3bd511a58e84b69c335244de02b1d92dc1f1d3784efafea3b103ceb4a81f922da76e0284cac7e1255332d090ce0226b1f733d9b85e3",
+    "url": "https://registry.npmjs.org/@inlang/sdk/-/sdk-4.3.1.tgz",
+    "sha512": "978e191674eb3d751bae304ac2e15d5ed8e19b5e4b6ab96f0ed586eec1da0a4822013eccc7720f6f080fb43f942c5834e674536d1adf30fca0f54b8a6cf5b5d5",
     "dest": "npm-registry/@inlang/sdk/-",
-    "dest-filename": "sdk-4.3.0.tgz"
+    "dest-filename": "sdk-4.3.1.tgz"
   },
   {
     "type": "file",
@@ -533,10 +533,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.2.tgz",
-    "sha512": "f3a2789c12de4ea618231fe9681211a9824c1589694d2dac7a951d43ab54c94d63c6a455ef67a33ab215db0b2a94eb0a96433e8741b54a0c281c8df437e9fd08",
+    "url": "https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.3.tgz",
+    "sha512": "0d195b74047824f0728b3fbd3085024b5d35331e712c7440763f39a9cd1026eaf08ec692fb4c2dfa9c833ea8bb88df79ee6a3e2ea56a80a78dfc5f62bfbbea79",
     "dest": "npm-registry/@sveltejs/vite-plugin-svelte/-",
-    "dest-filename": "vite-plugin-svelte-7.3.2.tgz"
+    "dest-filename": "vite-plugin-svelte-7.3.3.tgz"
   },
   {
     "type": "file",
@@ -1415,13 +1415,6 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/deepmerge/-/deepmerge-4.3.1.tgz",
-    "sha512": "dec52a6cc11cefb5eaa5d34eec547246883e796de987e19809b8feacafae63244cbb0b15cb4acc895b4f9fe40994a16f58fff53d8a5aa6a627d0c7b6927167f8",
-    "dest": "npm-registry/deepmerge/-",
-    "dest-filename": "deepmerge-4.3.1.tgz"
-  },
-  {
-    "type": "file",
     "url": "https://registry.npmjs.org/defaults/-/defaults-1.0.4.tgz",
     "sha512": "785b9a2e8cbf4716a5bf692bfa5a8c9549eb0d657ede3e299633882602c8848d39f0841f589eef5e1c84207bbe1ed0bbdfc9251802d8c4e2833b46d03f7b60f0",
     "dest": "npm-registry/defaults/-",
@@ -1496,6 +1489,13 @@
     "sha512": "ea464ac946a3943baa9472955f5c3b832b258fd30f217cc8162cffac6bb7e6e0b5c0c8be90c850c06865e25b7dba70bd55bf4836763d677fd9037f8584048b6b",
     "dest": "npm-registry/domutils/-",
     "dest-filename": "domutils-3.2.2.tgz"
+  },
+  {
+    "type": "file",
+    "url": "https://registry.npmjs.org/dotenv/-/dotenv-16.6.1.tgz",
+    "sha512": "b81ab87a05874dc4eddf76bbdafa521b4cf71e73ee225e8da98713aca120d9ace81329768695b4cea971cacab6a4af47943207c87c9a91e61a627480c1df1ba3",
+    "dest": "npm-registry/dotenv/-",
+    "dest-filename": "dotenv-16.6.1.tgz"
   },
   {
     "type": "file",
@@ -2899,17 +2899,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/svelte-check/-/svelte-check-4.7.8.tgz",
-    "sha512": "95a678f461476776f4cf63d68a72562f4b327a173f3d347c68769469388191627ee18dfc9e1c63997b12cfb09b19add574aa2956255bac11f76c636a2002346d",
+    "url": "https://registry.npmjs.org/svelte-check/-/svelte-check-4.7.9.tgz",
+    "sha512": "86bd6628864e758f49481b75282ec6a163096d9afac7de70cdd17130e39b00249ff99f2d044afa769fb1a4fb80426dff6304d74142d454c283cb25aa47b68f07",
     "dest": "npm-registry/svelte-check/-",
-    "dest-filename": "svelte-check-4.7.8.tgz"
+    "dest-filename": "svelte-check-4.7.9.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/svelte/-/svelte-5.59.2.tgz",
-    "sha512": "5ec4a0258ce8449d467c3e48389a2bc11cbbede204bfc235a7edf00d01a40c811b55df011570b2e0f4d0f1d88fb6e6b34511eae885a27418369b7ac3aea36d70",
+    "url": "https://registry.npmjs.org/svelte/-/svelte-5.60.2.tgz",
+    "sha512": "025b2c7036d7d7b40d875315e193bfedaf17a630eb5930d7f16bf74231f31404ef0bb34bfb3fcf46fbb4a6804091565ef1dbe9be278606a7098a8edaa29921d0",
     "dest": "npm-registry/svelte/-",
-    "dest-filename": "svelte-5.59.2.tgz"
+    "dest-filename": "svelte-5.60.2.tgz"
   },
   {
     "type": "file",
@@ -3137,10 +3137,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
-    "sha512": "5f69d4260fbd72eb65cf7873ab23baa7e593c24f47db9ec38f00047fd11061416b41b0c8b667ad69d8bd81899bfa5ed50f2e2bdd55cb52798b4f0b8f9b37a30f",
+    "url": "https://registry.npmjs.org/vite/-/vite-8.4.1.tgz",
+    "sha512": "d9b97c9f7f8690a04a41047c0990beb7edcdbe358204d87d4b40db7eeee1afbf898de83bd6371993bb8a17a9a8f066578c8c2cf8d97a8e1bc07c750edf6d15b9",
     "dest": "npm-registry/vite/-",
-    "dest-filename": "vite-8.4.0.tgz"
+    "dest-filename": "vite-8.4.1.tgz"
   },
   {
     "type": "file",
@@ -3622,13 +3622,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"3.2.2\"}, \"name\": \"@inlang/paraglide-js\", \"time\": {\"3.2.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.2.2\": {\"dist\": {\"integrity\": \"sha512-YoQ2aHmzSgC+yfUgKwcJew3F0lFfwLJsriGCbwQHiJfjKGNjhQnbRr0OXoxsy2ulY2/gK8vYpiphuTv2J0wf5Q==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/paraglide-js/-/paraglide-js-3.2.2.tgz\"}, \"name\": \"@inlang/paraglide-js\", \"version\": \"3.2.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"3.5.0\"}, \"name\": \"@inlang/paraglide-js\", \"time\": {\"3.5.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.5.0\": {\"dist\": {\"integrity\": \"sha512-/Fu9qVrlUWBnN8l0IRqXJ+rlay8/KsL5sDkLTiM0rMhKW+HgFPaumDZUNwiC3UrHN6KoGoALFa3wlRYr99Wt1g==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/paraglide-js/-/paraglide-js-3.5.0.tgz\"}, \"name\": \"@inlang/paraglide-js\", \"version\": \"3.5.0\"}}}",
     "dest": "npm-registry/@inlang/paraglide-js",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.6.2\"}, \"name\": \"@inlang/plugin-message-format\", \"time\": {\"4.6.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.6.2\": {\"dist\": {\"integrity\": \"sha512-d91p4wChwXD4HpeDGHThETTcW5HZCLSJiC2i08Su1AQhftvEKX0AYiUHRm5A5/zLVH6c6ulo9OiNMJrpoc6fBg==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/plugin-message-format/-/plugin-message-format-4.6.2.tgz\"}, \"name\": \"@inlang/plugin-message-format\", \"version\": \"4.6.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.6.3\"}, \"name\": \"@inlang/plugin-message-format\", \"time\": {\"4.6.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.6.3\": {\"dist\": {\"integrity\": \"sha512-u0a2x8MhSyEEcejltcgANhKWVfiH/vJG7YtIMxhucKBEGhTfmfl4xw4WTffOovBEItQE7MK6FihPsnYDix3qxQ==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/plugin-message-format/-/plugin-message-format-4.6.3.tgz\"}, \"name\": \"@inlang/plugin-message-format\", \"version\": \"4.6.3\"}}}",
     "dest": "npm-registry/@inlang/plugin-message-format",
     "dest-filename": "packument.json"
   },
@@ -3640,7 +3640,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.3.0\"}, \"name\": \"@inlang/sdk\", \"time\": {\"4.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.3.0\": {\"dist\": {\"integrity\": \"sha512-ZPX9nqex9DglvMO9URpY6EtpwzUkTeArHZLcHx03hO+v6jsQPOtKgfki2nbgKEysfhJVMy0JDOAiax9zPZuF4w==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.3.0.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.3.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.3.1\"}, \"name\": \"@inlang/sdk\", \"time\": {\"4.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.3.1\": {\"dist\": {\"integrity\": \"sha512-l44ZFnTrPXUbrjBKwuFdXtjhm15LarlvDtWG7sHaCkgiAT7Mx3IPbwgPtD+ULFg05nRTbRrfMPyg9UuKbPW11Q==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.3.1.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.3.1\"}}}",
     "dest": "npm-registry/@inlang/sdk",
     "dest-filename": "packument.json"
   },
@@ -4120,7 +4120,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.3.2\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"time\": {\"7.3.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.3.2\": {\"dist\": {\"integrity\": \"sha512-86J4nBLeTqYYIx/paBIRqYJMFYlpTS2sepUdQ6tUyU1jxqRV72ejOrIV2wsqlOsKlkM+h0G1SgwoHI30N+n9CA==\", \"tarball\": \"http://127.0.0.1:4873/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.2.tgz\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"version\": \"7.3.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"7.3.3\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"time\": {\"7.3.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.3.3\": {\"dist\": {\"integrity\": \"sha512-DRlbdAR4JPByiz+9MIUCS101Mx5xLHRAdj85qc0QJurwjsaS+0wt+pyDPqi7iN957mo+LqVqgKeN/F9iv7vqeQ==\", \"tarball\": \"http://127.0.0.1:4873/@sveltejs/vite-plugin-svelte/-/vite-plugin-svelte-7.3.3.tgz\"}, \"name\": \"@sveltejs/vite-plugin-svelte\", \"version\": \"7.3.3\"}}}",
     "dest": "npm-registry/@sveltejs/vite-plugin-svelte",
     "dest-filename": "packument.json"
   },
@@ -4834,12 +4834,6 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.3.1\"}, \"name\": \"deepmerge\", \"time\": {\"4.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.3.1\": {\"dist\": {\"integrity\": \"sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==\", \"tarball\": \"http://127.0.0.1:4873/deepmerge/-/deepmerge-4.3.1.tgz\"}, \"name\": \"deepmerge\", \"version\": \"4.3.1\"}}}",
-    "dest": "npm-registry/deepmerge",
-    "dest-filename": "packument.json"
-  },
-  {
-    "type": "inline",
     "contents": "{\"dist-tags\": {\"latest\": \"8.0.2\"}, \"name\": \"deepmerge-ts\", \"time\": {\"8.0.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.0.2\": {\"dist\": {\"integrity\": \"sha512-uqbvqLUMrc6p0MO+WBRtTxY55hmyh94WRwI5a++PZe54X+bfVh59FSN7uWCBCW1CCVjzjnrwzfI8zidE2obMMw==\", \"tarball\": \"http://127.0.0.1:4873/deepmerge-ts/-/deepmerge-ts-8.0.2.tgz\"}, \"name\": \"deepmerge-ts\", \"version\": \"8.0.2\"}}}",
     "dest": "npm-registry/deepmerge-ts",
     "dest-filename": "packument.json"
@@ -4906,7 +4900,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"18.0.9\"}, \"name\": \"dotenv\", \"time\": {\"18.0.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"18.0.9\": {\"dist\": {\"integrity\": \"sha512-3fVOW4cB02R066PUSwn8O4TJyz9NckQl7F81blIbaq9jKBm2tSmOKky7ZHIXzGvkVPXCSn6jkpziBPZdGFs8Tw==\", \"tarball\": \"http://127.0.0.1:4873/dotenv/-/dotenv-18.0.9.tgz\"}, \"name\": \"dotenv\", \"version\": \"18.0.9\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"16.6.1\"}, \"name\": \"dotenv\", \"time\": {\"16.6.1\": \"2000-01-01T00:00:00.000Z\", \"18.0.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"16.6.1\": {\"dist\": {\"integrity\": \"sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==\", \"tarball\": \"http://127.0.0.1:4873/dotenv/-/dotenv-16.6.1.tgz\"}, \"name\": \"dotenv\", \"version\": \"16.6.1\"}, \"18.0.9\": {\"dist\": {\"integrity\": \"sha512-3fVOW4cB02R066PUSwn8O4TJyz9NckQl7F81blIbaq9jKBm2tSmOKky7ZHIXzGvkVPXCSn6jkpziBPZdGFs8Tw==\", \"tarball\": \"http://127.0.0.1:4873/dotenv/-/dotenv-18.0.9.tgz\"}, \"name\": \"dotenv\", \"version\": \"18.0.9\"}}}",
     "dest": "npm-registry/dotenv",
     "dest-filename": "packument.json"
   },
@@ -6034,13 +6028,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.59.2\"}, \"name\": \"svelte\", \"time\": {\"5.59.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.59.2\": {\"dist\": {\"integrity\": \"sha512-XsSgJYzoRJ1GfD5IOJorwRy77eIEv8I1p+3wDQGkDIEbVd8BFXCy4PTQ8diPtuazRRHq6IWidBg2m3rDrqNtcA==\", \"tarball\": \"http://127.0.0.1:4873/svelte/-/svelte-5.59.2.tgz\"}, \"name\": \"svelte\", \"version\": \"5.59.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.60.2\"}, \"name\": \"svelte\", \"time\": {\"5.60.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.60.2\": {\"dist\": {\"integrity\": \"sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==\", \"tarball\": \"http://127.0.0.1:4873/svelte/-/svelte-5.60.2.tgz\"}, \"name\": \"svelte\", \"version\": \"5.60.2\"}}}",
     "dest": "npm-registry/svelte",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.7.8\"}, \"name\": \"svelte-check\", \"time\": {\"4.7.8\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.7.8\": {\"dist\": {\"integrity\": \"sha512-laZ49GFHZ3b0z2PWinJWL0syehc/PTR8aHaUaTiBkWJ+4Y38nhxjmXsSz7CbGa3VdKopViVbrBH3bGNqIAI0bQ==\", \"tarball\": \"http://127.0.0.1:4873/svelte-check/-/svelte-check-4.7.8.tgz\"}, \"name\": \"svelte-check\", \"version\": \"4.7.8\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.7.9\"}, \"name\": \"svelte-check\", \"time\": {\"4.7.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.7.9\": {\"dist\": {\"integrity\": \"sha512-hr1mKIZOdY9JSBt1KC7GoWMJbZr6x95wzdFxMOObACSf+Z8tBEr6dp+xpPuAQm3/YwTXQULUVMKDyyWqR7aPBw==\", \"tarball\": \"http://127.0.0.1:4873/svelte-check/-/svelte-check-4.7.9.tgz\"}, \"name\": \"svelte-check\", \"version\": \"4.7.9\"}}}",
     "dest": "npm-registry/svelte-check",
     "dest-filename": "packument.json"
   },
@@ -6208,7 +6202,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"8.4.0\"}, \"name\": \"vite\", \"time\": {\"8.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.4.0\": {\"dist\": {\"integrity\": \"sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==\", \"tarball\": \"http://127.0.0.1:4873/vite/-/vite-8.4.0.tgz\"}, \"name\": \"vite\", \"version\": \"8.4.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"8.4.1\"}, \"name\": \"vite\", \"time\": {\"8.4.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.4.1\": {\"dist\": {\"integrity\": \"sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==\", \"tarball\": \"http://127.0.0.1:4873/vite/-/vite-8.4.1.tgz\"}, \"name\": \"vite\", \"version\": \"8.4.1\"}}}",
     "dest": "npm-registry/vite",
     "dest-filename": "packument.json"
   },
