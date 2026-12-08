@@ -78,6 +78,16 @@ updates:
       # this together with the ssh-key 0.7 migration.
       - dependency-name: p256
         versions: [">= 0.14"]
+      # windows-sys is declared only to expose the build Tauri/wry
+      # already pull (see the comment above it in Cargo.toml), so it has
+      # to stay on Tauri's line, 0.61 today. A newer line adds a second
+      # copy and renames items we import: 0.101 dropped RegisterClassExW
+      # and WNDCLASSEXW from the path ssh_agent.rs uses, failing the
+      # Windows build (#593). Move it by hand together with Tauri.
+      - dependency-name: windows-sys
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
     groups:
       rust-crypto:
         patterns:
