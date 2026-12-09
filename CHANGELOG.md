@@ -5,6 +5,13 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.40.2](https://github.com/clavix-org/clavix/compare/v0.40.1...v0.40.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **phone:** refuse a plain publickey login locally and say why ([#604](https://github.com/clavix-org/clavix/issues/604)) ([e4f21f5](https://github.com/clavix-org/clavix/commit/e4f21f5d605b5adfe745183b1b8567cbb78c8479))
+
 ## [0.40.1](https://github.com/clavix-org/clavix/compare/v0.40.0...v0.40.1) (2026-12-08)
 
 Maintenance release, no change in behaviour. The serde_json advisory does not reach Clavix through any known path: our code never uses `RawValue`, and Tauri only parses it from JSON text sent by the bundled interface, which the advisory lists as unaffected. It is updated so the build's audit gate stays meaningful, not because installs are at risk. This release also carries routine dependency updates, the most visible being keepass 0.18 for KeePass (.kdbx) import, checked against a KeePassXC-made database, and the zbus D-Bus client used for screen-lock detection on Linux.
