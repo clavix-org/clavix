@@ -15,6 +15,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { advertisedSocket, exists, pairPhoneOnly, shown, text } from "../helpers/phone-only.mjs";
 import { sandboxHome } from "../wdio.conf.mjs";
 import {
   SSH_AGENT_SIGN_RESPONSE,
@@ -24,23 +25,6 @@ import {
 } from "../helpers/approve.mjs";
 
 const RELAY_PORT = 18765;
-
-const exists = (selector) => browser.execute((s) => !!document.querySelector(s), selector);
-const text = (selector) => browser.execute((s) => document.querySelector(s)?.textContent ?? "", selector);
-const click = (selector) => browser.execute((s) => document.querySelector(s)?.click(), selector);
-
-async function shown(selector, what, timeout = 20_000) {
-  await browser.waitUntil(() => exists(selector), { timeout, timeoutMsg: `${what} never appeared` });
-}
-
-/** The socket the screen tells the user to point ssh at. */
-async function advertisedSocket() {
-  await shown(".phone-only-export", "the SSH_AUTH_SOCK line");
-  const line = await text(".phone-only-export");
-  const socket = line.match(/^export SSH_AUTH_SOCK="(.+)"$/)?.[1];
-  if (!socket) throw new Error(`unexpected SSH_AUTH_SOCK line: ${line}`);
-  return socket;
-}
 
 describe("Phone-only mode", () => {
   let relay;
@@ -64,34 +48,7 @@ describe("Phone-only mode", () => {
   }
 
   it("pairs a phone and signs a login with no vault at all", async () => {
-    await shown(".onboarding .choice-phone", "the first-launch choice");
-    await click(".onboarding .choice-phone");
-    await shown(".phone-only .phone-sign-form", "the pairing form");
-
-    // The relay defaults to the hosted one; this test has its own.
-    await browser.execute((url) => {
-      const input = document.querySelector("details.phone-sign-relay input[type=url]");
-      input.value = url;
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    }, relay.url);
-    await click(".phone-sign-form button[type=submit]");
-
-    await shown(".phone-approval-qr svg", "the pairing QR code");
-    const code = (await text(".phone-approval-code")).trim();
-    expect(code).toMatch(/^cva2-/);
-    const paired = phone.pair(relay.url, code);
-
-    // Both sides show the same digits; the user says so here.
-    await shown(".phone-approval-digits", "the digits to compare");
-    await browser.execute(() => {
-      const actions = document.querySelectorAll(".phone-approval-pairing .phone-approval-actions button");
-      actions[actions.length - 1].click();
-    });
-    await paired;
-
-    await shown(".phone-sign-pubkey", "the phone's public key");
-    publicKey = (await text(".phone-sign-pubkey")).trim();
-    expect(publicKey).toMatch(/^(ecdsa-sha2-nistp256|ssh-ed25519) /);
+    publicKey = await pairPhoneOnly(relay.url, phone);
 
     // The agent starts by itself once a phone is paired, and the screen
     // then says where it listens, both ways.

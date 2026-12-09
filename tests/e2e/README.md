@@ -95,14 +95,17 @@ UI tests.
 | `reprompt.spec.mjs`      | Wrong master password reveals nothing; dismissal reveals nothing; the row menu is gated too |
 | `cli.spec.mjs`           | `clavix item …` run as a second process: off by default; create (logins, generated SSH keys) / edit / trash / restore reach the server and the list follows without a sync; reprompt items and a locked vault are refused |
 | `phone-only.spec.mjs`    | No vault: choose "phone only", pair a stand-in phone, sign a login through the agent; restart, and the agent is back with nothing to unlock |
+| `phone-plain-publickey.spec.mjs` | A real `ssh` to a real `sshd` with the phone's key: a plain `publickey` login (a server older than OpenSSH 8.9) is refused by Clavix at once and the screen says why; a host-bound login still goes to the phone |
 
-`phone-only.spec.mjs` needs no Vaultwarden. It starts the reference
+The two phone specs need no Vaultwarden. They start the reference
 relay and the stand-in phone of the
 [clavix-approve](https://github.com/clavix-org/clavix-approve)
 repository, at the revision `src-tauri/Cargo.toml` pins, taken from
 cargo's git cache or cloned once into `tests/e2e/.approve/`
 (`helpers/approve.mjs`). The relay needs Python 3 with the
 `cryptography` package (`python3-cryptography` on Debian and Ubuntu).
+`phone-plain-publickey.spec.mjs` also runs an unprivileged `sshd` on
+127.0.0.1 (`helpers/sshd.mjs`, package `openssh-server`).
 
 The app under test gets its own runtime directory
 (`$TMPDIR/clavix-e2e-run-<uid>`) and its own home directory besides its

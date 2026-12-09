@@ -43,7 +43,11 @@
 
   onMount(() => {
     refresh();
+    // What the agent last refused happens in a terminal, with this block
+    // already on screen: read the status again when the user comes back.
+    window.addEventListener("focus", refresh);
     return () => {
+      window.removeEventListener("focus", refresh);
       // Leaving the dialog mid-pairing: stop waiting on the relay, and
       // take a phone that answered but was never confirmed off it again.
       if (offer) api.phoneSignPairCancel().catch(() => {});
