@@ -1,14 +1,17 @@
-//! A desktop notification when a hosted relay refuses a phone request for
-//! a reason the user has to act on (no subscription, too many machines).
+//! A desktop notification when a phone request is refused before it
+//! reaches the phone: by a hosted relay, for a reason the user has to act
+//! on (no subscription, too many machines), or by this machine's agent,
+//! which only passes on what the phone can check (`PhoneKeyRefusal`).
 //!
 //! Such a refusal happens in the middle of an SSH login: `ssh` only says
 //! that the agent refused, and Clavix usually sits in the tray. The
-//! settings show the reason next to the pairing (`RelayRefusal` in the
-//! phone statuses), but nobody opens the settings without a hint.
+//! settings show the reason next to the pairing, but nobody opens the
+//! settings without a hint.
 //!
 //! Linux only for now, over `org.freedesktop.Notifications`: clicking the
 //! notification raises the window and opens the SSH settings. Elsewhere
-//! nothing is shown; the settings and the log still say why.
+//! nothing is shown here; the tray (a mark on its icon, a line in its
+//! menu), the settings and the log say why.
 //!
 //! One notification per pairing and per change of state, and at most one
 //! an hour while the state lasts: a tool retrying a login in a loop must
@@ -20,12 +23,8 @@ use std::time::{Duration, Instant};
 use parking_lot::Mutex;
 use tauri::AppHandle;
 
-use crate::commands::phone::RelayRefusal;
-
-/// Asks the front end to open the SSH settings (now, or once the vault is
-/// unlocked).
-#[cfg(target_os = "linux")]
-pub const EVENT_OPEN_SSH_SETTINGS: &str = "clavix:open-ssh-settings";
+use crate::commands::phone::{PhoneNotice, RelayRefusal};
+use crate::ssh_agent::PhoneKeyRefusal;
 
 /// How long the same refusal stays quiet after a notification.
 const REPEAT_AFTER: Duration = Duration::from_secs(60 * 60);
@@ -45,7 +44,7 @@ pub fn set_locale(locale: &str) {
 }
 
 /// What one pairing was last notified about.
-pub struct Notified(Mutex<Option<(RelayRefusal, Instant)>>);
+pub struct Notified(Mutex<Option<(PhoneNotice, Instant)>>);
 
 impl Notified {
     pub const fn new() -> Self {
@@ -60,7 +59,7 @@ impl Notified {
 
     /// Whether `refusal`, seen at `now`, deserves a notification; if so,
     /// it is recorded as shown.
-    fn due(&self, refusal: RelayRefusal, now: Instant) -> bool {
+    fn due(&self, refusal: PhoneNotice, now: Instant) -> bool {
         let mut last = self.0.lock();
         let quiet = last.is_some_and(|(shown, at)| {
             shown == refusal && now.saturating_duration_since(at) < REPEAT_AFTER
@@ -72,8 +71,9 @@ impl Notified {
     }
 }
 
-/// The relay refused a request of the pairing `notified` belongs to.
-pub fn refused(notified: &Notified, refusal: RelayRefusal) {
+/// A request of the pairing `notified` belongs to was refused, by the
+/// relay or by the agent itself.
+pub fn refused(notified: &Notified, refusal: PhoneNotice) {
     if !notified.due(refusal, Instant::now()) {
         return;
     }
@@ -92,7 +92,59 @@ struct Text {
     open: &'static str,
 }
 
-fn text(locale: &str, refusal: RelayRefusal) -> Text {
+fn text(locale: &str, refusal: PhoneNotice) -> Text {
+    match refusal {
+        PhoneNotice::Relay(refusal) => relay_text(locale, refusal),
+        PhoneNotice::Agent(refusal) => agent_text(locale, refusal),
+    }
+}
+
+/// The agent's own refusals: nothing to fix in Clavix, so the body says
+/// what the login lacked and the way around it.
+fn agent_text(locale: &str, refusal: PhoneKeyRefusal) -> Text {
+    use PhoneKeyRefusal::{NoSessionBinding, NotALogin, PlainPublickey};
+    match (locale, refusal) {
+        ("en", PlainPublickey) => Text {
+            summary: "Clavix: this server is too old for the phone's key",
+            body: "It does not support host-bound authentication (OpenSSH 8.9 or later), so \
+                   the phone was not asked. Unlock the vault to log in with another key.",
+            open: "Open the settings",
+        },
+        ("en", NoSessionBinding) => Text {
+            summary: "Clavix: this SSH client cannot use the phone's key",
+            body: "It did not bind the connection to the server (OpenSSH 8.9 or later is \
+                   needed on this machine), so the phone was not asked.",
+            open: "Open the settings",
+        },
+        ("en", NotALogin) => Text {
+            summary: "Clavix: the phone's key only signs SSH logins",
+            body: "The request was something else (a git commit signature, for instance), so \
+                   the phone was not asked.",
+            open: "Open the settings",
+        },
+        (_, PlainPublickey) => Text {
+            summary: "Clavix : ce serveur est trop ancien pour la clé du téléphone",
+            body: "Il ne prend pas en charge l'authentification liée à l'hôte (OpenSSH 8.9 ou \
+                   plus récent) : le téléphone n'a pas été sollicité. Déverrouillez le coffre \
+                   pour vous connecter avec une autre clé.",
+            open: "Ouvrir les préférences",
+        },
+        (_, NoSessionBinding) => Text {
+            summary: "Clavix : ce client SSH ne peut pas utiliser la clé du téléphone",
+            body: "Il n'a pas lié la connexion au serveur (il faut OpenSSH 8.9 ou plus récent \
+                   sur ce poste) : le téléphone n'a pas été sollicité.",
+            open: "Ouvrir les préférences",
+        },
+        (_, NotALogin) => Text {
+            summary: "Clavix : la clé du téléphone ne signe que des connexions SSH",
+            body: "La demande était autre chose (une signature de commit git, par exemple) : \
+                   le téléphone n'a pas été sollicité.",
+            open: "Ouvrir les préférences",
+        },
+    }
+}
+
+fn relay_text(locale: &str, refusal: RelayRefusal) -> Text {
     use RelayRefusal::{MachineLimit, SubscriptionRequired};
     match (locale, refusal) {
         ("en", SubscriptionRequired) => Text {
@@ -134,7 +186,7 @@ fn show(app: AppHandle, text: Text) {
             Ok(true) => {
                 use tauri::Emitter;
                 crate::commands::tray::raise_main_window(&app);
-                let _ = app.emit(EVENT_OPEN_SSH_SETTINGS, ());
+                let _ = app.emit(crate::commands::tray::EVENT_OPEN_SSH_SETTINGS, ());
             }
             Ok(false) => {}
             Err(e) => eprintln!("[clavix phone] no desktop notification: {e}"),
@@ -243,7 +295,12 @@ mod linux {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use RelayRefusal::{MachineLimit, SubscriptionRequired};
+
+    #[allow(non_upper_case_globals)]
+    const SubscriptionRequired: PhoneNotice =
+        PhoneNotice::Relay(RelayRefusal::SubscriptionRequired);
+    #[allow(non_upper_case_globals)]
+    const MachineLimit: PhoneNotice = PhoneNotice::Relay(RelayRefusal::MachineLimit);
 
     #[test]
     fn a_refusal_is_notified_once_per_state_and_at_most_hourly() {
@@ -279,5 +336,45 @@ mod tests {
             .summary
             .contains("limite de machines"));
         assert!(text("en", MachineLimit).body.contains("machines"));
+    }
+
+    /// The agent's own refusals say that the phone was left alone, and
+    /// why, in both languages: nothing else tells the user.
+    #[test]
+    fn a_refusal_by_the_agent_says_what_the_login_lacked() {
+        use PhoneKeyRefusal::{NoSessionBinding, NotALogin, PlainPublickey};
+        let agent = |locale, why| text(locale, PhoneNotice::Agent(why));
+        assert!(agent("en", PlainPublickey)
+            .summary
+            .contains("server is too old"));
+        assert!(agent("en", PlainPublickey).body.contains("OpenSSH 8.9"));
+        assert!(agent("fr", PlainPublickey)
+            .summary
+            .contains("serveur est trop ancien"));
+        assert!(agent("", PlainPublickey)
+            .body
+            .contains("Déverrouillez le coffre"));
+        assert!(agent("en", NoSessionBinding).summary.contains("SSH client"));
+        assert!(agent("fr", NoSessionBinding).body.contains("sur ce poste"));
+        assert!(agent("en", NotALogin)
+            .summary
+            .contains("only signs SSH logins"));
+        assert!(agent("fr", NotALogin).body.contains("commit git"));
+        for why in [PlainPublickey, NoSessionBinding, NotALogin] {
+            assert!(agent("en", why).body.contains("the phone was not asked"));
+            assert!(agent("fr", why).body.contains("n'a pas été sollicité"));
+        }
+    }
+
+    /// The relay's refusal and the agent's are told apart: one does not
+    /// silence the other.
+    #[test]
+    fn a_refusal_by_the_agent_is_news_next_to_one_by_the_relay() {
+        let notified = Notified::new();
+        let start = Instant::now();
+        let plain = PhoneNotice::Agent(PhoneKeyRefusal::PlainPublickey);
+        assert!(notified.due(SubscriptionRequired, start));
+        assert!(notified.due(plain, start));
+        assert!(!notified.due(plain, start + Duration::from_secs(60)));
     }
 }

@@ -43,7 +43,11 @@
 
   onMount(() => {
     refresh();
+    // What the agent last refused happens in a terminal, with this block
+    // already on screen: read the status again when the user comes back.
+    window.addEventListener("focus", refresh);
     return () => {
+      window.removeEventListener("focus", refresh);
       // Leaving the dialog mid-pairing: stop waiting on the relay, and
       // take a phone that answered but was never confirmed off it again.
       if (offer) api.phoneSignPairCancel().catch(() => {});
@@ -199,6 +203,17 @@
               {status.relayRefusal === "machine_limit"
                 ? m.err_phone_machine_limit()
                 : m.err_phone_subscription_required()}
+            </p>
+          {/if}
+          {#if status.agentRefusal}
+            <!-- Refused by Clavix itself, before the phone: `ssh` only
+                 said "agent refused operation". -->
+            <p class="hint phone-sign-warning phone-sign-agent-refusal" role="alert">
+              {status.agentRefusal === "plain_publickey"
+                ? m.phone_sign_refused_plain_publickey()
+                : status.agentRefusal === "no_session_binding"
+                  ? m.phone_sign_refused_no_binding()
+                  : m.phone_sign_refused_not_a_login()}
             </p>
           {/if}
           {#if forgetFailed}

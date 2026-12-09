@@ -86,6 +86,50 @@ mod proto {
         /// Send `req` to the phone holding `req.key_blob` and wait for its
         /// signature. Must give up by itself (`Err`) after its timeout.
         fn sign(&self, req: SignRequest) -> PhoneSignFuture;
+
+        /// The agent turned a request for this phone's key down by
+        /// itself, without asking the phone. `ssh` only reports "agent
+        /// refused operation": this is where the reason can be kept for
+        /// the user to find.
+        fn refused(&self, _why: PhoneKeyRefusal) {}
+    }
+
+    /// Why the agent refuses, on its own, to have a phone sign a request:
+    /// the phone could not check it, and would refuse it too.
+    #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, ts_rs::TS)]
+    #[serde(rename_all = "snake_case")]
+    #[ts(export)]
+    pub enum PhoneKeyRefusal {
+        /// The connection is not bound to a session for authentication:
+        /// the SSH client is not OpenSSH 8.9 or later (or is PuTTY, or
+        /// only holds a forwarded agent).
+        NoSessionBinding,
+        /// A plain `publickey` login for the bound session. Its bytes
+        /// name the session but not the server, so the phone cannot tell
+        /// which server the signature is good for. That is what a server
+        /// older than OpenSSH 8.9 gets: it does not offer
+        /// `publickey-hostbound-v00@openssh.com`.
+        PlainPublickey,
+        /// Anything else: git commit signing, another session's
+        /// challenge, another host key than the bound one.
+        NotALogin,
+    }
+
+    impl PhoneKeyRefusal {
+        /// One line for the log.
+        pub fn describe(self) -> &'static str {
+            match self {
+                Self::NoSessionBinding => {
+                    "connection has no session binding for authentication (the SSH client \
+                     must be OpenSSH 8.9 or later)"
+                }
+                Self::PlainPublickey => {
+                    "plain \"publickey\" login, which does not name the server; the server \
+                     must be OpenSSH 8.9 or later (publickey-hostbound-v00@openssh.com)"
+                }
+                Self::NotALogin => "not a public-key user-auth request for the bound session",
+            }
+        }
     }
 
     #[cfg_attr(not(phone_approval), allow(dead_code))]
@@ -195,21 +239,41 @@ mod proto {
     }
 
     impl SignRequest {
-        /// Whether a paired phone can check this request on its own: an
-        /// SSH user-auth request on a connection bound for authentication,
-        /// for that very session (`handle_sign` already enforced the
-        /// match). Anything else — git `SSHSIG`, clients that don't bind,
-        /// PuTTY — carries nothing the phone could verify, so it gets the
-        /// local dialog only.
+        /// Whether a paired phone can check this request on its own: a
+        /// host-bound SSH user-auth request on a connection bound for
+        /// authentication, for that very session and host key. Anything
+        /// else — git `SSHSIG`, clients that don't bind, PuTTY, a server
+        /// older than OpenSSH 8.9 — carries nothing the phone could
+        /// verify, so it gets the local dialog only.
         pub fn phone_eligible(&self) -> bool {
-            let Some((sid, host_key)) = parse_userauth_request(&self.data) else {
-                return false;
-            };
+            self.phone_refusal().is_none()
+        }
+
+        /// Why a paired phone cannot be asked about this request, if it
+        /// cannot. The phone applies the same rules on its side
+        /// (clavix-approve, PROTOCOL.md, "Why host-bound only"): sending
+        /// it a request it will refuse only wakes it up for nothing.
+        pub fn phone_refusal(&self) -> Option<PhoneKeyRefusal> {
             let Some(last) = self.hops.last().filter(|h| !h.forwarded) else {
-                return false;
+                return Some(PhoneKeyRefusal::NoSessionBinding);
             };
-            sid == last.session_id.as_slice()
-                && host_key.is_none_or(|hk| hk == last.key_blob.as_slice())
+            match parse_userauth_request(&self.data) {
+                Some((sid, _)) if sid != last.session_id.as_slice() => {
+                    Some(PhoneKeyRefusal::NotALogin)
+                }
+                Some((_, None)) => Some(PhoneKeyRefusal::PlainPublickey),
+                Some((_, Some(hk))) if hk == last.key_blob.as_slice() => None,
+                _ => Some(PhoneKeyRefusal::NotALogin),
+            }
+        }
+
+        /// A login to the session the connection is bound to, host-bound
+        /// or not: what the desktop dialog names a destination for.
+        fn bound_login(&self) -> bool {
+            matches!(
+                self.phone_refusal(),
+                None | Some(PhoneKeyRefusal::PlainPublickey)
+            )
         }
     }
 
@@ -352,12 +416,12 @@ mod proto {
         ///
         /// The destination is the host key of the session the connection
         /// is bound to, and only for a login to that very session
-        /// (`phone_eligible`): that is what the prompt shows. Anything
+        /// (`bound_login`): that is what the prompt shows. Anything
         /// else (a client that does not bind, git signing) names no
         /// destination and is remembered per key, apart from any host.
         fn approval_for(&self, req: &SignRequest) -> Approval {
             let per_host = self.per_host.as_ref().is_some_and(|f| f());
-            let host = (per_host && req.phone_eligible())
+            let host = (per_host && req.bound_login())
                 .then(|| req.hops.last().map(|h| h.key_blob.clone()))
                 .flatten();
             (req.key.fingerprint.clone(), host)
@@ -852,21 +916,13 @@ mod proto {
             hops: conn.hops.clone(),
         };
         // A phone key signs only what the phone can check on its own, as
-        // in `clavix-agent`: an SSH login on a connection bound to that
-        // very session. Refused here, early, without waking the phone up.
-        if phone.is_some() {
-            if conn.bound_for_auth().is_none() {
-                eprintln!(
-                    "[clavix agent] sign request refused: connection has no session binding \
-                     for authentication"
-                );
-                return vec![SSH_AGENT_FAILURE];
-            }
-            if !request.phone_eligible() {
-                eprintln!(
-                    "[clavix agent] sign request refused: not a public-key user-auth request \
-                     for the bound session"
-                );
+        // in `clavix-agent`: a host-bound SSH login on a connection bound
+        // to that very session. Refused here, early, without waking the
+        // phone up for a request it would refuse without showing it.
+        if let Some(signer) = &phone {
+            if let Some(why) = request.phone_refusal() {
+                eprintln!("[clavix agent] sign request refused: {}", why.describe());
+                signer.refused(why);
                 return vec![SSH_AGENT_FAILURE];
             }
         }
@@ -1929,7 +1985,8 @@ mod proto {
 
             let mut payload = Vec::new();
             write_string(&mut payload, &blob);
-            write_string(&mut payload, &userauth(b"sid-d", None));
+            let data = userauth(b"sid-d", Some(&dest.blob()));
+            write_string(&mut payload, &data);
             payload.extend_from_slice(&u32::to_be_bytes(0));
             let out = tokio::runtime::Runtime::new()
                 .unwrap()
@@ -1940,13 +1997,13 @@ mod proto {
             // Everything a phone needs to re-verify the request on its own.
             let req = seen_req.lock().unwrap().take().unwrap();
             assert_eq!(req.key_blob, blob);
-            assert_eq!(req.data, userauth(b"sid-d", None));
+            assert_eq!(req.data, data);
             assert!(req.hops.iter().all(|h| !h.signature.is_empty()));
             assert!(req.phone_eligible());
         }
 
         #[test]
-        fn phone_eligible_only_for_a_bound_userauth_request() {
+        fn phone_eligible_only_for_a_bound_host_bound_userauth_request() {
             let (jump, dest) = (HostKey::new(1), HostKey::new(2));
             let mut auth = ConnState::default();
             bind(&mut auth, &dest, b"sid-d", false);
@@ -1958,15 +2015,58 @@ mod proto {
                 ..req_for(&dummy_key("SHA256:a"))
             };
 
-            assert!(req(userauth(b"sid-d", None), &auth.hops).phone_eligible());
+            use PhoneKeyRefusal::{NoSessionBinding, NotALogin, PlainPublickey};
+            let hostbound = |sid: &[u8]| userauth(sid, Some(&dest.blob()));
+
+            let ok = req(hostbound(b"sid-d"), &auth.hops);
+            assert!(ok.phone_eligible());
+            assert_eq!(ok.phone_refusal(), None);
+            // A server older than OpenSSH 8.9: a plain `publickey` login,
+            // which names the session but not the server. The phone
+            // refuses it, so it is not sent there.
+            let plain = req(userauth(b"sid-d", None), &auth.hops);
+            assert!(!plain.phone_eligible());
+            assert_eq!(plain.phone_refusal(), Some(PlainPublickey));
             // git commit signing: not a user-auth request.
-            assert!(!req(b"SSHSIG-ish data".to_vec(), &auth.hops).phone_eligible());
+            let git = req(b"SSHSIG-ish data".to_vec(), &auth.hops);
+            assert_eq!(git.phone_refusal(), Some(NotALogin));
             // a client that doesn't bind.
-            assert!(!req(userauth(b"sid-d", None), &[]).phone_eligible());
+            let unbound = req(hostbound(b"sid-d"), &[]);
+            assert_eq!(unbound.phone_refusal(), Some(NoSessionBinding));
             // only a forwarding bind: the destination is unknown.
-            assert!(!req(userauth(b"sid-j", None), &fwd_only.hops).phone_eligible());
-            // another session than the bound one.
-            assert!(!req(userauth(b"sid-x", None), &auth.hops).phone_eligible());
+            let forwarded = req(userauth(b"sid-j", Some(&jump.blob())), &fwd_only.hops);
+            assert_eq!(forwarded.phone_refusal(), Some(NoSessionBinding));
+            // another session than the bound one, host-bound or not.
+            assert_eq!(
+                req(hostbound(b"sid-x"), &auth.hops).phone_refusal(),
+                Some(NotALogin)
+            );
+            assert_eq!(
+                req(userauth(b"sid-x", None), &auth.hops).phone_refusal(),
+                Some(NotALogin)
+            );
+            // the bound session, but naming another host key.
+            let other = req(userauth(b"sid-d", Some(&jump.blob())), &auth.hops);
+            assert_eq!(other.phone_refusal(), Some(NotALogin));
+        }
+
+        /// What the desktop dialog shows a destination for is wider than
+        /// what a phone can check: a plain `publickey` login on a bound
+        /// connection is still a login to that session.
+        #[test]
+        fn a_plain_login_on_a_bound_connection_still_names_a_destination() {
+            let dest = HostKey::new(2);
+            let mut auth = ConnState::default();
+            bind(&mut auth, &dest, b"sid-d", false);
+            let req = |data: Vec<u8>| SignRequest {
+                hops: auth.hops.clone(),
+                data,
+                ..req_for(&dummy_key("SHA256:a"))
+            };
+            assert!(req(userauth(b"sid-d", None)).bound_login());
+            assert!(req(userauth(b"sid-d", Some(&dest.blob()))).bound_login());
+            assert!(!req(userauth(b"sid-x", None)).bound_login());
+            assert!(!req(b"SSHSIG-ish data".to_vec()).bound_login());
         }
 
         // ---- phone-held keys (sign mode, vault locked) ----------------------
@@ -1987,6 +2087,8 @@ mod proto {
             answer: PhoneAnswer,
             gate: Option<Arc<tokio::sync::Notify>>,
             seen: Arc<std::sync::Mutex<Vec<SignRequest>>>,
+            /// What the agent refused on its own, in order.
+            refused: Arc<std::sync::Mutex<Vec<PhoneKeyRefusal>>>,
         }
 
         impl FakePhone {
@@ -1996,6 +2098,7 @@ mod proto {
                     answer,
                     gate: None,
                     seen: Arc::default(),
+                    refused: Arc::default(),
                 }
             }
             fn blob(&self) -> Vec<u8> {
@@ -2018,6 +2121,10 @@ mod proto {
                     }
                     sig
                 })
+            }
+
+            fn refused(&self, why: PhoneKeyRefusal) {
+                self.refused.lock().unwrap().push(why);
             }
         }
 
@@ -2201,7 +2308,8 @@ mod proto {
             let host = HostKey::new(4);
             let conn = bound_to(&host, b"sid-ok");
             let (keys, blob, seen) = phone_store(FakePhone::new(PhoneAnswer::Deny));
-            let out = sign_with(&keys, &blob, &userauth(b"sid-ok", None), &conn);
+            let data = userauth(b"sid-ok", Some(&host.blob()));
+            let out = sign_with(&keys, &blob, &data, &conn);
             assert_eq!(out, vec![SSH_AGENT_FAILURE]);
             assert_eq!(seen.lock().unwrap().len(), 1);
         }
@@ -2211,13 +2319,16 @@ mod proto {
             let host = HostKey::new(4);
             let conn = bound_to(&host, b"sid-ok");
             let (keys, blob, _) = phone_store(FakePhone::new(PhoneAnswer::WrongSignature));
-            let out = sign_with(&keys, &blob, &userauth(b"sid-ok", None), &conn);
+            let data = userauth(b"sid-ok", Some(&host.blob()));
+            let out = sign_with(&keys, &blob, &data, &conn);
             assert_eq!(out, vec![SSH_AGENT_FAILURE]);
         }
 
         #[test]
         fn phone_key_refuses_unbound_connections_without_asking() {
-            let (keys, blob, seen) = phone_store(FakePhone::new(PhoneAnswer::Sign));
+            let phone = FakePhone::new(PhoneAnswer::Sign);
+            let refused = phone.refused.clone();
+            let (keys, blob, seen) = phone_store(phone);
             let (jump, dest) = (HostKey::new(1), HostKey::new(2));
 
             // No session-bind at all (old OpenSSH, PuTTY…).
@@ -2240,6 +2351,45 @@ mod proto {
             assert_eq!(out, vec![SSH_AGENT_FAILURE]);
 
             assert!(seen.lock().unwrap().is_empty(), "the phone was never asked");
+            // Each refusal was handed over with its reason, for the user.
+            // (Another session's challenge is refused for any key, before
+            // the phone is even considered.)
+            use PhoneKeyRefusal::{NoSessionBinding, NotALogin};
+            assert_eq!(
+                *refused.lock().unwrap(),
+                vec![NoSessionBinding, NoSessionBinding, NotALogin]
+            );
+        }
+
+        /// A server older than OpenSSH 8.9 (a NAS, say) does not offer the
+        /// host-bound method, so `ssh` asks for a plain `publickey`
+        /// signature on a connection it did bind. The phone refuses that
+        /// without showing anything: asking it would only raise a
+        /// notification that leads to an empty screen.
+        #[test]
+        fn phone_key_refuses_a_plain_publickey_login_without_asking() {
+            let phone = FakePhone::new(PhoneAnswer::Sign);
+            let refused = phone.refused.clone();
+            let (keys, blob, seen) = phone_store(phone);
+            let host = HostKey::new(4);
+            let conn = bound_to(&host, b"sid-old");
+
+            let out = sign_with(&keys, &blob, &userauth(b"sid-old", None), &conn);
+            assert_eq!(out, vec![SSH_AGENT_FAILURE]);
+            assert!(seen.lock().unwrap().is_empty(), "the phone was never asked");
+            assert_eq!(
+                *refused.lock().unwrap(),
+                vec![PhoneKeyRefusal::PlainPublickey]
+            );
+
+            // The same login, host-bound, goes to the phone.
+            let data = userauth(b"sid-old", Some(&host.blob()));
+            assert_eq!(
+                sign_with(&keys, &blob, &data, &conn)[0],
+                SSH_AGENT_SIGN_RESPONSE
+            );
+            assert_eq!(seen.lock().unwrap().len(), 1);
+            assert_eq!(refused.lock().unwrap().len(), 1);
         }
 
         #[test]
@@ -2251,7 +2401,7 @@ mod proto {
             let mut phone = FakePhone::new(PhoneAnswer::Sign);
             phone.gate = Some(gate.clone());
             let (keys, blob, seen) = phone_store(phone);
-            let data = userauth(b"sid-ok", None);
+            let data = userauth(b"sid-ok", Some(&host.blob()));
 
             rt.block_on(async {
                 let mut payload = Vec::new();
@@ -4333,7 +4483,7 @@ mod stub {
 
 pub use proto::{try_load_agent_key, ConfirmFn, HostHop, SignGuard, SignPolicy, SignRequest};
 #[cfg_attr(not(phone_approval), allow(unused_imports))]
-pub use proto::{AgentKey, PhoneSignFuture, PhoneSigner};
+pub use proto::{AgentKey, PhoneKeyRefusal, PhoneSignFuture, PhoneSigner};
 #[cfg(all(test, phone_approval))]
 pub use proto::{CallerInfo, KeyInfo};
 

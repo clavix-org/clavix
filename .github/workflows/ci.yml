@@ -324,10 +324,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # python3-cryptography: the reference relay the phone-only spec
-      # starts (tests/e2e/helpers/approve.mjs).
+      # python3-cryptography: the reference relay the phone specs start
+      # (tests/e2e/helpers/approve.mjs). openssh-server: the sshd one of
+      # them logs in to, unprivileged (tests/e2e/helpers/sshd.mjs).
       - name: Install Tauri + WebDriver system dependencies
-        run: .github/scripts/install-linux-deps.sh webkit2gtk-driver xvfb python3-cryptography
+        run: .github/scripts/install-linux-deps.sh webkit2gtk-driver xvfb python3-cryptography openssh-server
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable

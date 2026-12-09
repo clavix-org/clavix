@@ -52,6 +52,30 @@ pub enum RelayRefusal {
     MachineLimit,
 }
 
+/// What keeps a paired phone from being asked, for the tray and the
+/// desktop notification: a refusal by the relay, or one by this
+/// machine's own agent.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(not(phone_approval), allow(dead_code))]
+pub enum PhoneNotice {
+    Relay(RelayRefusal),
+    Agent(crate::ssh_agent::PhoneKeyRefusal),
+}
+
+/// The notice in force now, if any. The relay's refusals come first:
+/// they stop every request, where the agent's is about one login. Read
+/// from memory only; the tray asks every second.
+pub(crate) fn current_notice() -> Option<PhoneNotice> {
+    #[cfg(phone_approval)]
+    {
+        let sign = super::phone_sign::imp::relay_refusal();
+        let relay = sign.or_else(imp::relay_refusal).map(PhoneNotice::Relay);
+        relay.or_else(|| super::phone_sign::imp::recent_agent_refusal().map(PhoneNotice::Agent))
+    }
+    #[cfg(not(phone_approval))]
+    None
+}
+
 /// The last refusal of one pairing's requests, kept so that the settings
 /// can show it: a request fails in a terminal, far from any window.
 #[cfg_attr(not(phone_approval), allow(dead_code))]
@@ -150,7 +174,9 @@ mod imp {
         if let Some(refusal) = request_verdict(outcome) {
             REFUSAL.set(refusal);
             match refusal {
-                Some(refusal) => crate::relay_notice::refused(&NOTIFIED, refusal),
+                Some(refusal) => {
+                    crate::relay_notice::refused(&NOTIFIED, PhoneNotice::Relay(refusal))
+                }
                 None => {
                     NOTIFIED.reset();
                     let relay = CHANNEL.lock().as_ref().map(|c| c.relay.clone());
@@ -160,6 +186,12 @@ mod imp {
                 }
             }
         }
+    }
+
+    /// What the relay last refused a request of the loaded pairing for;
+    /// nothing once the pairing is unloaded (the vault locked).
+    pub(crate) fn relay_refusal() -> Option<RelayRefusal> {
+        CHANNEL.lock().as_ref().and_then(|_| REFUSAL.get())
     }
 
     /// The approval and sign pairings can sit on the same relay, and what

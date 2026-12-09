@@ -73,6 +73,10 @@ pub struct PhoneSignStatus {
     /// The relay refused this pairing's last sign request for a reason
     /// the user has to act on.
     pub relay_refusal: Option<super::phone::RelayRefusal>,
+    /// Clavix itself refused the last request for a phone's key, without
+    /// asking the phone: it could not have checked it (a server or a
+    /// client older than OpenSSH 8.9, something that is not a login).
+    pub agent_refusal: Option<crate::ssh_agent::PhoneKeyRefusal>,
 }
 
 /// A pairing kept: the new phone's key, to install on servers.
@@ -117,6 +121,7 @@ pub(crate) mod imp {
     use std::io::Write;
     use std::path::{Path, PathBuf};
     use std::sync::Arc;
+    use std::time::{Duration, Instant};
 
     use parking_lot::Mutex;
     use serde::{Deserialize, Serialize};
@@ -125,7 +130,7 @@ pub(crate) mod imp {
     use super::super::phone::{no_pairing, outdated, phone_error, relay_call_error, relay_client};
     use super::*;
     use crate::phone_sign_relay::RelayPhoneSigner;
-    use crate::ssh_agent::{self, AgentKey, SignGuard, SignPolicy};
+    use crate::ssh_agent::{self, AgentKey, PhoneKeyRefusal, SignGuard, SignPolicy};
     use clavix_approve_core::bytes::b64u;
     use clavix_approve_core::pairing::{
         pairing_url, Offer, Paired, PAIRING_VERSION, PAIRING_WINDOW,
@@ -201,7 +206,10 @@ pub(crate) mod imp {
         if let Some(refusal) = request_verdict(outcome) {
             REFUSAL.set(refusal);
             match refusal {
-                Some(refusal) => crate::relay_notice::refused(&NOTIFIED, refusal),
+                Some(refusal) => crate::relay_notice::refused(
+                    &NOTIFIED,
+                    super::super::phone::PhoneNotice::Relay(refusal),
+                ),
                 None => {
                     NOTIFIED.reset();
                     if let Some(relay) = own_relay() {
@@ -210,6 +218,65 @@ pub(crate) mod imp {
                 }
             }
         }
+    }
+
+    /// What the relay last refused a sign request for, as kept in
+    /// memory (`status` also checks that a pairing is still stored).
+    pub(crate) fn relay_refusal() -> Option<super::super::phone::RelayRefusal> {
+        REFUSAL.get()
+    }
+
+    /// What the agent itself last refused a request for a phone's key
+    /// for, and when. Kept apart from the relay's refusals: nothing is
+    /// wrong with the pairing, one login could not be served.
+    static AGENT_REFUSAL: Mutex<Option<(PhoneKeyRefusal, Instant)>> = Mutex::new(None);
+    static AGENT_NOTIFIED: crate::relay_notice::Notified = crate::relay_notice::Notified::new();
+
+    /// How long the tray goes on showing a refusal by the agent. It is
+    /// about one login, not about the pairing: left there, it would
+    /// still be shown days later on a machine that rarely uses the
+    /// phone's key. The settings keep it until the next request.
+    const AGENT_REFUSAL_SHOWN: Duration = Duration::from_secs(15 * 60);
+
+    /// Record what the agent did with a request for a phone's key: a
+    /// refusal of its own (`ssh` only says "agent refused operation"),
+    /// or `None` once a request is passed on to the phone.
+    pub(crate) fn note_agent_refusal(why: Option<PhoneKeyRefusal>) {
+        *AGENT_REFUSAL.lock() = why.map(|why| (why, Instant::now()));
+        match why {
+            Some(why) => crate::relay_notice::refused(
+                &AGENT_NOTIFIED,
+                super::super::phone::PhoneNotice::Agent(why),
+            ),
+            None => AGENT_NOTIFIED.reset(),
+        }
+    }
+
+    /// The agent's last refusal, until a request goes to the phone.
+    pub(crate) fn agent_refusal() -> Option<PhoneKeyRefusal> {
+        AGENT_REFUSAL.lock().map(|(why, _)| why)
+    }
+
+    /// The agent's last refusal while it is news (`AGENT_REFUSAL_SHOWN`).
+    pub(crate) fn recent_agent_refusal() -> Option<PhoneKeyRefusal> {
+        still_shown(*AGENT_REFUSAL.lock(), Instant::now())
+    }
+
+    fn still_shown(
+        last: Option<(PhoneKeyRefusal, Instant)>,
+        now: Instant,
+    ) -> Option<PhoneKeyRefusal> {
+        last.filter(|(_, at)| now.saturating_duration_since(*at) < AGENT_REFUSAL_SHOWN)
+            .map(|(why, _)| why)
+    }
+
+    /// The pairing changed or went away: what was refused before shows
+    /// again at the next request, if it still is.
+    fn forget_refusals() {
+        REFUSAL.set(None);
+        NOTIFIED.reset();
+        *AGENT_REFUSAL.lock() = None;
+        AGENT_NOTIFIED.reset();
     }
 
     /// Clear this pairing's refusal when it is on `relay`, which just
@@ -290,15 +357,17 @@ pub(crate) mod imp {
     }
 
     fn save_pairing(dir: &Path, pairing: &Pairing) -> Result<()> {
-        // A phone added or forgotten: what the relay refused before
-        // shows again at the next request, if it still does.
-        REFUSAL.set(None);
-        NOTIFIED.reset();
+        // A phone added or forgotten: what was refused before shows
+        // again at the next request, if it still is.
+        forget_refusals();
         core_state::save(dir, pairing).map_err(|e| storage_error(dir, e))
     }
 
     /// Forget the pairing and its options.
     fn remove_all(dir: &Path) -> Result<()> {
+        // No pairing, nothing to say about it (the tray reads the slots
+        // without looking for the files).
+        forget_refusals();
         core_state::remove(dir).map_err(|e| storage_error(dir, e))?;
         match std::fs::remove_file(dir.join(OPTIONS_FILE)) {
             Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(storage_error(dir, e)),
@@ -351,6 +420,7 @@ pub(crate) mod imp {
             locked_agent_running,
             socket_path: None,
             relay_refusal: pairing.as_ref().and_then(|_| REFUSAL.get()),
+            agent_refusal: pairing.as_ref().and_then(|_| agent_refusal()),
         })
     }
 
@@ -935,6 +1005,22 @@ pub(crate) mod imp {
             assert_eq!(verdict(SignError::Revoked), None);
         }
 
+        /// The tray shows a refusal by the agent for a while only: it is
+        /// about one login, and would otherwise outlive it by days.
+        #[test]
+        fn an_agent_refusal_leaves_the_tray_after_a_while() {
+            let at = Instant::now();
+            let last = Some((PhoneKeyRefusal::PlainPublickey, at));
+            assert_eq!(still_shown(None, at), None);
+            assert_eq!(still_shown(last, at), Some(PhoneKeyRefusal::PlainPublickey));
+            let later = at + AGENT_REFUSAL_SHOWN - Duration::from_secs(1);
+            assert_eq!(
+                still_shown(last, later),
+                Some(PhoneKeyRefusal::PlainPublickey)
+            );
+            assert_eq!(still_shown(last, at + AGENT_REFUSAL_SHOWN), None);
+        }
+
         #[test]
         fn phone_sign_status_reflects_what_is_stored() {
             let tmp = tempfile::tempdir().unwrap();
@@ -1426,6 +1512,7 @@ pub fn phone_sign_status(_state: State<'_, AppState>) -> Result<PhoneSignStatus>
         locked_agent_running: false,
         socket_path: None,
         relay_refusal: None,
+        agent_refusal: None,
     })
 }
 

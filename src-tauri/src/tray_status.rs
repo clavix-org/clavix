@@ -16,6 +16,8 @@ use image::{Rgba, RgbaImage};
 use parking_lot::Mutex;
 use tauri::{AppHandle, Manager};
 
+use crate::commands::phone::{PhoneNotice, RelayRefusal};
+use crate::ssh_agent::PhoneKeyRefusal;
 use crate::state::AppState;
 
 /// What the tray shows. `agent` is the locked-vault agent: the phone's
@@ -68,6 +70,61 @@ pub fn current(app: &AppHandle) -> TrayState {
     }
 }
 
+/// Everything the tray shows: the vault and agent state, and what keeps
+/// the paired phone from being asked, if anything does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TrayView {
+    pub state: TrayState,
+    pub notice: Option<PhoneNotice>,
+}
+
+impl From<TrayState> for TrayView {
+    fn from(state: TrayState) -> Self {
+        Self {
+            state,
+            notice: None,
+        }
+    }
+}
+
+/// The view as of now.
+pub fn view(app: &AppHandle) -> TrayView {
+    TrayView {
+        state: current(app),
+        notice: crate::commands::phone::current_notice(),
+    }
+}
+
+/// The line under the status when a phone request was refused before it
+/// reached the phone. A failed login only says "agent refused operation"
+/// in a terminal; with the vault locked, this menu is all of Clavix that
+/// is on screen. Short: the settings and the notification say more.
+pub fn notice_label(notice: PhoneNotice, locale: &str) -> &'static str {
+    use PhoneKeyRefusal::{NoSessionBinding, NotALogin, PlainPublickey};
+    use RelayRefusal::{MachineLimit, SubscriptionRequired};
+    let en = locale == "en";
+    match notice {
+        PhoneNotice::Relay(SubscriptionRequired) if en => "Phone: subscription required",
+        PhoneNotice::Relay(SubscriptionRequired) => "Téléphone : abonnement requis",
+        PhoneNotice::Relay(MachineLimit) if en => "Phone: machine limit reached",
+        PhoneNotice::Relay(MachineLimit) => "Téléphone : limite de machines atteinte",
+        PhoneNotice::Agent(PlainPublickey) if en => {
+            "Phone not asked: server too old (OpenSSH < 8.9)"
+        }
+        PhoneNotice::Agent(PlainPublickey) => {
+            "Téléphone non sollicité : serveur trop ancien (OpenSSH < 8.9)"
+        }
+        PhoneNotice::Agent(NoSessionBinding) if en => {
+            "Phone not asked: SSH client too old (OpenSSH < 8.9)"
+        }
+        PhoneNotice::Agent(NoSessionBinding) => {
+            "Téléphone non sollicité : client SSH trop ancien (OpenSSH < 8.9)"
+        }
+        PhoneNotice::Agent(NotALogin) if en => "Phone not asked: not an SSH login",
+        PhoneNotice::Agent(NotALogin) => "Téléphone non sollicité : pas une connexion SSH",
+    }
+}
+
 /// The status line at the top of the menu, also the tooltip after
 /// "Clavix — ". `None`: no line.
 pub fn status_label(state: TrayState, locale: &str) -> Option<&'static str> {
@@ -100,6 +157,8 @@ pub fn open_label(state: TrayState, locale: &str) -> &'static str {
 /// The colours of the marks, for an icon drawn in `ink` (the padlock's
 /// body). The dot is green whatever the style: it means "serving".
 const GREEN: Rgba<u8> = Rgba([34, 197, 94, 255]);
+/// The notice dot: "look here", whatever the style.
+const AMBER: Rgba<u8> = Rgba([245, 158, 11, 255]);
 pub const CLEAR: Rgba<u8> = Rgba([0, 0, 0, 0]);
 
 /// Draw the marks of `state` on a tray icon, each inside a one-unit ring
@@ -135,6 +194,18 @@ fn padlock_at(x: f32, y: f32) -> bool {
     let in_shackle = (20.0..29.0).contains(&x) && (14.0..21.0).contains(&y);
     let hollow = (22.0..27.0).contains(&x) && (16.0..21.0).contains(&y);
     body || (in_shackle && !hollow)
+}
+
+/// Mark the icon for a notice: an amber dot where the "serving" dot goes,
+/// over it if it is there. The agent may well be serving; what matters
+/// now is that a request did not get to the phone.
+pub fn decorate_notice(img: &mut RgbaImage, halo: Rgba<u8>) {
+    let scale = img.width() as f32 / 32.0;
+    let shape = |x: f32, y: f32| {
+        let (dx, dy) = (x / scale - 26.0, y / scale - 6.0);
+        dx * dx + dy * dy <= 4.5 * 4.5
+    };
+    stamp(img, &shape, AMBER, halo);
 }
 
 /// Paint a one-unit ring of `halo` around `shape`, then fill it with
@@ -202,8 +273,8 @@ fn blend(old: Rgba<u8>, colour: Rgba<u8>, cover: f32) -> Rgba<u8> {
     ])
 }
 
-/// The last state shown, so a tick that finds nothing new does nothing.
-static SHOWN: Mutex<Option<TrayState>> = Mutex::new(None);
+/// The last view shown, so a tick that finds nothing new does nothing.
+static SHOWN: Mutex<Option<TrayView>> = Mutex::new(None);
 
 /// Show the state again now (a style or language change), even if it is
 /// the one already shown.
@@ -211,12 +282,12 @@ pub fn invalidate() {
     *SHOWN.lock() = None;
 }
 
-/// Recompute the state every second and hand a change to `apply`.
-pub fn spawn_watcher(app: &AppHandle, apply: fn(&AppHandle, TrayState)) {
+/// Recompute the view every second and hand a change to `apply`.
+pub fn spawn_watcher(app: &AppHandle, apply: fn(&AppHandle, TrayView)) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         loop {
-            let now = current(&app);
+            let now = view(&app);
             let changed = {
                 let mut shown = SHOWN.lock();
                 let changed = *shown != Some(now);
@@ -326,6 +397,45 @@ mod tests {
         assert_eq!(status_label(TrayState::NoAccount, "fr"), None);
     }
 
+    #[test]
+    fn a_notice_turns_the_dot_amber_whatever_the_state() {
+        // Over the green dot of a serving agent.
+        let mut img = logo();
+        decorate(&mut img, TrayState::Locked { agent: true }, INK, CLEAR);
+        decorate_notice(&mut img, CLEAR);
+        assert_eq!(*img.get_pixel(26, 6), AMBER);
+        assert_eq!(*img.get_pixel(20, 28), INK, "the padlock stays");
+        assert!(img.pixels().all(|p| *p != GREEN));
+
+        // And where there was no dot at all (an open vault).
+        let mut img = logo();
+        decorate(&mut img, TrayState::Unlocked, INK, CLEAR);
+        decorate_notice(&mut img, CLEAR);
+        assert_eq!(*img.get_pixel(26, 6), AMBER);
+        assert_eq!(*img.get_pixel(5, 5), *logo().get_pixel(5, 5));
+    }
+
+    #[test]
+    fn the_notice_line_says_what_stopped_the_phone() {
+        use PhoneKeyRefusal::{NoSessionBinding, NotALogin, PlainPublickey};
+        use RelayRefusal::{MachineLimit, SubscriptionRequired};
+        let relay = |r, locale| notice_label(PhoneNotice::Relay(r), locale);
+        let agent = |r, locale| notice_label(PhoneNotice::Agent(r), locale);
+        assert_eq!(
+            relay(SubscriptionRequired, "fr"),
+            "Téléphone : abonnement requis"
+        );
+        assert_eq!(
+            relay(SubscriptionRequired, "en"),
+            "Phone: subscription required"
+        );
+        assert!(relay(MachineLimit, "").contains("limite de machines"));
+        assert!(agent(PlainPublickey, "en").contains("server too old"));
+        assert!(agent(PlainPublickey, "fr").contains("serveur trop ancien"));
+        assert!(agent(NoSessionBinding, "en").contains("SSH client too old"));
+        assert!(agent(NotALogin, "fr").contains("pas une connexion SSH"));
+    }
+
     /// `CLAVIX_TRAY_PREVIEW=<dir> cargo test tray_preview -- --ignored`
     /// writes every state in every style there, to look at.
     #[test]
@@ -363,6 +473,10 @@ mod tests {
                 };
                 decorate(&mut img, state, ink, halo);
                 img.save(dir.join(format!("{style}-{name}.png"))).unwrap();
+                // The same with a notice: the dot turns amber.
+                decorate_notice(&mut img, halo);
+                img.save(dir.join(format!("{style}-{name}-notice.png")))
+                    .unwrap();
             }
         }
     }

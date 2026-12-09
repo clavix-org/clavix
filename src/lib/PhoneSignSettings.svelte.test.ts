@@ -28,6 +28,7 @@ const UNPAIRED = {
   useWhenLocked: false,
   lockedAgentRunning: false,
   relayRefusal: null,
+  agentRefusal: null,
 };
 const PAIRED = {
   ...UNPAIRED,
@@ -120,6 +121,28 @@ describe("PhoneSignSettings", () => {
     setup(PAIRED);
     await flush();
     expect(document.querySelector(".phone-sign-refusal")).toBeNull();
+  });
+
+  it("says why Clavix itself did not pass the last request on to the phone", async () => {
+    // A server older than OpenSSH 8.9: `ssh` only printed "agent refused
+    // operation", and the phone was never asked.
+    setup({ ...PAIRED, agentRefusal: "plain_publickey" });
+    await flush();
+    const text = () => document.querySelector(".phone-sign-agent-refusal")?.textContent ?? "";
+    expect(text()).toContain("OpenSSH");
+    expect(text()).toMatch(/8\.9/);
+    cleanup();
+    setup({ ...PAIRED, agentRefusal: "no_session_binding" });
+    await flush();
+    expect(text()).toMatch(/client SSH|SSH client/);
+    cleanup();
+    setup({ ...PAIRED, agentRefusal: "not_a_login" });
+    await flush();
+    expect(text()).toContain("git");
+    cleanup();
+    setup(PAIRED);
+    await flush();
+    expect(document.querySelector(".phone-sign-agent-refusal")).toBeNull();
   });
 
   it("lists the signing phones with their key and the locked-vault switch", async () => {
