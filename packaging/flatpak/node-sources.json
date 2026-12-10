@@ -1366,10 +1366,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz",
-    "sha512": "bbf3b7bf06e9b7384cb372f57d013cd9948b1d041fb68e60c99cf0b5e54813279a63915ced1e1d6a917f06f46849815ea9f064e26d15d5569fab93e3bf6e70bc",
+    "url": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
+    "sha512": "3fb54cab6eb937cf9081bf28e9d3e9c8682ae283daf242da2ca39a750bdae5393e2703c02d7461f5322a3775389a8c57248505acc15b82a83d0f9e05b96a4681",
     "dest": "npm-registry/css-what/-",
-    "dest-filename": "css-what-6.2.2.tgz"
+    "dest-filename": "css-what-8.1.0.tgz"
   },
   {
     "type": "file",
@@ -4797,7 +4797,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"6.2.2\"}, \"name\": \"css-what\", \"time\": {\"6.2.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.2.2\": {\"dist\": {\"integrity\": \"sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==\", \"tarball\": \"http://127.0.0.1:4873/css-what/-/css-what-6.2.2.tgz\"}, \"name\": \"css-what\", \"version\": \"6.2.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"8.1.0\"}, \"name\": \"css-what\", \"time\": {\"8.1.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.1.0\": {\"dist\": {\"integrity\": \"sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==\", \"tarball\": \"http://127.0.0.1:4873/css-what/-/css-what-8.1.0.tgz\"}, \"name\": \"css-what\", \"version\": \"8.1.0\"}}}",
     "dest": "npm-registry/css-what",
     "dest-filename": "packument.json"
   },
