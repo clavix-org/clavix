@@ -73,10 +73,12 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
 
+      # elfutils is only a Recommends of flatpak-builder, yet the build dies
+      # without its eu-strip the moment it splits out debug info.
       - name: Install flatpak and flatpak-builder
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder elfutils
 
       # flatpak-builder sandboxes each build step with bubblewrap, which needs
       # an unprivileged user namespace. Ubuntu 24.04 denies those through
