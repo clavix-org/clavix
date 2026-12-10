@@ -983,6 +983,43 @@ mod tests {
         assert_eq!(dec, original);
     }
 
+    // Known-answer vector for the RSA side, made with OpenSSL and not with
+    // this crate (see tests/fixtures/rsa/README.md): a type-4 EncString, as
+    // a server sends an organization key, must open to the bytes OpenSSL
+    // encrypted. Every other RSA test here stops at a parse error, so this
+    // is the one that stops a bump of `rsa` or `sha1` from silently
+    // breaking — or changing — how organization keys are unwrapped.
+    #[test]
+    fn decrypt_org_key_opens_an_openssl_rsa_oaep_sha1_ciphertext() {
+        let der = STANDARD
+            .decode(include_str!("../tests/fixtures/rsa/private-key.pkcs8.b64").trim())
+            .unwrap();
+        let private_key = RsaPrivateKey::from_pkcs8_der(&der).unwrap();
+        let ciphertext = include_str!("../tests/fixtures/rsa/oaep-sha1-ciphertext.b64").trim();
+        let expected: Vec<u8> = (0u8..64).collect();
+
+        let wire = format!("4.{ciphertext}");
+        let plain = EncString::parse(&wire)
+            .unwrap()
+            .decrypt_rsa(&private_key)
+            .unwrap();
+        assert_eq!(plain, expected);
+
+        // The same through the path a sync takes.
+        let user_key = deterministic_sym_key(1);
+        let org_key = decrypt_org_key(&user_key, Some(&private_key), &wire).unwrap();
+        assert_eq!(org_key.to_bytes().as_slice(), expected.as_slice());
+
+        // One flipped bit: refused, not opened to something else.
+        let mut tampered = STANDARD.decode(ciphertext).unwrap();
+        tampered[100] ^= 1;
+        assert!(EncString::Rsa2048OaepSha1 {
+            ciphertext: tampered
+        }
+        .decrypt_rsa(&private_key)
+        .is_err());
+    }
+
     #[test]
     fn decrypt_sym_rejects_rsa_encstring() {
         let key = deterministic_sym_key(2);

@@ -1142,6 +1142,45 @@ mod generate_tests {
         assert!(out.public_key.starts_with("ecdsa-sha2-nistp256 "));
     }
 
+    /// Known-answer test for passphrase-protected keys: files written by
+    /// `ssh-keygen` (bcrypt KDF, aes256-ctr) must open to the key whose
+    /// fingerprint `ssh-keygen -l` prints. Run it on any `ssh-key` bump:
+    /// the KDF and the cipher sit under it, and no other test here reads
+    /// a key that this code did not encrypt itself.
+    #[test]
+    fn keys_encrypted_by_ssh_keygen_open_with_their_passphrase() {
+        for (pem, prefix, fingerprint) in [
+            (
+                include_str!("../../tests/fixtures/ssh/ed25519-encrypted"),
+                "ssh-ed25519 ",
+                "SHA256:DyAmGHjJEQNxl6Sjs3eICFcEAJoJ/BD+AdnS42hrM5g",
+            ),
+            (
+                include_str!("../../tests/fixtures/ssh/rsa-2048-encrypted"),
+                "ssh-rsa ",
+                "SHA256:iwwqy9Y/8WrsRs3dZEgIfYAOI1yfJXsvFSFRzGcZoTo",
+            ),
+        ] {
+            let out =
+                decrypt_ssh_private_key(pem.into(), Some("clavix-test-passphrase".into())).unwrap();
+            assert_eq!(out.key_fingerprint, fingerprint);
+            assert!(out.public_key.starts_with(prefix), "{}", out.public_key);
+            assert!(!out.private_key.contains("ENCRYPTED"));
+            // What comes out is a plain key the agent can load as is.
+            let again = decrypt_ssh_private_key(out.private_key, None).unwrap();
+            assert_eq!(again.key_fingerprint, fingerprint);
+
+            assert!(matches!(
+                decrypt_ssh_private_key(pem.into(), Some("not-the-passphrase".into())),
+                Err(Error::SshWrongPassphrase)
+            ));
+            assert!(matches!(
+                decrypt_ssh_private_key(pem.into(), None),
+                Err(Error::SshPassphraseRequired)
+            ));
+        }
+    }
+
     #[test]
     fn dsa_keys_are_rejected_before_any_passphrase() {
         let pem = include_str!("../../tests/fixtures/ssh/dsa");
