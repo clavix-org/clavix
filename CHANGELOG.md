@@ -5,6 +5,18 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.41.0](https://github.com/clavix-org/clavix/compare/v0.40.2...v0.41.0) (2026-12-10)
+
+
+### Features
+
+* **flatpak:** publish a signed Flatpak repository on every release ([#610](https://github.com/clavix-org/clavix/issues/610)) ([6d1ec28](https://github.com/clavix-org/clavix/commit/6d1ec28696ed1758a5b6b330ad38aa576b16d7a6))
+
+
+### Bug Fixes
+
+* **deps:** clear the p521 and css-what advisories ([#608](https://github.com/clavix-org/clavix/issues/608)) ([620a3ea](https://github.com/clavix-org/clavix/commit/620a3ea761c2e57e4f6c39119aa6bf7cd65937fd))
+
 ## [0.40.2](https://github.com/clavix-org/clavix/compare/v0.40.1...v0.40.2) (2026-12-09)
 
 
