@@ -1711,6 +1711,72 @@ mod proto {
             );
         }
 
+        /// Known-answer test for RSA: PKCS#1 v1.5 signatures are
+        /// deterministic, so the agent's answer for a fixture key must be
+        /// byte for byte the one OpenSSL gives (`openssl dgst -sha256
+        /// -sign`, `-sha512`; see tests/fixtures/ssh/README.md). Run it on
+        /// any `rsa` / `ssh-key` / `sha2` bump: the round trip through our
+        /// own verifier would still pass if both halves drifted together.
+        #[test]
+        fn rsa_signatures_match_openssl() {
+            fn unhex(s: &str) -> Vec<u8> {
+                let s = s.trim();
+                (0..s.len())
+                    .step_by(2)
+                    .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+                    .collect()
+            }
+            let key =
+                try_load_agent_key(include_str!("../tests/fixtures/ssh/rsa-2048"), "fallback")
+                    .unwrap()
+                    .expect("RSA keys are loaded");
+            assert_eq!(key.algorithm, "ssh-rsa");
+            assert_eq!(
+                key.fingerprint, "SHA256:nlBdJNYcFAzb5KfCR4GryYXfxxQ7VqydxfL/JJlYkpE",
+                "the fingerprint ssh-keygen -l prints for this key"
+            );
+            let pub_blob = key.pub_blob.clone();
+            let keys: KeyStore = Arc::new(Mutex::new(vec![key]));
+            let sha256 = unhex(include_str!(
+                "../tests/fixtures/ssh/rsa-2048.sample.rsa-sha2-256.hex"
+            ));
+            let sha512 = unhex(include_str!(
+                "../tests/fixtures/ssh/rsa-2048.sample.rsa-sha2-512.hex"
+            ));
+
+            // flags 0 is the retired SHA-1 `ssh-rsa`: answered in SHA-256.
+            for (flags, algo, expected) in [
+                (SSH_AGENT_RSA_SHA2_256, "rsa-sha2-256", &sha256),
+                (SSH_AGENT_RSA_SHA2_512, "rsa-sha2-512", &sha512),
+                (0, "rsa-sha2-256", &sha256),
+            ] {
+                let mut payload = Vec::new();
+                write_string(&mut payload, &pub_blob);
+                write_string(&mut payload, b"sample");
+                payload.extend_from_slice(&u32::to_be_bytes(flags));
+                let guard = SignGuard::new(SignPolicy::Never, None);
+                let out = tokio::runtime::Runtime::new()
+                    .unwrap()
+                    .block_on(handle_sign(
+                        &keys,
+                        &guard,
+                        &payload,
+                        None,
+                        &ConnState::default(),
+                    ));
+                assert_eq!(out[0], SSH_AGENT_SIGN_RESPONSE, "flags {flags}");
+                let sig_blob = SshReader::new(&out[1..]).read_string().unwrap();
+                let mut sig = SshReader::new(sig_blob);
+                assert_eq!(sig.read_string().unwrap(), algo.as_bytes(), "flags {flags}");
+                assert_eq!(
+                    sig.read_string().unwrap(),
+                    expected.as_slice(),
+                    "flags {flags}"
+                );
+                assert!(sig.is_empty());
+            }
+        }
+
         // ---- session-bind@openssh.com ------------------------------------
 
         /// A fake server host key (Ed25519, fixed seed) able to sign
