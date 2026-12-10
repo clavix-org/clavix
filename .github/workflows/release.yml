@@ -648,6 +648,27 @@ jobs:
           FILE: ${{ steps.pack.outputs.file }}
         run: gh release upload "$TAG" "$FILE" --clobber
 
+  # The Flatpak, built from the tag and published as a Flatpak repository on
+  # this repo's GitHub Pages site (see flatpak.yml). After `build` for the
+  # same reason as `frontend`: the bundle is attached to the release
+  # tauri-action creates. A called workflow gets no more than the calling job
+  # grants, hence the explicit list.
+  flatpak:
+    name: Flatpak
+    needs: build
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      pages: write
+    uses: ./.github/workflows/flatpak.yml
+    with:
+      tag: ${{ github.event.inputs.tag || github.ref_name }}
+      publish: true
+    secrets:
+      FLATPAK_GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+
   # Posts a release notification to a Discord channel after every
   # platform-build job has succeeded. Silently no-ops when the secret
   # is unset (forks, manual dry-runs) so the workflow itself never
