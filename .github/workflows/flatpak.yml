@@ -73,13 +73,10 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.ref }}
 
-      # elfutils is only a Recommends of flatpak-builder, yet the build dies
-      # without its eu-strip the moment it splits out debug info.
-      - name: Install flatpak and flatpak-builder
+      - name: Install flatpak
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder elfutils
-
+          sudo apt-get install -y --no-install-recommends flatpak dbus-daemon
       # flatpak-builder sandboxes each build step with bubblewrap, which needs
       # an unprivileged user namespace. Ubuntu 24.04 denies those through
       # AppArmor unless the binary has a profile; a no-op where the runner
@@ -87,10 +84,15 @@ jobs:
       - name: Allow unprivileged user namespaces
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 
-      - name: Install the GNOME SDK and build extensions
+      # flatpak-builder comes from Flathub, not from apt: Ubuntu 24.04 ships
+      # 1.4.2, whose cmake support installs libraries into /app/lib64, where
+      # the next module's pkg-config does not look (libayatana-indicator then
+      # fails to find libayatana-ido).
+      - name: Install flatpak-builder, the GNOME SDK and build extensions
         run: |
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install --user -y --noninteractive flathub \
+            org.flatpak.Builder \
             org.gnome.Platform//51 org.gnome.Sdk//51 \
             org.freedesktop.Sdk.Extension.rust-stable//26.08 \
             org.freedesktop.Sdk.Extension.node22//26.08
@@ -123,7 +125,16 @@ jobs:
           if [ -n "$KEY" ]; then
             sign=(--gpg-sign="$KEY" --gpg-homedir="$GNUPGHOME")
           fi
-          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+          # XDG_DATA_HOME is set inside the sandbox on purpose: the builder
+          # looks the SDK up on the host with its own environment, and its
+          # sandboxed data dir holds no user installation. `flatpak run
+          # --env` cannot do it, flatpak overwrites that variable.
+          #
+          # dbus-run-session: the sandboxed builder reaches the host through
+          # the Flatpak portal on the session bus, and a runner has none.
+          dbus-run-session -- flatpak run --command=env org.flatpak.Builder \
+            XDG_DATA_HOME="$HOME/.local/share" \
+            flatpak-builder --user --force-clean --disable-rofiles-fuse \
             --default-branch=stable "${sign[@]}" \
             --state-dir="$RUNNER_TEMP/flatpak-state" \
             --repo="$RUNNER_TEMP/flatpak-repo" \
