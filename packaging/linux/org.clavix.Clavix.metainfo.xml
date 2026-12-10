@@ -5,8 +5,8 @@
   <project_license>GPL-3.0-or-later</project_license>
 
   <name>Clavix</name>
-  <summary>Desktop client for Vaultwarden and Bitwarden</summary>
-  <summary xml:lang="fr">Client de bureau pour Vaultwarden et Bitwarden</summary>
+  <summary>Vaultwarden and Bitwarden client</summary>
+  <summary xml:lang="fr">Client Vaultwarden et Bitwarden</summary>
 
   <developer id="org.clavix">
     <name>Jériel</name>
@@ -53,19 +53,19 @@
   <screenshots>
     <screenshot type="default">
       <caption>Browse your vault by folder and organization, with live TOTP codes</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/master/assets/screenshots/01-vault-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/86e5b870cb7cdcf1fcc4ddc2b6302308ea41ae30/assets/screenshots/01-vault-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Shared organization collections in the dark theme</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/master/assets/screenshots/02-collection-dark.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/86e5b870cb7cdcf1fcc4ddc2b6302308ea41ae30/assets/screenshots/02-collection-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>SSH keys stored in the vault and served by the built-in SSH agent</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/master/assets/screenshots/03-ssh-key.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/86e5b870cb7cdcf1fcc4ddc2b6302308ea41ae30/assets/screenshots/03-ssh-key.png</image>
     </screenshot>
     <screenshot>
       <caption>A security audit for breached, reused and weak passwords</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/master/assets/screenshots/04-security-audit.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/clavix-org/clavix/86e5b870cb7cdcf1fcc4ddc2b6302308ea41ae30/assets/screenshots/04-security-audit.png</image>
     </screenshot>
   </screenshots>
 
@@ -84,6 +84,14 @@
   </supports>
 
   <content_rating type="oars-1.1"/>
+
+  <!-- Banner colours in software centers: mint from the brand palette in
+       light mode, a teal darker than the icon tile (#0b5c5e) in dark mode,
+       so the icon stands out on both. -->
+  <branding>
+    <color type="primary" scheme_preference="light">#bfe9e4</color>
+    <color type="primary" scheme_preference="dark">#063536</color>
+  </branding>
 
   <releases>
 
