@@ -1,0 +1,188 @@
+name: Flatpak
+
+# Builds Clavix as a Flatpak and, on a release, publishes it as a Flatpak
+# repository on this repo's GitHub Pages site:
+#
+#   flatpak install --user https://clavix-org.github.io/clavix/org.clavix.Clavix.flatpakref
+#
+# Clavix distributes its own Flatpak rather than going through Flathub.
+#
+# Three ways in:
+#
+# - release.yml calls it with `publish: true` once the release exists;
+# - a pull request that touches the packaging builds it without publishing,
+#   so a manifest that no longer builds is caught before a tag, not on one;
+# - a manual run rebuilds any tag, and republishes it if asked to.
+#
+# The Pages site is replaced wholesale on every publish and holds the latest
+# release only (see scripts/flatpak-repo.sh for why that loses nothing).
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Tag to build"
+        type: string
+        required: true
+      publish:
+        description: "Publish the repository and attach the bundle to the release"
+        type: boolean
+        default: false
+    secrets:
+      FLATPAK_GPG_PRIVATE_KEY:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build (e.g. v0.40.2)"
+        type: string
+        required: true
+      publish:
+        description: "Publish the repository and attach the bundle to the release"
+        type: boolean
+        default: false
+  pull_request:
+    branches: [master]
+    paths:
+      - "packaging/flatpak/**"
+      - "packaging/linux/**"
+      - "scripts/flatpak-repo.sh"
+      - ".github/workflows/flatpak.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flatpak-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+env:
+  BASE_URL: https://clavix-org.github.io/clavix
+
+jobs:
+  build:
+    name: Flatpak build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Install flatpak and flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder
+
+      # flatpak-builder sandboxes each build step with bubblewrap, which needs
+      # an unprivileged user namespace. Ubuntu 24.04 denies those through
+      # AppArmor unless the binary has a profile; a no-op where the runner
+      # image already allows them.
+      - name: Allow unprivileged user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Install the GNOME SDK and build extensions
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub \
+            org.gnome.Platform//51 org.gnome.Sdk//51 \
+            org.freedesktop.Sdk.Extension.rust-stable//26.08 \
+            org.freedesktop.Sdk.Extension.node22//26.08
+
+      # The key lives in a keyring of its own, created for this job. A publish
+      # without the secret must fail here rather than put out an unsigned
+      # repo that clients would then refuse to update from.
+      - name: Import the repository signing key
+        id: gpg
+        if: ${{ inputs.publish }}
+        env:
+          FLATPAK_GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$FLATPAK_GPG_PRIVATE_KEY" ]; then
+            echo "::error::FLATPAK_GPG_PRIVATE_KEY is not set: refusing to publish an unsigned Flatpak repository."
+            exit 1
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          printf '%s' "$FLATPAK_GPG_PRIVATE_KEY" | gpg --batch --import
+          key="$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "fpr" { print $10; exit }')"
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        env:
+          KEY: ${{ steps.gpg.outputs.key }}
+        run: |
+          sign=()
+          if [ -n "$KEY" ]; then
+            sign=(--gpg-sign="$KEY" --gpg-homedir="$GNUPGHOME")
+          fi
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --default-branch=stable "${sign[@]}" \
+            --state-dir="$RUNNER_TEMP/flatpak-state" \
+            --repo="$RUNNER_TEMP/flatpak-repo" \
+            "$RUNNER_TEMP/flatpak-build" \
+            packaging/flatpak/org.clavix.Clavix.yml
+
+      - name: Assemble the repository site
+        env:
+          KEY: ${{ steps.gpg.outputs.key }}
+        run: scripts/flatpak-repo.sh "$RUNNER_TEMP/flatpak-repo" "$RUNNER_TEMP/flatpak-site" "$BASE_URL" $KEY
+
+      # A single file for whoever wants to install without adding a remote.
+      # It carries the repo URL, so an install from it still gets updates.
+      - name: Build the single-file bundle
+        id: bundle
+        env:
+          TAG: ${{ inputs.tag || 'pr' }}
+          KEY: ${{ steps.gpg.outputs.key }}
+        run: |
+          file="clavix-${TAG#v}-x86_64.flatpak"
+          args=(--runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo)
+          if [ -n "$KEY" ]; then
+            gpg --export "$KEY" > "$RUNNER_TEMP/clavix-flatpak.gpg"
+            args+=(--repo-url="$BASE_URL/repo/" --gpg-keys="$RUNNER_TEMP/clavix-flatpak.gpg")
+          fi
+          flatpak build-bundle "${args[@]}" "$RUNNER_TEMP/flatpak-site/repo" "$file" org.clavix.Clavix stable
+          sha256sum "$file"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - name: Attest build provenance
+        if: ${{ inputs.publish }}
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.bundle.outputs.file }}
+
+      - name: Attach the bundle to the release
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          FILE: ${{ steps.bundle.outputs.file }}
+        run: gh release upload "$TAG" "$FILE" --clobber
+
+      - name: Upload the repository site
+        if: ${{ inputs.publish }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/flatpak-site
+
+  deploy:
+    name: Publish the Flatpak repository
+    needs: build
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

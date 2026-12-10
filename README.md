@@ -417,10 +417,25 @@ tauri/custom-protocol,phone-approval`. It adds one git dependency,
 
 ## Flatpak
 
-[`packaging/flatpak/org.clavix.Clavix.yml`](packaging/flatpak/org.clavix.Clavix.yml)
-builds Clavix as a Flatpak on the GNOME 51 runtime, from the working
-tree and without network access. It is not on Flathub yet. To build and
-install it:
+Clavix publishes its own Flatpak repository, rebuilt and signed on every
+release. It is not on Flathub. To install it:
+
+```bash
+flatpak install --user https://clavix-org.github.io/clavix/org.clavix.Clavix.flatpakref
+flatpak run org.clavix.Clavix
+```
+
+`flatpak update` then follows new releases. The GNOME runtime comes from
+Flathub, which the install adds if the machine does not have it. Each
+release also carries a single-file `clavix-<version>-x86_64.flatpak`
+bundle, for an install without adding the remote first. Both are x86_64
+only for now.
+
+The repository is produced by
+[`.github/workflows/flatpak.yml`](.github/workflows/flatpak.yml) from
+[`packaging/flatpak/org.clavix.Clavix.yml`](packaging/flatpak/org.clavix.Clavix.yml),
+which builds on the GNOME 51 runtime, from the working tree and without
+network access. To build and install it yourself:
 
 ```bash
 flatpak install --user flathub org.gnome.Sdk//51 \
