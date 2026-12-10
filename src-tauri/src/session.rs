@@ -15,7 +15,7 @@ use clavix_core::error::Result;
 use clavix_core::models::{SyncResponse, TokenSet};
 use clavix_core::services::auth as core_auth;
 use clavix_core::session::{PendingTwoFactor, SessionOrigin};
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey as RsaPrivateKey;
 
 use crate::state::{mark_activity, AppState};
 

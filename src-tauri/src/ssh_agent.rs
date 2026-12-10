@@ -23,9 +23,11 @@ mod proto {
 
     use ed25519_dalek::{Signer as _, SigningKey};
     use rsa::pkcs1v15::{Signature as RsaSignature, SigningKey as RsaSigningKey};
+    use rsa::sha2::{Sha256, Sha512};
     use rsa::signature::{RandomizedSigner, SignatureEncoding};
-    use rsa::RsaPrivateKey;
-    use sha2::{Sha256, Sha512};
+    use rsa::PrivateKey as RsaPrivateKey;
+    use ssh_key::getrandom::SysRng;
+    use ssh_key::rand_core::UnwrapErr;
     use ssh_key::{Algorithm, HashAlg, PrivateKey};
     use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
     use tokio::sync::Mutex;
@@ -570,17 +572,9 @@ mod proto {
                 let keypair = pk.key_data().rsa().ok_or_else(|| Error::Crypto {
                     reason: "rsa keypair extraction failed".into(),
                 })?;
-                let n = rsa::BigUint::from_bytes_be(keypair.public.n.as_bytes());
-                let e = rsa::BigUint::from_bytes_be(keypair.public.e.as_bytes());
-                let d = rsa::BigUint::from_bytes_be(keypair.private.d.as_bytes());
-                let p = rsa::BigUint::from_bytes_be(keypair.private.p.as_bytes());
-                let q = rsa::BigUint::from_bytes_be(keypair.private.q.as_bytes());
-                let rsa_key =
-                    RsaPrivateKey::from_components(n, e, d, vec![p, q]).map_err(|err| {
-                        Error::Crypto {
-                            reason: format!("rsa key import: {err}"),
-                        }
-                    })?;
+                let rsa_key = RsaPrivateKey::try_from(keypair).map_err(|err| Error::Crypto {
+                    reason: format!("rsa key import: {err}"),
+                })?;
                 SignerKind::Rsa(rsa_key)
             }
             Algorithm::Ecdsa { .. } => SignerKind::Ecdsa(Box::new(pk)),
@@ -972,7 +966,7 @@ mod proto {
                 // flags=4 → SHA-512, flags=2 → SHA-256, legacy flags=0
                 // (SHA-1 / ssh-rsa) is deprecated — we degrade it to SHA-256
                 // since modern servers no longer accept SHA-1 signatures.
-                let mut rng = rand::thread_rng();
+                let mut rng = UnwrapErr(SysRng);
                 match flags {
                     SSH_AGENT_RSA_SHA2_512 => {
                         let signing_key = RsaSigningKey::<Sha512>::new(rsa_key.clone());
@@ -4016,7 +4010,7 @@ mod windows {
         fn make_key(comment: &str) -> AgentKey {
             use ssh_key::{Algorithm, LineEnding, PrivateKey};
 
-            let mut rng = rand::thread_rng();
+            let mut rng = ssh_key::rand_core::UnwrapErr(ssh_key::getrandom::SysRng);
             let pk = PrivateKey::random(&mut rng, Algorithm::Ed25519).unwrap();
             let pem = pk.to_openssh(LineEnding::LF).unwrap().to_string();
             super::super::proto::try_load_agent_key(&pem, comment)

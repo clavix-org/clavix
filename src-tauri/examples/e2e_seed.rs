@@ -36,7 +36,7 @@ use base64::Engine;
 use hmac::{Hmac, Mac};
 use rand::RngCore;
 use rsa::pkcs8::{EncodePrivateKey, EncodePublicKey};
-use rsa::{Oaep, RsaPrivateKey, RsaPublicKey};
+use rsa::{Oaep, PrivateKey as RsaPrivateKey, PublicKey as RsaPublicKey};
 use secrecy::SecretString;
 use serde_json::{json, Value};
 use sha1::Sha1;
@@ -462,8 +462,14 @@ fn crypto_err(msg: String) -> Error {
     Error::Crypto { reason: msg }
 }
 
+/// The operating system's generator, in the form `rsa` 0.10 and `ssh-key`
+/// 0.7 take it (`rand_core` 0.10; `rand::thread_rng` is still 0.8 here).
+fn system_rng() -> ssh_key::rand_core::UnwrapErr<ssh_key::getrandom::SysRng> {
+    ssh_key::rand_core::UnwrapErr(ssh_key::getrandom::SysRng)
+}
+
 fn generate_user_keypair() -> Result<(RsaPublicKey, RsaPrivateKey)> {
-    let mut rng = rand::thread_rng();
+    let mut rng = system_rng();
     let private_key = RsaPrivateKey::new(&mut rng, 2048)
         .map_err(|e| crypto_err(format!("generate RSA private key: {e}")))?;
     let public_key = RsaPublicKey::from(&private_key);
@@ -475,8 +481,8 @@ fn generate_user_keypair() -> Result<(RsaPublicKey, RsaPrivateKey)> {
 /// which is the format Vaultwarden expects for the `key` field of a
 /// new organization.
 fn rsa_oaep_sha1_encrypt(pub_key: &RsaPublicKey, plaintext: &[u8]) -> Result<String> {
-    let mut rng = rand::thread_rng();
-    let padding = Oaep::new::<Sha1>();
+    let mut rng = system_rng();
+    let padding = Oaep::<sha1_011::Sha1>::new();
     let ciphertext = pub_key
         .encrypt(&mut rng, padding, plaintext)
         .map_err(|e| crypto_err(format!("RSA-OAEP-SHA1 encrypt: {e}")))?;
@@ -818,7 +824,7 @@ fn identity_input(name: &str) -> CipherCreateInput {
 }
 
 fn ssh_key_input(name: &str) -> Result<CipherCreateInput> {
-    let mut rng = rand::thread_rng();
+    let mut rng = system_rng();
     let private = SshPrivateKey::random(&mut rng, Algorithm::Ed25519)
         .map_err(|e| crypto_err(format!("generate ed25519 ssh key: {e}")))?;
     let openssh_private = private

@@ -114,8 +114,8 @@ jobs:
 
       # Les advisories tolérées vivent désormais dans src-tauri/.cargo/audit.toml
       # (lu depuis le CWD, donc depuis src-tauri grâce au working-directory du
-      # job), une par ligne avec sa justification — y compris RUSTSEC-2023-0071
-      # sur `rsa`, qui était jusqu'ici le seul `--ignore` de cette étape. Le
+      # job), une par ligne avec sa justification . RUSTSEC-2023-0071 sur `rsa`
+      # était le seul `--ignore` de cette étape, jusqu'à `rsa` 0.10 qui le corrige. Le
       # fichier vaut mieux que le flag pour une raison précise : le flag
       # n'existait que dans ce workflow, si bien qu'un `cargo audit` lancé à la
       # main dans src-tauri affichait « 1 vulnerability found! » sur un arbre que

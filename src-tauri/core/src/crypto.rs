@@ -6,9 +6,9 @@ use hkdf::Hkdf;
 use hmac::{Hmac, Mac};
 use pbkdf2::pbkdf2_hmac_array;
 use rand::RngCore;
-use rsa::{pkcs8::DecodePrivateKey, Oaep, RsaPrivateKey};
+use rsa::{pkcs8::DecodePrivateKey, Oaep, PrivateKey as RsaPrivateKey};
 use secrecy::{ExposeSecret, SecretString};
-use sha1::Sha1;
+use sha1_011::Sha1;
 use sha2::{Digest, Sha256};
 use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
@@ -371,14 +371,10 @@ impl EncString {
     pub fn decrypt_rsa(&self, private_key: &RsaPrivateKey) -> Result<Vec<u8>> {
         match self {
             Self::Rsa2048OaepSha1 { ciphertext } => {
-                // SHA-1 in OAEP is per the Bitwarden spec (fine). The residual
-                // risk is RUSTSEC-2023-0071: the `rsa` crate's decryption is not
-                // constant-time (Marvin timing side-channel), with no fixed 0.9.x
-                // release yet. We reach this only for server-supplied type-4
-                // EncStrings (org key unwrap), over HTTPS, with no attacker-facing
-                // oracle — exposure is low. Tracked/ignored in ci.yml's cargo-audit
-                // step; upgrade the crate as soon as a constant-time release lands.
-                let padding = Oaep::new::<Sha1>();
+                // SHA-1 in OAEP is per the Bitwarden spec (fine).                 // decrypts in constant time, which closed RUSTSEC-2023-0071
+                // (Marvin timing side channel). We reach this only for
+                // server-supplied type-4 EncStrings (org key unwrap).
+                let padding = Oaep::<Sha1>::new();
                 private_key
                     .decrypt(padding, ciphertext)
                     .map_err(|e| Error::Crypto {
