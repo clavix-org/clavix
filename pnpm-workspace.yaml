@@ -2,6 +2,19 @@
 # Moved here from the `pnpm.overrides` field in package.json, which pnpm 11+
 # no longer reads (see https://pnpm.io/settings).
 overrides:
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (all
+  # moderate): raw CSS delimiters re-emitted by stringify(), and stack
+  # exhaustion in parse() / stringify() on deeply nested selectors. Fixed
+  # only in 8.1.0 (2026-12-02), with no 6.x backport. Reached through the
+  # wdio chain (webdriverio > cheerio > cheerio-select / css-select), whose
+  # latest releases still declare `css-what: ^6.1.0`, so Dependabot opens no
+  # PR. devDependency only, and the selectors parsed are our own test
+  # selectors, never input.
+  #
+  # Crossing two majors is safe: 7.0.0 is a re-release of 6.2.0 and 8.0.0
+  # only drops the CommonJS build, which Node 22 loads through require(esm).
+  # Drop it once cheerio-select and css-select 5.x require >= 8.1.0.
+  css-what@<8.1.0: ^8.1.0
   # GHSA-c475-qrg2-pj4r (high) — quadratic-time regex backtracking in the
   # Unix directory-listing parser of Client.list(). Published 2026-10-01 and
   # fixed only in 6.2.1, with no 5.x backport. Reached only through
