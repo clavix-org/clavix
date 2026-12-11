@@ -555,6 +555,31 @@ mod tests {
         assert_eq!(*recovered, user_key_bytes);
     }
 
+    // HKDF-SHA256 with no salt, computed with Python's `cryptography`
+    // package rather than with the `hkdf` crate. A wrap key that moved
+    // would lock every enrolled YubiKey out of its vault, and a
+    // fingerprint that moved would report every wrap as stale; the tests
+    // around this one derive both sides with the same code and would not
+    // see either.
+    #[test]
+    fn wrap_key_and_fingerprint_match_an_independent_hkdf() {
+        let hex = |bytes: &[u8]| -> String { bytes.iter().map(|b| format!("{b:02x}")).collect() };
+
+        let prf_secret: [u8; 32] = std::array::from_fn(|i| i as u8);
+        let wrap_key = derive_wrap_key(&prf_secret).unwrap();
+        assert_eq!(
+            hex(wrap_key.to_bytes().as_slice()),
+            "c1f78014c3b71f097a489108d197c2b44b3425c6d56ae7b611f46338abec0952\
+             185042ce4d44ec6b9496bae7e2124029eea043e8f11bb72c74f5fa66c427b62a"
+        );
+
+        let user_key_bytes: [u8; 64] = std::array::from_fn(|i| i as u8);
+        assert_eq!(
+            hex(&compute_user_key_fingerprint(&user_key_bytes)),
+            "3f7f037a83e56f4132f230ed5f5ade66"
+        );
+    }
+
     #[test]
     fn fingerprint_is_deterministic_for_a_given_user_key() {
         // The fingerprint only earns its keep if it identifies the
