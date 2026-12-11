@@ -127,10 +127,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.0.tgz",
-    "sha512": "4a9f157bcfab42610d6362efd36547eec2e99edcd34ef9e772724c4db444ec35fa4cbc46ada378ca465fcda51622808599aa26c24bcd8aa9a53e4aca06e0e848",
+    "url": "https://registry.npmjs.org/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.1.tgz",
+    "sha512": "7acc592a4a84dd6ad96cc09a3a7b850f8c0941901f079dccdaaf4a46000aac4d65425e993b22f07caeec97a270fd95b046708e17ae52638364b150808515c0f5",
     "dest": "npm-registry/@fontsource/atkinson-hyperlegible/-",
-    "dest-filename": "atkinson-hyperlegible-5.3.0.tgz"
+    "dest-filename": "atkinson-hyperlegible-5.3.1.tgz"
   },
   {
     "type": "file",
@@ -407,10 +407,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
-    "sha512": "830e24f6cc849a77246ce830d80d855354c10dd5fd85fc15f63127fee8a8eb9a60b8fcf05a25d04b738824330486ff66d3ab63f578847ba4680f4600f8b82b78",
+    "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+    "sha512": "f6f25dc1686696603f6eaca44b87dd44423b683bc28e862e717001f0046c2195852f1ff535e3578533e041a6fa66e0e9f7d7b1257065635998fe825feeb5d8aa",
     "dest": "npm-registry/@oxc-project/types/-",
-    "dest-filename": "types-0.160.0.tgz"
+    "dest-filename": "types-0.161.0.tgz"
   },
   {
     "type": "file",
@@ -435,38 +435,31 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.3.4.tgz",
-    "sha512": "9f01ea7654594ba19605e7f7746e7fa4c63a44d4c10548e3eecd036be9bac6c1697bb8f1e880b8e922d9702bbc7f8e8939f0a8bd99b09ebcf9d44cc613eec5cb",
+    "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.4.0.tgz",
+    "sha512": "38b2c88dbb615dd576e6dbedd2dfc983594e41bdc1208051777170069211f30e692c95b94645b010453a8b372687c9130453b3efd30aba4a8daede4136e60b0b",
     "dest": "npm-registry/@rolldown/binding-linux-arm64-gnu/-",
-    "dest-filename": "binding-linux-arm64-gnu-1.3.4.tgz"
+    "dest-filename": "binding-linux-arm64-gnu-1.4.0.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.3.4.tgz",
-    "sha512": "1abefc5f6babfc080b0a49998077df93f15eac85fc4b9cdbfde208e1b09cbc9a3400dcde5e14d285a85d35ba6763a6e98accc802021f8ae292f738b3896b1a9b",
+    "url": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.4.0.tgz",
+    "sha512": "9bcd9cabff1e5631303478aa639d0f5a53141fb1f8d4f255ba3e01e62ea81e344bbecb79b9e96a7c4e2cb1dfa939c456d1b167e1ccb3679d205e29998219704a",
     "dest": "npm-registry/@rolldown/binding-linux-arm64-musl/-",
-    "dest-filename": "binding-linux-arm64-musl-1.3.4.tgz"
+    "dest-filename": "binding-linux-arm64-musl-1.4.0.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.3.4.tgz",
-    "sha512": "5bd986b536b4c387d687c44b30d3f268486172ea947ced3b4382356c17383c330d83b8104b0d323d0350dc3d2ac1b917c316f22f862b23373c9fa935bee144c5",
+    "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.4.0.tgz",
+    "sha512": "39184ee36abafaf1e6a6ef639ecd960775a805818b24b258aad1492d1a30d09f96a9d1a5b345ba5937d820f4ba534fe3e0947391c747fca1008b53daf3799c8d",
     "dest": "npm-registry/@rolldown/binding-linux-x64-gnu/-",
-    "dest-filename": "binding-linux-x64-gnu-1.3.4.tgz"
+    "dest-filename": "binding-linux-x64-gnu-1.4.0.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.3.4.tgz",
-    "sha512": "f01fa87f2419eff6829a4aa7c8ca273ebe7328ba8c54d73385118536d748b88b62c0d9fc8905896b032ad84e7cafb6f10f55c46ed451b142d8fde096c19434d5",
+    "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.4.0.tgz",
+    "sha512": "eef7c5755004c4615fd8a87d44324ab480ff33fa7f043a215e35971e89c036616ef9c3e062aa53163b26eca80190a9c1a352d8733e324e7d5021297e5bd186cf",
     "dest": "npm-registry/@rolldown/binding-linux-x64-musl/-",
-    "dest-filename": "binding-linux-x64-musl-1.3.4.tgz"
-  },
-  {
-    "type": "file",
-    "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz",
-    "sha512": "da3f5b1ade4987c863faf3ed8333ed97bda3d324711c0cae9a8a3a4cd7c08ec2c1d3852da52bcf6cf703701331cfb9fef42601d1cd46c501716118368e29aa1b",
-    "dest": "npm-registry/@rolldown/pluginutils/-",
-    "dest-filename": "pluginutils-1.0.1.tgz"
+    "dest-filename": "binding-linux-x64-musl-1.4.0.tgz"
   },
   {
     "type": "file",
@@ -2633,10 +2626,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz",
-    "sha512": "a76aeae1b7c1985d0ceb2691f3e03cf5f6e4050ca7648d9fc545b81b4edeabd92972d024a68eeae416785f8328e1767b1c744ebb7ddc5fd3dea2950537abbed9",
+    "url": "https://registry.npmjs.org/rolldown/-/rolldown-1.4.0.tgz",
+    "sha512": "4daf2c98b76d855a616fa666972bf8622b2a0e22180c46c1ab562b79d38a29e676062036d2240d7571f63b1ea4f32d20faca87dc93aee3aaef9da5363263bc9d",
     "dest": "npm-registry/rolldown/-",
-    "dest-filename": "rolldown-1.3.4.tgz"
+    "dest-filename": "rolldown-1.4.0.tgz"
   },
   {
     "type": "file",
@@ -3137,10 +3130,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/vite/-/vite-8.4.1.tgz",
-    "sha512": "d9b97c9f7f8690a04a41047c0990beb7edcdbe358204d87d4b40db7eeee1afbf898de83bd6371993bb8a17a9a8f066578c8c2cf8d97a8e1bc07c750edf6d15b9",
+    "url": "https://registry.npmjs.org/vite/-/vite-8.4.2.tgz",
+    "sha512": "7787421ef7f02022a020c86333fcfb8de0dc9346fc8bf5b1fa05d728d3de27f9168b0b2c77c6f47ae1d5495d405cf25f9d3fd671321ac6cb9e5817a67b1529cf",
     "dest": "npm-registry/vite/-",
-    "dest-filename": "vite-8.4.1.tgz"
+    "dest-filename": "vite-8.4.2.tgz"
   },
   {
     "type": "file",
@@ -3610,7 +3603,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.3.0\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"time\": {\"5.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.3.0\": {\"dist\": {\"integrity\": \"sha512-Sp8Ve8+rQmENY2Lv02VH7sLpntzTTvnncnJMTbRE7DX6TLxGraN4ykZfzaUWIoCFmaomwkvNiqmlPkrKBuDoSA==\", \"tarball\": \"http://127.0.0.1:4873/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.0.tgz\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"version\": \"5.3.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.3.1\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"time\": {\"5.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.3.1\": {\"dist\": {\"integrity\": \"sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==\", \"tarball\": \"http://127.0.0.1:4873/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.1.tgz\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"version\": \"5.3.1\"}}}",
     "dest": "npm-registry/@fontsource/atkinson-hyperlegible",
     "dest-filename": "packument.json"
   },
@@ -3946,7 +3939,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"0.160.0\"}, \"name\": \"@oxc-project/types\", \"time\": {\"0.160.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"0.160.0\": {\"dist\": {\"integrity\": \"sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==\", \"tarball\": \"http://127.0.0.1:4873/@oxc-project/types/-/types-0.160.0.tgz\"}, \"name\": \"@oxc-project/types\", \"version\": \"0.160.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"0.161.0\"}, \"name\": \"@oxc-project/types\", \"time\": {\"0.161.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"0.161.0\": {\"dist\": {\"integrity\": \"sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==\", \"tarball\": \"http://127.0.0.1:4873/@oxc-project/types/-/types-0.161.0.tgz\"}, \"name\": \"@oxc-project/types\", \"version\": \"0.161.0\"}}}",
     "dest": "npm-registry/@oxc-project/types",
     "dest-filename": "packument.json"
   },
@@ -3970,103 +3963,103 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-android-arm-eabi\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-android-arm-eabi\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-android-arm-eabi\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-android-arm-eabi\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-android-arm-eabi",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-android-arm64\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-android-arm64/-/binding-android-arm64-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-android-arm64\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-android-arm64\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-android-arm64/-/binding-android-arm64-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-android-arm64\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-android-arm64",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-darwin-arm64\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-darwin-arm64\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-darwin-arm64\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-vROGxLbehwpEJznzoVmAt6unArrRCBVTXAaBnldxHCASDhenMULoPjqZzkWwnQ3/20C/pERj/adTTr9PQynl6w==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-darwin-arm64\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-darwin-arm64",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-darwin-x64\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-zNPJVVPUaDEj+L0lImoK3rFv2b+Z5gNijI6DWu/fcD3/1TfmRXKb9ZyxbSN+2AhlctqjbNzUvCsMa+EBhnEM4Q==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-darwin-x64\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-darwin-x64\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-A12NhHpNYUBQn6zyQ3Di58VvGdcJID2Knd0+fjOiEA9AnOYl/A4D61skc/J/2DNU4XUB6v59ALhuJQwPUFxXXw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-darwin-x64\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-darwin-x64",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-freebsd-x64\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-upP6g7ZIRy5by1RDQ/EphHIdJ5xK0eUD7sUgfZFWJ49s4XdbYsIvIlAPtrFpayR70Hhf9J22lb4Pm8/9FhrZmg==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-freebsd-x64\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-freebsd-x64\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-JQEGbCIyh3JiOZwWd4R4AJUSo0g6f4jdsJIkgFizVqw/57rc8j4a3VAw8gJUehSXTH0ZDPSUJWTvuexqZj63lQ==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-freebsd-x64\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-freebsd-x64",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-arm-gnueabihf\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-SAX5C5+poMLCxu8dkPF6h5yst40rkzs+9Y3cbPn2OFSydmHjAEprrGi64zGgnYyPIVZfdGUFqJ2fJbfbnHI+mA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-arm-gnueabihf\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-arm-gnueabihf\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-uIqIOaVL+fXepn9456vCfc6kd1Vej9juCiQHP55tifjtKOvl6k4zVTeEUNcJUHXCSSmDgcTuvMtQU8o9SaDQrQ==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-arm-gnueabihf\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-arm-gnueabihf",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-arm64-gnu\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-nwHqdlRZS6GWBef3dG5/pMY6RNTBBUjj7s0Da+m6xsFpe7jx6IC46SLZcCu8f46JOfCovZmwnrz51EzGE+7Fyw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-arm64-gnu\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-arm64-gnu\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-OLLIjbthXdV25tvt0t/Jg1lOQb3BIIBRd3FwBpIR8w5pLJW5RkWwEEU6izcmh8kTBFOz79MKukqNrt5BNuYLCw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-arm64-gnu\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-arm64-gnu",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-arm64-musl\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-Gr78X2ur/AgLCkmZgHffk/FerIX8S5zb/eII4bCcvJo0ANzeXhTShahdNbpnY6bpiszIAgIfiuKS9ziziWsamw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-arm64-musl\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-arm64-musl\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-m82cq/8eVjEwNHiqY50PWlMUH7H41PJVuj4B5i6oHjRLvst5uelqfE4ssd+pOcRW0bFn4cyzZ50gXimZghlwSg==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-arm64-musl\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-arm64-musl",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-ppc64-gnu\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-o9Wcn8nWrsQasaBRYM4d//FwhlBsTJYWkPVlhlt6FwzpwEoovY4IopRZjk5Fq3+ntRuSDORJjF/nA8sFeF2q6w==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-ppc64-gnu\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-ppc64-gnu\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-PE0c4F0YSFEu8Ce0QnCoI63gtFQqT2WrJM2PGN3lcR0iXL6CNLMx9h2NrGf4nOWurIvjKBUx8SJ0ol11jNvj+Q==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-ppc64-gnu\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-ppc64-gnu",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-s390x-gnu\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-UDWu4jkVcx2kiBKm3Ec//4lVCbeTWj8gmJ9SyLWCdLWtTlyq7fQVeVV/14nXvRtSLErvJ2+yA/Ux5taS31Y17Q==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-s390x-gnu\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-s390x-gnu\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-dZdyz6Jopus+HPoGUnFu+y2zJoBdueWw+WV1B3nOaKi//sUnxp6gjLNYlb/srfPnFR/aSX4n3JbdhclzZgDRDA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-s390x-gnu\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-s390x-gnu",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-x64-gnu\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-W9mGtTa0w4fWh8RLMNPyaEhhcuqUfO07Q4I1bBc4PDMNg7gQSw0yPQNQ3D0qwbkXwxbyL4YrIzc8n6k1vuFExQ==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-x64-gnu\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-x64-gnu\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-ORhO42q6+vHmpu9jns2WB3WoBYGLJLJYqtFJLRow0J+WqdGls0W6WTfYIPS6U0/j4JRzkcdH/KEAi1Pa83mcjQ==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-x64-gnu\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-x64-gnu",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-linux-x64-musl\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-8B+ofyQZ7/aCmkqnyMonPr5zKLqMVNczhRGFNtdIuItiwNn8iQWJawMq2E58r7bxD1XEbtRRsULY/eCWwZQ01Q==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-linux-x64-musl\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-linux-x64-musl\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-7vfFdVAExGFf2Kh9RDJKtID/M/p/BDohXjWXHonANmFu+cPgYqpTFjsm7KgBkKnBo1LYcz4yTn1QISl+W9GGzw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-linux-x64-musl\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-linux-x64-musl",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-openharmony-arm64\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-TlD0FSZaC7o2B4NCe9V5N11ugTnhzTM9ksj4sgRLvrKosDzjEkvlsTX3ehkw4ZlPv8AADimZZTvJGEa16pfXug==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-openharmony-arm64\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-openharmony-arm64\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-xR9cPk5OrPYlvVfbnI9VdomeeGweeuVAlcZ+KepplkhRkmG3+ySWW7tAvdPCfH0qXprZUSYUrK5zeGH8/YsyEw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-openharmony-arm64\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-openharmony-arm64",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-wasm32-wasi\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-jwO8P3o53ygo7b5061B7BeaJ1BGv3BKZ6jroFdw/01qWry7Z+qNBlDvulzbTle5s/A0Fc1FRgsTxrke9DvsSbA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-wasm32-wasi\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-wasm32-wasi\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-Bi7qc/VJz4duyeXTJ1nI0HO/D+maonNcInrCFx3llXWWVJvZWRWpWUPNnGcdmf9X+cZtX0vJaFWC7dVUKFGpvw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-wasm32-wasi\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-wasm32-wasi",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-win32-arm64-msvc\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-8adGMrNtrdzi2WD1ozhYapER59gD8Q/DV6SCKJlyG2HqULPdeQUBvMa33lTsiEYwIqTZUaIU2MmvPp5f1wbtXA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-win32-arm64-msvc\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-win32-arm64-msvc\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-/MMbq8Mi+juPmbS28EBuGF9ehP3iN2ExyxuZFae8msWHV0bOsxGD4/9GS/awOTy351CakTPUMBWRHFXdKYjFgw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-win32-arm64-msvc\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-win32-arm64-msvc",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"@rolldown/binding-win32-x64-msvc\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-rIMjtESdXJCIoOiUTroQ1Y1rjVDZkuUVRUxs3APX2vNv175D7TDWvzdELiIhzGq9cUNUFat+co+PTmPHPqSREg==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.3.4.tgz\"}, \"name\": \"@rolldown/binding-win32-x64-msvc\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"@rolldown/binding-win32-x64-msvc\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-5o9rlhYacTJjg6lmW/FxDNzVUhXja0OIsEZ0eexT5aauCaFlWu4bv5zCt2ZcXq3Wq2C6RWSEHjBemldmwIOj4A==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.4.0.tgz\"}, \"name\": \"@rolldown/binding-win32-x64-msvc\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/@rolldown/binding-win32-x64-msvc",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.0.1\"}, \"name\": \"@rolldown/pluginutils\", \"time\": {\"1.0.1\": \"2000-01-01T00:00:00.000Z\", \"1.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.0.1\": {\"dist\": {\"integrity\": \"sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz\"}, \"name\": \"@rolldown/pluginutils\", \"version\": \"1.0.1\"}, \"1.1.1\": {\"dist\": {\"integrity\": \"sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz\"}, \"name\": \"@rolldown/pluginutils\", \"version\": \"1.1.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.1.1\"}, \"name\": \"@rolldown/pluginutils\", \"time\": {\"1.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.1.1\": {\"dist\": {\"integrity\": \"sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==\", \"tarball\": \"http://127.0.0.1:4873/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz\"}, \"name\": \"@rolldown/pluginutils\", \"version\": \"1.1.1\"}}}",
     "dest": "npm-registry/@rolldown/pluginutils",
     "dest-filename": "packument.json"
   },
@@ -5824,7 +5817,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"1.3.4\"}, \"name\": \"rolldown\", \"time\": {\"1.3.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.3.4\": {\"dist\": {\"integrity\": \"sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==\", \"tarball\": \"http://127.0.0.1:4873/rolldown/-/rolldown-1.3.4.tgz\"}, \"name\": \"rolldown\", \"version\": \"1.3.4\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"1.4.0\"}, \"name\": \"rolldown\", \"time\": {\"1.4.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"1.4.0\": {\"dist\": {\"integrity\": \"sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ==\", \"tarball\": \"http://127.0.0.1:4873/rolldown/-/rolldown-1.4.0.tgz\"}, \"name\": \"rolldown\", \"version\": \"1.4.0\"}}}",
     "dest": "npm-registry/rolldown",
     "dest-filename": "packument.json"
   },
@@ -6202,7 +6195,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"8.4.1\"}, \"name\": \"vite\", \"time\": {\"8.4.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.4.1\": {\"dist\": {\"integrity\": \"sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==\", \"tarball\": \"http://127.0.0.1:4873/vite/-/vite-8.4.1.tgz\"}, \"name\": \"vite\", \"version\": \"8.4.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"8.4.2\"}, \"name\": \"vite\", \"time\": {\"8.4.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.4.2\": {\"dist\": {\"integrity\": \"sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==\", \"tarball\": \"http://127.0.0.1:4873/vite/-/vite-8.4.2.tgz\"}, \"name\": \"vite\", \"version\": \"8.4.2\"}}}",
     "dest": "npm-registry/vite",
     "dest-filename": "packument.json"
   },
