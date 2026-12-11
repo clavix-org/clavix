@@ -791,6 +791,105 @@ mod tests {
         );
     }
 
+    // ============ known answers for the symmetric half ============
+    //
+    // Everything below was computed outside this crate, with Python's
+    // `hashlib` / `hmac` and the `cryptography` package (OpenSSL), from
+    // the inputs written in each test. The round-trip tests elsewhere in
+    // this module pass as long as encryption and decryption agree with
+    // each other; these fail when they stop agreeing with everyone else,
+    // which is what a major bump of `hkdf`, `hmac`, `sha2`, `pbkdf2`,
+    // `aes` or `cbc` could do without a single other test noticing.
+
+    fn hex(bytes: &[u8]) -> String {
+        bytes.iter().map(|b| format!("{b:02x}")).collect()
+    }
+
+    fn unhex(text: &str) -> Vec<u8> {
+        (0..text.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&text[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    /// The master key of the PBKDF2 vector above.
+    fn known_master_key() -> MasterKey {
+        let pwd: SecretString = "correct horse battery staple".to_string().into();
+        derive_master_key(&pwd, "User@Example.COM", KdfType::Pbkdf2, 5000, None, None).unwrap()
+    }
+
+    /// Bytes 0x80..=0xbf: 0x80..=0x9f encrypts, 0xa0..=0xbf authenticates.
+    fn known_sym_key() -> SymmetricKey {
+        let bytes: Vec<u8> = (0x80..0xc0).collect();
+        SymmetricKey::from_bytes(&bytes).unwrap()
+    }
+
+    // HKDF-Expand(SHA-256) of the master key, info "enc" then "mac".
+    #[test]
+    fn stretch_master_key_matches_an_independent_hkdf_expand() {
+        let stretched = stretch_master_key(&known_master_key()).unwrap();
+        assert_eq!(
+            hex(stretched.to_bytes().as_slice()),
+            "83b79d8c4f57f2e6ab04e4427c3fcc0d9bdeff981254a535a3df2bd2a4df84a7\
+             016149a9eb912a3d9a41c4b3878a833e3cac88feef99dc4b1a6258716113e881"
+        );
+    }
+
+    // The whole unlock chain on a token made elsewhere: PBKDF2, HKDF, the
+    // HMAC check, AES-256-CBC with PKCS#7. The token is bytes 0x00..=0x3f
+    // under the stretched key above, IV 0x10..=0x1f.
+    #[test]
+    fn decrypt_user_key_opens_a_token_made_outside_this_crate() {
+        let token = "2.EBESExQVFhcYGRobHB0eHw==|9W9ROvRVDMMhNzSog5P0L/H1OwCb9Hwp/A5zZi0bId+81zABlzEEmNhPDu9wVH/BmtxdCsvXV/FLrxYxgGSAGx4smMQpG7GQr7zYE6LMim0=|bvIFHgpkRa+qNlL2Fe+FsAYXiWV+fqx/C1/mTKMr4NU=";
+        let user_key = decrypt_user_key(&known_master_key(), token).unwrap();
+        let expected: Vec<u8> = (0..64).collect();
+        assert_eq!(user_key.to_bytes().as_slice(), expected.as_slice());
+
+        // One bit of the MAC away, the same token is refused.
+        let tampered = token.replace("|bvIF", "|bvIG");
+        assert_ne!(tampered, token);
+        assert!(decrypt_user_key(&known_master_key(), &tampered).is_err());
+    }
+
+    // A type-2 EncString made elsewhere, IV 0xf0..=0xff, with text that
+    // is not ASCII so the padding does not fall on a character boundary.
+    #[test]
+    fn decrypt_string_opens_an_encstring_made_outside_this_crate() {
+        let encoded = "2.8PHy8/T19vf4+fr7/P3+/w==|iNZj+NqaWmQTUpS3ZA/IOte9mLeLSE0XbAxnzqXnVG20h/ntjxY69Hc4ERl0NDAO|5QTFdiHQhmnZh5gF5gH0gGpNPcE/RuwrX5q75Uv+hQ4=";
+        assert_eq!(
+            decrypt_name(encoded, &known_sym_key()).unwrap(),
+            "Clavix known answer: clé, 鍵, 🔑"
+        );
+    }
+
+    // An attachment buffer made elsewhere: 100 bytes (7n + 3 mod 256)
+    // under the same key and IV.
+    #[test]
+    fn decrypt_buffer_opens_a_buffer_made_outside_this_crate() {
+        let buffer = unhex(
+            "02f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff02b89f11319dfd69d25a12b0d355161f\
+             72f095ad915cfd6b921b497962bfbe1896fd10a20bda295cffbc30f64c2babd920\
+             132711620fbc9dafe6336c09d5bd58b008d15a0134a1a00f681b17cab6d02af070\
+             4f7787f60fa712d04fc24a94fd43cb945eabaa4e596617dc4047a8c99d7dc8b4d9\
+             40db414efdfd4a0433c46c4e2901fdfe5a85f2a82f5abccb92067f4615",
+        );
+        let expected: Vec<u8> = (0..100u32).map(|n| ((7 * n + 3) % 256) as u8).collect();
+        assert_eq!(decrypt_buffer(&buffer, &known_sym_key()).unwrap(), expected);
+    }
+
+    // PBKDF2-HMAC-SHA256 over a file salt used exactly as written
+    // (0xa0..=0xaf), unlike the e-mail salt of the master key.
+    #[test]
+    fn derive_file_key_matches_an_independent_pbkdf2() {
+        let pwd: SecretString = "correct horse battery staple".to_string().into();
+        let salt: Vec<u8> = (0xa0..0xb0).collect();
+        let key = derive_file_key(&pwd, &salt, KdfType::Pbkdf2, 5000, None, None).unwrap();
+        assert_eq!(
+            hex(&key.0),
+            "88a3dc2ddf4de7dbcd3de3a6e48d1f7e5cb2e3575013070f220b29b483035a03"
+        );
+    }
+
     #[test]
     fn derive_master_key_rejects_pbkdf2_below_the_floor() {
         // A hostile/MITM server returning a tiny iteration count must be
