@@ -76,14 +76,19 @@ export async function startSshd(port, authorizedKey) {
  * Log in to `sshd` with the agent listening on `agentSocket` and run a
  * command there. `unbound` makes `ssh` ask for a plain `publickey`
  * signature, as it does with a server older than OpenSSH 8.9.
+ * `identity` is the path of a public key file: `ssh` then offers that
+ * key of the agent and no other. `accept` narrows the signature
+ * algorithms `ssh` may ask the agent for (PubkeyAcceptedAlgorithms).
  * Resolves with the exit status, both outputs and how long it took.
  */
-export function sshLogin(sshd, agentSocket, { unbound = false } = {}) {
+export function sshLogin(sshd, agentSocket, { unbound = false, identity = null, accept = null } = {}) {
   const args = [
     "-F", "none",
     "-p", String(sshd.port),
     "-o", `IdentityAgent=${agentSocket}`,
-    "-o", "IdentityFile=none",
+    ...(identity
+      ? ["-o", "IdentitiesOnly=yes", "-o", `IdentityFile=${identity}`]
+      : ["-o", "IdentityFile=none"]),
     "-o", "BatchMode=yes",
     "-o", "PreferredAuthentications=publickey",
     "-o", `UserKnownHostsFile=${sshd.knownHosts}`,
@@ -91,6 +96,7 @@ export function sshLogin(sshd, agentSocket, { unbound = false } = {}) {
     "-o", "StrictHostKeyChecking=yes",
     "-o", "ConnectTimeout=10",
     ...(unbound ? ["-o", "PubkeyAuthentication=unbound"] : []),
+    ...(accept ? ["-o", `PubkeyAcceptedAlgorithms=${accept}`] : []),
     `${userInfo().username}@127.0.0.1`,
     "echo clavix-e2e-ok",
   ];
