@@ -104,10 +104,7 @@ Against a real Vaultwarden instance, Clavix:
   and ECDSA (NIST P-256/384/521) keys from your vault so `ssh`, `git`,
   `scp`, … use them without the private keys ever touching disk — over
   a Unix socket on Linux and macOS, over the `openssh-ssh-agent` named
-  pipe and PuTTY's Pageant IPC on Windows. **Prefer Ed25519:** ECDSA
-  signing relies on `crypto-bigint` 0.5, which has an open timing
-  advisory ([RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html))
-  with no fix on that line yet. Ed25519 and RSA keys don't use it.
+  pipe and PuTTY's Pageant IPC on Windows.
 - on Linux and macOS, can involve your **phone** in SSH logins, with the
   [Clavix Approve](https://github.com/clavix-org/clavix-approve) app:
   approve the agent's confirmations on the phone instead of the desktop
@@ -642,9 +639,8 @@ Actions workflow that runs:
 - `cargo test` — Rust unit tests on crypto, audit, ssh agent,
   webauthn challenge parsing, cipher body builder, and the API
   helpers (`extract_*`, `normalize_base_url`).
-- `cargo audit` — vulnerability scan on dependencies
-  (RUSTSEC-2023-0071 on the `rsa` crate is ignored, see the comment
-  in `.github/workflows/ci.yml`).
+- `cargo audit` — vulnerability scan on dependencies (the advisories
+  accepted, each with its reason, are in `src-tauri/.cargo/audit.toml`).
 - `pnpm check` (svelte-check) — TypeScript / Svelte typing.
 - `pnpm test` (vitest) — unit tests on the pure TS helpers (tree,
   filter, drag, format, generator, CSV).

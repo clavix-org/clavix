@@ -83,14 +83,14 @@ secrecy = "0.10"
 uuid = { version = "1", features = ["v4"] }
 hmac = "0.12"
 hkdf = "0.12"
-rsa = "0.9"
+rsa = "0.10"
 dirs = "7"
 rand = "0.8"
 tokio = { version = "1", features = ["net", "io-util", "sync", "rt", "macros", "time"] }
 # p256/p384/p521: ECDSA keys in the agent, and verifying ECDSA host keys
 # in `session-bind@openssh.com`.
-ssh-key = { version = "0.6", default-features = false, features = ["alloc", "ed25519", "rsa", "p256", "p384", "p521", "encryption"] }
-ed25519-dalek = "2"
+ssh-key = { version = "0.7", default-features = false, features = ["alloc", "ed25519", "rsa", "p256", "p384", "p521", "encryption", "getrandom"] }
+ed25519-dalek = "3"
 ctap-hid-fido2 = "3.5"
 parking_lot = "0.13"
 # KDBX import (KeePass / KeePassXC native format). Default features are
@@ -110,7 +110,7 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 # Clavix Approve protocol client (pairing, sealed channel, relay, proof
 # checks, sign-mode requester), pinned: it decides what counts as a phone's
 # approval or signature.
-clavix-approve-core = { git = "https://github.com/clavix-org/clavix-approve", rev = "f772e42", optional = true }
+clavix-approve-core = { git = "https://github.com/clavix-org/clavix-approve", rev = "d9e314c", optional = true }
 # Pairing QR code for the phone, rendered as SVG (no network, no JS dep).
 qrcode = { version = "0.15", default-features = false, features = ["svg"], optional = true }
 
@@ -187,12 +187,15 @@ tokio = { version = "1", features = ["macros", "rt", "test-util"] }
 # `examples/e2e_seed.rs` derives its own TOTP secrets. The app itself has
 # no use for SHA-1 any more — that moved to the engine with `totp.rs`.
 sha1 = "0.10"
+# The digest generation `rsa` 0.10 takes for RSA-OAEP, as in `clavix-core`
+# (see the note there): the example wraps an organization key.
+sha1_011 = { package = "sha1", version = "0.11" }
 # Mock runtime, so `legacy_app_dirs` can check its directories against
 # Tauri's own path resolver on every CI platform.
 tauri = { version = "2", features = ["test"] }
 # Builds an ECDSA key from a raw RFC 6979 test scalar for the agent's
 # known-answer test. Already in the tree through ssh-key's p256 feature.
-p256 = "0.13"
+p256 = "0.14"
 
 # Optimise les dépendances même en mode dev : crucial pour la crypto (PBKDF2, Argon2id)
 # qui serait sinon plusieurs secondes par login. Notre code reste compilé en debug.

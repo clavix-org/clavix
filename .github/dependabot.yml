@@ -37,13 +37,16 @@ updates:
     # message, do NOT edit Cargo.lock or chase the crate — confirm against
     # crates.io first, then retry. Rust health while the bot is down is
     # checked by hand with `cargo audit` (clean at the time of writing).
-    # Ignore semver-major bumps for crates that depend on the same
-    # `digest 0.10` / `rand_core 0.6` slice as `rsa 0.9` (our stable).
-    # Bumping any one of them breaks the other six because `rsa` still
-    # carries the old traits. Lift these entries the moment `rsa 0.10`
-    # ships stable on crates.io — Dependabot will then re-open all the
-    # major bumps as one coherent group via the `rust-crypto` group
-    # below. Past blocked attempts: PR #31 (group bump), PR #35 (rand).
+    # Ignore semver-major bumps for the crates still on the `digest 0.10` /
+    # `cipher 0.4` / `rand_core 0.6` generation. `rsa` 0.10 and `ssh-key`
+    # 0.7 have left it (they are on `digest 0.11` / `rand_core 0.10`), but
+    # the vault's own primitives have not, and they only move together:
+    # `hmac` drags `sha1`, `sha2`, `hkdf` and `pbkdf2`, and `cbc` drags
+    # `aes`. Lifting these entries is one deliberate migration, not seven
+    # bot PRs: Dependabot would then re-open the major bumps as one group
+    # via `rust-crypto` below. When it happens, also drop the second
+    # `sha1` line (`sha1_011`) that RSA-OAEP needs in the meantime. Past
+    # blocked attempts: PR #31 (group bump), PR #35 (rand).
     #
     # `tauri*` is fully ignored: tauri-action's smoke E2E rejects the
     # build when the Cargo `tauri` and npm `@tauri-apps/*` versions
@@ -74,10 +77,10 @@ updates:
       - dependency-name: "tauri*"
       # p256 is a dev-dependency that builds the ECDSA test key handed to
       # ssh-key (src/ssh_agent.rs), so it must be the p256 ssh-key itself
-      # uses: 0.13 for ssh-key 0.6. 0.14 fails to compile (#480). Lift
-      # this together with the ssh-key 0.7 migration.
+      # uses: 0.14 for ssh-key 0.7. A newer line fails to compile until
+      # ssh-key moves too (#480 was the same story one generation back).
       - dependency-name: p256
-        versions: [">= 0.14"]
+        versions: [">= 0.15"]
       # windows-sys is declared only to expose the build Tauri/wry
       # already pull (see the comment above it in Cargo.toml), so it has
       # to stay on Tauri's line, 0.61 today. A newer line adds a second

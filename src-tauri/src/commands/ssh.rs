@@ -899,7 +899,7 @@ pub fn generate_ed25519_key(comment: &str) -> Result<DecryptedSshKey> {
             reason: "an ssh key comment cannot contain control characters".into(),
         });
     }
-    let mut rng = rand::thread_rng();
+    let mut rng = ssh_key::rand_core::UnwrapErr(ssh_key::getrandom::SysRng);
     let mut pk = PrivateKey::random(&mut rng, Algorithm::Ed25519).map_err(|e| Error::Crypto {
         reason: format!("generate ed25519 ssh key: {e}"),
     })?;
@@ -936,7 +936,7 @@ mod generate_comment_tests {
         // The private half parses back to the same key, comment included:
         // this is what `ssh-keygen -y` would print from it.
         let parsed = ssh_key::PrivateKey::from_openssh(&key.private_key).unwrap();
-        assert_eq!(parsed.comment(), "deploy example");
+        assert_eq!(parsed.comment().to_string(), "deploy example");
         assert_eq!(parsed.public_key().to_openssh().unwrap(), key.public_key);
         assert!(!parsed.is_encrypted());
     }
