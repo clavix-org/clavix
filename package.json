@@ -27,7 +27,7 @@
     "@tauri-apps/plugin-opener": "^2.5.4"
   },
   "devDependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@inlang/paraglide-js": "^3.3.0",
     "@inlang/plugin-message-format": "4.6.3",
@@ -46,7 +46,7 @@
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "typescript": "~5.6.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }
