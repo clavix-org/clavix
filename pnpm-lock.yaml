@@ -43,8 +43,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/inter':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@inlang/paraglide-js':
         specifier: ^3.3.0
         version: 3.5.0(typescript@5.6.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
@@ -362,8 +362,8 @@ packages:
   '@fontsource/atkinson-hyperlegible@5.3.0':
     resolution: {integrity: sha512-Sp8Ve8+rQmENY2Lv02VH7sLpntzTTvnncnJMTbRE7DX6TLxGraN4ykZfzaUWIoCFmaomwkvNiqmlPkrKBuDoSA==}
 
-  '@fontsource/inter@5.3.0':
-    resolution: {integrity: sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g==}
+  '@fontsource/inter@5.3.1':
+    resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
 
   '@inlang/paraglide-js@3.5.0':
     resolution: {integrity: sha512-/Fu9qVrlUWBnN8l0IRqXJ+rlay8/KsL5sDkLTiM0rMhKW+HgFPaumDZUNwiC3UrHN6KoGoALFa3wlRYr99Wt1g==}
@@ -2849,7 +2849,7 @@ snapshots:
 
   '@fontsource/atkinson-hyperlegible@5.3.0': {}
 
-  '@fontsource/inter@5.3.0': {}
+  '@fontsource/inter@5.3.1': {}
 
   '@inlang/paraglide-js@3.5.0(typescript@5.6.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))':
     dependencies:
