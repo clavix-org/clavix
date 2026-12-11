@@ -49,7 +49,7 @@
 use std::collections::HashMap;
 
 use base64::{engine::general_purpose::STANDARD, Engine as _};
-use rand::RngCore;
+use rand::Rng as _;
 use secrecy::SecretString;
 use serde::{Deserialize, Serialize};
 
@@ -385,7 +385,7 @@ pub fn seal(
     kdf: &KdfParams,
 ) -> Result<Vec<u8>> {
     let mut salt = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut salt);
+    rand::rng().fill_bytes(&mut salt);
     let salt_b64 = STANDARD.encode(salt);
 
     let file_key = stretch_master_key(&derive_file_key(

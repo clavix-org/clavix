@@ -71,7 +71,7 @@ ts-rs = "12"
 url = "2"
 # Same trust roots as `clavix-core`: bundled webpki plus the system store.
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "json", "gzip"] }
-sha2 = "0.10"
+sha2 = "0.11"
 # 0.23 turned on SIMD engines by default, which flips the crate from
 # `forbid(unsafe_code)` to `deny` and compiles hand-written AVX2/NEON
 # intrinsics into a binary that handles vault keys. We only ever use the
@@ -81,11 +81,11 @@ base64 = { version = "0.23", default-features = false, features = ["std"] }
 zeroize = { version = "1", features = ["derive"] }
 secrecy = "0.10"
 uuid = { version = "1", features = ["v4"] }
-hmac = "0.12"
-hkdf = "0.12"
+hmac = "0.13"
+hkdf = "0.13"
 rsa = "0.10"
 dirs = "7"
-rand = "0.8"
+rand = "0.10"
 tokio = { version = "1", features = ["net", "io-util", "sync", "rt", "macros", "time"] }
 # p256/p384/p521: ECDSA keys in the agent, and verifying ECDSA host keys
 # in `session-bind@openssh.com`.
@@ -186,10 +186,7 @@ tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt", "test-util"] }
 # `examples/e2e_seed.rs` derives its own TOTP secrets. The app itself has
 # no use for SHA-1 any more — that moved to the engine with `totp.rs`.
-sha1 = "0.10"
-# The digest generation `rsa` 0.10 takes for RSA-OAEP, as in `clavix-core`
-# (see the note there): the example wraps an organization key.
-sha1_011 = { package = "sha1", version = "0.11" }
+sha1 = "0.11"
 # Mock runtime, so `legacy_app_dirs` can check its directories against
 # Tauri's own path resolver on every CI platform.
 tauri = { version = "2", features = ["test"] }

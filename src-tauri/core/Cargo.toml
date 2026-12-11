@@ -31,8 +31,8 @@ url = "2"
 # webpki roots, so a server behind a private CA that the user installed
 # system-wide (`update-ca-certificates`, the OS keychain) can connect.
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "json", "gzip", "multipart"] }
-pbkdf2 = "0.12"
-sha2 = "0.10"
+pbkdf2 = "0.13"
+sha2 = "0.11"
 argon2 = "0.6"
 # 0.23 turned on SIMD engines by default, which flips the crate from
 # `forbid(unsafe_code)` to `deny` and compiles hand-written AVX2/NEON
@@ -43,19 +43,14 @@ base64 = { version = "0.23", default-features = false, features = ["std"] }
 zeroize = { version = "1", features = ["derive"] }
 secrecy = "0.10"
 uuid = { version = "1", features = ["v4"] }
-aes = "0.8"
-cbc = { version = "0.1", features = ["alloc"] }
-hmac = "0.12"
-hkdf = "0.12"
+aes = "0.9"
+cbc = { version = "0.2", features = ["alloc"] }
+hmac = "0.13"
+hkdf = "0.13"
 rsa = "0.10"
-sha1 = "0.10"
-# The digest generation `rsa` 0.10 is built on (digest 0.11), for RSA-OAEP
-# only. `sha1` above stays on 0.10 with `hmac` 0.12 (TOTP): the two lines
-# do not mix, and moving `hmac` would pull `sha2`, `hkdf` and `pbkdf2`
-# along with it. Collapse the two when that group moves.
-sha1_011 = { package = "sha1", version = "0.11" }
+sha1 = "0.11"
 dirs = "6"
-rand = "0.8"
+rand = "0.10"
 rusqlite = { version = "0.43", features = ["bundled"] }
 parking_lot = "0.13"
 rayon = "1"

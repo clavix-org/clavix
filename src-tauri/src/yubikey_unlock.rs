@@ -29,7 +29,7 @@
 
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use hkdf::Hkdf;
-use rand::RngCore;
+use rand::Rng as _;
 use sha2::Sha256;
 use zeroize::Zeroizing;
 
@@ -111,7 +111,7 @@ pub trait FidoDevice {
 /// Generate fresh 32 random bytes — used as the per-credential salt.
 fn random_salt() -> [u8; 32] {
     let mut salt = [0u8; 32];
-    rand::thread_rng().fill_bytes(&mut salt);
+    rand::rng().fill_bytes(&mut salt);
     salt
 }
 
@@ -518,7 +518,7 @@ mod tests {
     }
 
     fn mock_prf(cred_random: &[u8; 32], salt: &[u8; 32]) -> Zeroizing<[u8; 32]> {
-        use hmac::{Hmac, Mac};
+        use hmac::{Hmac, KeyInit, Mac};
         type HmacSha256 = Hmac<sha2::Sha256>;
         let mut mac = HmacSha256::new_from_slice(cred_random).unwrap();
         mac.update(salt);
