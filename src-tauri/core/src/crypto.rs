@@ -1,14 +1,14 @@
 use aes::Aes256;
 use argon2::{Algorithm, Argon2, Params, Version};
 use base64::{engine::general_purpose::STANDARD, Engine as _};
-use cbc::cipher::{block_padding::Pkcs7, BlockDecryptMut, BlockEncryptMut, KeyIvInit};
+use cbc::cipher::{block_padding::Pkcs7, BlockModeDecrypt, BlockModeEncrypt, KeyIvInit};
 use hkdf::Hkdf;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use pbkdf2::pbkdf2_hmac_array;
-use rand::RngCore;
+use rand::Rng as _;
 use rsa::{pkcs8::DecodePrivateKey, Oaep, PrivateKey as RsaPrivateKey};
 use secrecy::{ExposeSecret, SecretString};
-use sha1_011::Sha1;
+use sha1::Sha1;
 use sha2::{Digest, Sha256};
 use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
@@ -78,7 +78,7 @@ impl SymmetricKey {
     /// cipher's key — the server never sees the file key.
     pub fn generate() -> Self {
         let mut bytes = Zeroizing::new([0u8; 64]);
-        rand::thread_rng().fill_bytes(bytes.as_mut());
+        rand::rng().fill_bytes(bytes.as_mut());
         let mut enc = [0u8; 32];
         let mut mac = [0u8; 32];
         enc.copy_from_slice(&bytes[..32]);
@@ -357,7 +357,7 @@ impl EncString {
                         reason: format!("AES-CBC init: {e}"),
                     })?;
                 cipher
-                    .decrypt_padded_vec_mut::<Pkcs7>(ciphertext)
+                    .decrypt_padded_vec::<Pkcs7>(ciphertext)
                     .map_err(|e| Error::Crypto {
                         reason: format!("AES-CBC decrypt: {e}"),
                     })
@@ -472,12 +472,12 @@ pub fn encrypt_string(plaintext: &str, key: &SymmetricKey) -> Result<String> {
 
 pub fn encrypt_bytes(plaintext: &[u8], key: &SymmetricKey) -> Result<String> {
     let mut iv = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut iv);
+    rand::rng().fill_bytes(&mut iv);
 
     let cipher = Aes256CbcEnc::new_from_slices(&key.enc, &iv).map_err(|e| Error::Crypto {
         reason: format!("AES-CBC encrypt init: {e}"),
     })?;
-    let ciphertext = cipher.encrypt_padded_vec_mut::<Pkcs7>(plaintext);
+    let ciphertext = cipher.encrypt_padded_vec::<Pkcs7>(plaintext);
 
     let mut mac = HmacSha256::new_from_slice(&key.mac).map_err(|e| Error::Crypto {
         reason: format!("HMAC init: {e}"),
@@ -509,12 +509,12 @@ const BUFFER_HEADER_LEN: usize = 1 + 16 + 32;
 
 pub fn encrypt_buffer(plaintext: &[u8], key: &SymmetricKey) -> Result<Vec<u8>> {
     let mut iv = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut iv);
+    rand::rng().fill_bytes(&mut iv);
 
     let cipher = Aes256CbcEnc::new_from_slices(&key.enc, &iv).map_err(|e| Error::Crypto {
         reason: format!("AES-CBC encrypt init: {e}"),
     })?;
-    let ciphertext = cipher.encrypt_padded_vec_mut::<Pkcs7>(plaintext);
+    let ciphertext = cipher.encrypt_padded_vec::<Pkcs7>(plaintext);
 
     let mut mac = HmacSha256::new_from_slice(&key.mac).map_err(|e| Error::Crypto {
         reason: format!("HMAC init: {e}"),
@@ -565,7 +565,7 @@ pub fn decrypt_buffer(buffer: &[u8], key: &SymmetricKey) -> Result<Vec<u8>> {
         reason: format!("AES-CBC init: {e}"),
     })?;
     cipher
-        .decrypt_padded_vec_mut::<Pkcs7>(ciphertext)
+        .decrypt_padded_vec::<Pkcs7>(ciphertext)
         .map_err(|e| Error::Crypto {
             reason: format!("AES-CBC decrypt: {e}"),
         })

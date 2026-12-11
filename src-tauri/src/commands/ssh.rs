@@ -1262,7 +1262,7 @@ mod phone_hints_tests {
     use super::phone_hints_from;
     use crate::ssh_agent::HostHop;
     use base64::Engine as _;
-    use hmac::{Hmac, Mac};
+    use hmac::{Hmac, KeyInit, Mac};
 
     fn b64(b: &[u8]) -> String {
         base64::engine::general_purpose::STANDARD.encode(b)

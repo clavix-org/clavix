@@ -7,7 +7,7 @@
 //! decode, otpauth parsing, clamping, and HOTP truncation — verified against
 //! the RFC 6238 Appendix B vectors below.
 
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha1::Sha1;
 use sha2::{Sha256, Sha512};
 

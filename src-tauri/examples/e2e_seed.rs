@@ -33,8 +33,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-use hmac::{Hmac, Mac};
-use rand::RngCore;
+use hmac::{Hmac, KeyInit, Mac};
+use rand::Rng as _;
 use rsa::pkcs8::{EncodePrivateKey, EncodePublicKey};
 use rsa::{Oaep, PrivateKey as RsaPrivateKey, PublicKey as RsaPublicKey};
 use secrecy::SecretString;
@@ -94,7 +94,7 @@ async fn main() -> Result<()> {
 
     // --- mint a fresh 64-byte user key and encrypt it under the stretched MK ---
     let mut user_key_bytes = [0u8; 64];
-    rand::thread_rng().fill_bytes(&mut user_key_bytes);
+    rand::rng().fill_bytes(&mut user_key_bytes);
     let encrypted_user_key = encrypt_bytes(&user_key_bytes, &stretched)?;
     let user_sym_key = SymmetricKey::from_bytes(&user_key_bytes)?;
 
@@ -277,7 +277,7 @@ async fn seed_two_factor_account(
     let stretched = stretch_master_key(&master_key)?;
 
     let mut user_key_bytes = [0u8; 64];
-    rand::thread_rng().fill_bytes(&mut user_key_bytes);
+    rand::rng().fill_bytes(&mut user_key_bytes);
     let encrypted_user_key = encrypt_bytes(&user_key_bytes, &stretched)?;
     let user_sym_key = SymmetricKey::from_bytes(&user_key_bytes)?;
 
@@ -463,7 +463,7 @@ fn crypto_err(msg: String) -> Error {
 }
 
 /// The operating system's generator, in the form `rsa` 0.10 and `ssh-key`
-/// 0.7 take it (`rand_core` 0.10; `rand::thread_rng` is still 0.8 here).
+/// 0.7 take it (`rand_core` 0.10).
 fn system_rng() -> ssh_key::rand_core::UnwrapErr<ssh_key::getrandom::SysRng> {
     ssh_key::rand_core::UnwrapErr(ssh_key::getrandom::SysRng)
 }
@@ -482,7 +482,7 @@ fn generate_user_keypair() -> Result<(RsaPublicKey, RsaPrivateKey)> {
 /// new organization.
 fn rsa_oaep_sha1_encrypt(pub_key: &RsaPublicKey, plaintext: &[u8]) -> Result<String> {
     let mut rng = system_rng();
-    let padding = Oaep::<sha1_011::Sha1>::new();
+    let padding = Oaep::<sha1::Sha1>::new();
     let ciphertext = pub_key
         .encrypt(&mut rng, padding, plaintext)
         .map_err(|e| crypto_err(format!("RSA-OAEP-SHA1 encrypt: {e}")))?;
@@ -497,7 +497,7 @@ async fn create_organization(
     user_public_key: &RsaPublicKey,
 ) -> Result<(String, String, SymmetricKey)> {
     let mut org_key_bytes = [0u8; 64];
-    rand::thread_rng().fill_bytes(&mut org_key_bytes);
+    rand::rng().fill_bytes(&mut org_key_bytes);
     let org_sym_key = SymmetricKey::from_bytes(&org_key_bytes)?;
 
     let encrypted_org_key = rsa_oaep_sha1_encrypt(user_public_key, &org_key_bytes)?;

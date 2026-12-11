@@ -37,16 +37,15 @@ updates:
     # message, do NOT edit Cargo.lock or chase the crate — confirm against
     # crates.io first, then retry. Rust health while the bot is down is
     # checked by hand with `cargo audit` (clean at the time of writing).
-    # Ignore semver-major bumps for the crates still on the `digest 0.10` /
-    # `cipher 0.4` / `rand_core 0.6` generation. `rsa` 0.10 and `ssh-key`
-    # 0.7 have left it (they are on `digest 0.11` / `rand_core 0.10`), but
-    # the vault's own primitives have not, and they only move together:
-    # `hmac` drags `sha1`, `sha2`, `hkdf` and `pbkdf2`, and `cbc` drags
-    # `aes`. Lifting these entries is one deliberate migration, not seven
-    # bot PRs: Dependabot would then re-open the major bumps as one group
-    # via `rust-crypto` below. When it happens, also drop the second
-    # `sha1` line (`sha1_011`) that RSA-OAEP needs in the meantime. Past
-    # blocked attempts: PR #31 (group bump), PR #35 (rand).
+    # The RustCrypto crates (`hmac`, `sha1`, `sha2`, `hkdf`, `pbkdf2`,
+    # `aes`, `cbc`, `rsa`) are all on the `digest 0.11` / `cipher 0.5` /
+    # `rand_core 0.10` generation and have no ignore entry: a major bump
+    # arrives as one PR through the `rust-crypto` group below, because
+    # they only move together (`hmac` drags the hashes, `cbc` drags
+    # `aes`). Before merging one, check that the known-answer tests cover
+    # what moves (`crypto.rs`, `totp.rs`, `ssh_agent.rs`,
+    # `yubikey_unlock.rs`): a green round-trip suite proves nothing there.
+    # Past blocked attempts on the previous generation: PR #31, PR #35.
     #
     # `tauri*` is fully ignored: tauri-action's smoke E2E rejects the
     # build when the Cargo `tauri` and npm `@tauri-apps/*` versions
@@ -58,22 +57,6 @@ updates:
     # bumps are reviewed manually so cargo and npm move together.
     # Past blocked attempts: PR #54 (tauri group), PR #56 (tauri 2.11.1).
     ignore:
-      - dependency-name: rand
-        update-types: ["version-update:semver-major"]
-      - dependency-name: sha2
-        update-types: ["version-update:semver-major"]
-      - dependency-name: sha1
-        update-types: ["version-update:semver-major"]
-      - dependency-name: hmac
-        update-types: ["version-update:semver-major"]
-      - dependency-name: hkdf
-        update-types: ["version-update:semver-major"]
-      - dependency-name: pbkdf2
-        update-types: ["version-update:semver-major"]
-      - dependency-name: aes
-        update-types: ["version-update:semver-major"]
-      - dependency-name: cbc
-        update-types: ["version-update:semver-major"]
       - dependency-name: "tauri*"
       # p256 is a dev-dependency that builds the ECDSA test key handed to
       # ssh-key (src/ssh_agent.rs), so it must be the p256 ssh-key itself
