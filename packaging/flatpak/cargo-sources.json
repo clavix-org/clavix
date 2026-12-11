@@ -3731,14 +3731,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/keepass/keepass-0.18.5.crate",
-        "sha256": "09cb87055b5b934842aacbe0b914a217e93387e3abd1a473b9bb3b7b3c85ca7e",
-        "dest": "cargo/vendor/keepass-0.18.5"
+        "url": "https://static.crates.io/crates/keepass/keepass-0.18.7.crate",
+        "sha256": "eddff4785d4b72b8cde3fbb33a350d83e8309281a1569f9d0f50898fdad29e78",
+        "dest": "cargo/vendor/keepass-0.18.7"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"09cb87055b5b934842aacbe0b914a217e93387e3abd1a473b9bb3b7b3c85ca7e\", \"files\": {}}",
-        "dest": "cargo/vendor/keepass-0.18.5",
+        "contents": "{\"package\": \"eddff4785d4b72b8cde3fbb33a350d83e8309281a1569f9d0f50898fdad29e78\", \"files\": {}}",
+        "dest": "cargo/vendor/keepass-0.18.7",
         "dest-filename": ".cargo-checksum.json"
     },
     {
