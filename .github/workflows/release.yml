@@ -280,7 +280,12 @@ jobs:
           gh release download "$SSIGN_VERSION" --repo Le-Syl21/ssign \
             --pattern ssign-windows-x86_64.zip --dir "$dir"
           echo "$SSIGN_SHA256  $dir/ssign-windows-x86_64.zip" | sha256sum --check
-          unzip -o "$dir/ssign-windows-x86_64.zip" -d "$dir"
+          # Expand-Archive rather than `unzip`: it is part of Windows, where
+          # `unzip` came with the runner image and left it between the
+          # 20261129 and 20261207 builds, failing the v0.41.1 release here.
+          powershell -NoProfile -Command \
+            "Expand-Archive -Force -LiteralPath '$(cygpath -w "$dir/ssign-windows-x86_64.zip")' -DestinationPath '$(cygpath -w "$dir")'"
+          test -f "$dir/ssign.exe"
 
       # Tauri runs the sign command on clavix.exe before packing it, on the
       # NSIS uninstaller, and on each finished installer, so the files that
