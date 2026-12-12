@@ -201,30 +201,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # TEMPORARY probe, removed before merge: runs the release workflow's
-      # "Install ssign" commands on the current Windows image.
-      - name: Probe ssign install (temporary)
-        if: runner.os == 'Windows'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SSIGN_VERSION: v0.1.11
-          SSIGN_SHA256: 3dacba75082d2949bae332f6dfac342843a85838db75deba9721b40b43fe73f0
-        run: |
-          for tool in unzip 7z tar powershell cygpath sha256sum; do
-            command -v "$tool" || echo "MISSING $tool"
-          done
-          dir="$RUNNER_TEMP/ssign"
-          mkdir -p "$dir"
-          gh release download "$SSIGN_VERSION" --repo Le-Syl21/ssign \
-            --pattern ssign-windows-x86_64.zip --dir "$dir"
-          echo "$SSIGN_SHA256  $dir/ssign-windows-x86_64.zip" | sha256sum --check
-          powershell -NoProfile -Command \
-            "Expand-Archive -Force -LiteralPath '$(cygpath -w "$dir/ssign-windows-x86_64.zip")' -DestinationPath '$(cygpath -w "$dir")'"
-          test -f "$dir/ssign.exe"
-          ls -l "$dir"
-          "$dir/ssign.exe" --version || true
-
       # No system-dependency step: windows-latest ships the WebView2 SDK
       # and the MSVC toolchain, macos-latest ships the Xcode command line
       # tools. The apt block in the ubuntu job has no equivalent here.
