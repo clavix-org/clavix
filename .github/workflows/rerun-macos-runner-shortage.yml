@@ -1,0 +1,99 @@
+name: Rerun macOS runner shortage
+
+# GitHub's hosted macOS arm64 pool regularly runs out of capacity. When it
+# does, "Rust cross (macos-latest)" is never handed to a runner: it sits
+# queued for about 15 minutes, is cancelled with zero steps executed, and
+# the whole CI run ends in "failure" although no code ran. That check is
+# required on master, so the PR stays blocked until someone notices and
+# re-runs it by hand (seen again on 2026-12-14, on master right after #627).
+#
+# This workflow does that re-run. It only acts when the shortage is the
+# ONLY thing wrong with the run:
+#
+#   - the run concluded "failure". A run superseded by a newer push ends in
+#     "cancelled" instead (ci.yml's concurrency group), and re-running that
+#     one would cancel the newer run;
+#   - every job that is not green is a macOS "Rust cross" job that was
+#     cancelled before its first step;
+#   - GitHub's own annotation on that job says it was not acquired by a
+#     runner.
+#
+# Anything else - a real test failure, a job cancelled halfway through, a
+# second red job - is left alone for a human to read.
+#
+# `workflow_run` always runs this file from the default branch, never from
+# the PR, and nothing here checks out or executes repository code: the job
+# only reads job metadata and calls the re-run endpoint. The token is
+# limited to that.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  rerun:
+    name: Rerun a macOS job that never got a runner
+    # MAX_ATTEMPTS below is the real bound; the attempt test here only
+    # avoids starting a runner for a run that is already out of retries.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      # Two automatic retries, three attempts in total. A shortage that
+      # outlasts those is worth a human look.
+      MAX_ATTEMPTS: 3
+    steps:
+      - name: Rerun if the runner shortage is the only failure
+        run: |
+          set -euo pipefail
+
+          if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+            echo "Attempt $ATTEMPT of $MAX_ATTEMPTS: not retrying again."
+            exit 0
+          fi
+
+          jobs_url="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100"
+
+          # Every job of this attempt that did not end green.
+          not_green=$(gh api "$jobs_url" --jq \
+            '[.jobs[] | select(.conclusion != "success" and .conclusion != "skipped")] | length')
+
+          # Among those, the macOS jobs cancelled before their first step.
+          starved_ids=$(gh api "$jobs_url" --jq \
+            '.jobs[]
+             | select(.conclusion == "cancelled"
+                      and (.name | startswith("Rust cross (macos"))
+                      and ((.steps // []) | length) == 0)
+             | .id')
+          starved=$(printf '%s' "$starved_ids" | grep -c . || true)
+
+          echo "Jobs not green: $not_green, of which starved macOS jobs: $starved"
+
+          if [ "$starved" -eq 0 ] || [ "$starved" -ne "$not_green" ]; then
+            echo "Not a pure runner shortage: leaving the run as it is."
+            exit 0
+          fi
+
+          # A job cancelled by hand while still queued looks the same up to
+          # here. GitHub's annotation is what tells the two apart.
+          for id in $starved_ids; do
+            if ! gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" \
+                --jq '.[].message' | grep -q 'not acquired by Runner'; then
+              echo "Job $id carries no 'not acquired by Runner' annotation: leaving the run as it is."
+              exit 0
+            fi
+          done
+
+          echo "Runner shortage confirmed on attempt $ATTEMPT: re-running the cancelled job."
+          gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
