@@ -687,6 +687,13 @@
   },
   {
     "type": "file",
+    "url": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+    "sha512": "87aeacd1e04e5377edd74887e38e6fcf9c6420dafba714ada98530aca0ec4cf952157f1ca6bf7936f3cbefffc45d1652587012e65850329fac4563b96b7b5e5e",
+    "dest": "npm-registry/@types/node/-",
+    "dest-filename": "node-26.6.12.tgz"
+  },
+  {
+    "type": "file",
     "url": "https://registry.npmjs.org/@types/normalize-package-data/-/normalize-package-data-2.4.4.tgz",
     "sha512": "dfb8be39a59387da9e2b82d21cfb32442ecd6a19c6a2d36e66f8cb4a070fcdb9691c1debac227100e808e6009d2a6edca289ec697d4e7f420b8937276636dfc4",
     "dest": "npm-registry/@types/normalize-package-data/-",
@@ -4275,7 +4282,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"22.20.5\"}, \"name\": \"@types/node\", \"time\": {\"22.20.5\": \"2000-01-01T00:00:00.000Z\", \"26.6.11\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"22.20.5\": {\"dist\": {\"integrity\": \"sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-22.20.5.tgz\"}, \"name\": \"@types/node\", \"version\": \"22.20.5\"}, \"26.6.11\": {\"dist\": {\"integrity\": \"sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-26.6.11.tgz\"}, \"name\": \"@types/node\", \"version\": \"26.6.11\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"22.20.5\"}, \"name\": \"@types/node\", \"time\": {\"22.20.5\": \"2000-01-01T00:00:00.000Z\", \"26.6.11\": \"2000-01-01T00:00:00.000Z\", \"26.6.12\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"22.20.5\": {\"dist\": {\"integrity\": \"sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-22.20.5.tgz\"}, \"name\": \"@types/node\", \"version\": \"22.20.5\"}, \"26.6.11\": {\"dist\": {\"integrity\": \"sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-26.6.11.tgz\"}, \"name\": \"@types/node\", \"version\": \"26.6.11\"}, \"26.6.12\": {\"dist\": {\"integrity\": \"sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-26.6.12.tgz\"}, \"name\": \"@types/node\", \"version\": \"26.6.12\"}}}",
     "dest": "npm-registry/@types/node",
     "dest-filename": "packument.json"
   },
