@@ -141,17 +141,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/paraglide-js/-/paraglide-js-3.5.0.tgz",
-    "sha512": "fc5bbda95ae551606737c974211a9727eae56b2f3f2ac2f9b0390b4e2334acc84a5be1e014f6ae983654370882dd4ac737a2a81a800b15adf095162bf7d5add6",
+    "url": "https://registry.npmjs.org/@inlang/paraglide-js/-/paraglide-js-3.5.1.tgz",
+    "sha512": "ce6e726e66fb2c56352bfe8bc0fe1e3c9d015f4ceb347efec6a4f8a6ff90b30d4a13f22b30aa2a2d797c2bd60ddea42e9c3fb045733ed3c9c05838c77d0ee8cf",
     "dest": "npm-registry/@inlang/paraglide-js/-",
-    "dest-filename": "paraglide-js-3.5.0.tgz"
+    "dest-filename": "paraglide-js-3.5.1.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/plugin-message-format/-/plugin-message-format-4.6.3.tgz",
-    "sha512": "bb46b6c7c3214b210471e8e5b5c80036129655f887fef246ed8b4833186e70a0441a14df99f978c70e164df7cea2f04422d404ecc2ba16284fb276038b1deac5",
+    "url": "https://registry.npmjs.org/@inlang/plugin-message-format/-/plugin-message-format-4.6.4.tgz",
+    "sha512": "03f17bd7d12971fd0552ab7cb794cd3fba21b008096da74dbe0acff82e3b833db69a64441c3a20b747732589429f73a0c1a1ed7b2bd7ad5190156a62116be6e8",
     "dest": "npm-registry/@inlang/plugin-message-format/-",
-    "dest-filename": "plugin-message-format-4.6.3.tgz"
+    "dest-filename": "plugin-message-format-4.6.4.tgz"
   },
   {
     "type": "file",
@@ -162,10 +162,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@inlang/sdk/-/sdk-4.3.1.tgz",
-    "sha512": "978e191674eb3d751bae304ac2e15d5ed8e19b5e4b6ab96f0ed586eec1da0a4822013eccc7720f6f080fb43f942c5834e674536d1adf30fca0f54b8a6cf5b5d5",
+    "url": "https://registry.npmjs.org/@inlang/sdk/-/sdk-4.3.2.tgz",
+    "sha512": "7a3a9b6f9bba10b6e455e5af3d9560a6c7cd7ebf8efb37c2180504d8744a360fe4ec799cd055752822d6610962c98a1167adde69f990bce3eac3a6768b376bf2",
     "dest": "npm-registry/@inlang/sdk/-",
-    "dest-filename": "sdk-4.3.1.tgz"
+    "dest-filename": "sdk-4.3.2.tgz"
   },
   {
     "type": "file",
@@ -680,10 +680,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
-    "sha512": "b94c90d972c4cfe117877e25992dc684aae4aa7ffc154eca522291a64df8ec0b766e69cc556b2ce39cb3f1be051bfb54b66575b55ffe4d59084c8b4f44ec9e79",
+    "url": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+    "sha512": "87aeacd1e04e5377edd74887e38e6fcf9c6420dafba714ada98530aca0ec4cf952157f1ca6bf7936f3cbefffc45d1652587012e65850329fac4563b96b7b5e5e",
     "dest": "npm-registry/@types/node/-",
-    "dest-filename": "node-26.6.11.tgz"
+    "dest-filename": "node-26.6.12.tgz"
   },
   {
     "type": "file",
@@ -1079,17 +1079,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/bcp-47-match/-/bcp-47-match-2.0.3.tgz",
-    "sha512": "26d4decf36c089bbbc1b447da29f736f7bdc59977d245e8cd3139818f9f47cd09def03a9441d66536987f53f2068119b000c88215801d86ef11b418ff7cccc01",
+    "url": "https://registry.npmjs.org/bcp-47-match/-/bcp-47-match-3.0.0.tgz",
+    "sha512": "bb03f1735f83e004596571512f93c352fe10c145d54d7339f056ab57d94bd08d623a6481a9611a4728f1607b4301be629def9c3a65f65b1a89033d49450f32c9",
     "dest": "npm-registry/bcp-47-match/-",
-    "dest-filename": "bcp-47-match-2.0.3.tgz"
+    "dest-filename": "bcp-47-match-3.0.0.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/bcp-47/-/bcp-47-2.1.2.tgz",
-    "sha512": "c2cbfce94b8d16e3e756278a2f21024d3f823f55920077a8220e4fdf1bb6900f59fbb7d53e82adeddc7349e121b497a5d0023e356ddf216dcab532902940a782",
+    "url": "https://registry.npmjs.org/bcp-47/-/bcp-47-3.0.1.tgz",
+    "sha512": "c907e7c14dfb646a0ff33fa0e2b282a7d26db2b156956c48df1257a3f338ec75f960189b073163958514868ee0b5a39d67e9ad12a1296c96f0ebc9c8e96a0aa8",
     "dest": "npm-registry/bcp-47/-",
-    "dest-filename": "bcp-47-2.1.2.tgz"
+    "dest-filename": "bcp-47-3.0.1.tgz"
   },
   {
     "type": "file",
@@ -2066,10 +2066,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/jsdom/-/jsdom-31.0.1.tgz",
-    "sha512": "09b8492fc65083778ab30c5266d87840ef6d5b48cf221991d2fb525d049b2927d66f0213ea1a11735ef07472154d0e37288d26755e624c9af7dbcd480e0559e6",
+    "url": "https://registry.npmjs.org/jsdom/-/jsdom-31.2.0.tgz",
+    "sha512": "71a5ebed1a33ffffba88310c3acfaa66bd05b3d08f331d8012b1680d09a6180d7898ce2279f6db72291e639a1d73c3ad96a2da39b681ff93f59e580dce487d44",
     "dest": "npm-registry/jsdom/-",
-    "dest-filename": "jsdom-31.0.1.tgz"
+    "dest-filename": "jsdom-31.2.0.tgz"
   },
   {
     "type": "file",
@@ -2206,10 +2206,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
-    "sha512": "53837c160ce65b173c935547f0aafa950835f14ec58ef6f2eb05c75515ff659ec8c166d1320ad16cfd16adbe6ae4d5629ebca9e1241a9a91ca76fb5e708b7152",
+    "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz",
+    "sha512": "624cc197b99fea52674321bbde1420fdc3f849c3d59dede0948e4c5a50517476b0a6e82894d1d2404ea1410f7c26148b95d88ca42d090b7f0352066c2aa5eb0d",
     "dest": "npm-registry/lru-cache/-",
-    "dest-filename": "lru-cache-11.5.3.tgz"
+    "dest-filename": "lru-cache-11.6.0.tgz"
   },
   {
     "type": "file",
@@ -2983,10 +2983,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-6.0.2.tgz",
-    "sha512": "7b18189a798bfec269477ba965f5c6e4fa1ab574228b9e710225c65f363eb1138b67f63e48b729f4f809348f55cf7ec7a50ef85af0dc2d3f1eaa6fa4577173ac",
+    "url": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-6.1.1.tgz",
+    "sha512": "adcd655b90034f3d25e6f0d7733ffd494f6e7769f973778dc831ce6908dfd50c62bba178b3f0dcc820d1b114351368eb831ad2f628375a12b9d2766dba84340f",
     "dest": "npm-registry/tough-cookie/-",
-    "dest-filename": "tough-cookie-6.0.2.tgz"
+    "dest-filename": "tough-cookie-6.1.1.tgz"
   },
   {
     "type": "file",
@@ -3060,10 +3060,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/undici/-/undici-8.12.3.tgz",
-    "sha512": "f9f7677544f004ff3a7158e2853a76d61647a3b77aa23d5cff8ed73c0de52fc98cd171ecf82e0491c8e6811b059c59367ff50e3460f2f48b4122d997b0b3901f",
+    "url": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+    "sha512": "999f1e65e911c350aff78c408a0997370649aaf2f3f154ade30eb54d891feb5b70aa34cca20f35f2f3733886e79ee51ec9613956b2901c6dfad3b595c111c419",
     "dest": "npm-registry/undici/-",
-    "dest-filename": "undici-8.12.3.tgz"
+    "dest-filename": "undici-8.14.1.tgz"
   },
   {
     "type": "file",
@@ -3221,10 +3221,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-17.3.0.tgz",
-    "sha512": "2b038026ba5ff864e006f70140970fdfcb0c1740ec40a770b46f93c4cda95b8e0fe84e64d210db5ab0e6cae243205d1479fd1a42ad19a09b3ee6823e93c75d86",
+    "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-17.3.2.tgz",
+    "sha512": "81e2a49704f02c09e2e5ab51b8fa08c9f10ce149ca8abf3fb4ae94ba5a05c1db6c6737ffec01f3aa52a0d0202e63ea1f85ebeadba584b9beba456567f534c002",
     "dest": "npm-registry/whatwg-url/-",
-    "dest-filename": "whatwg-url-17.3.0.tgz"
+    "dest-filename": "whatwg-url-17.3.2.tgz"
   },
   {
     "type": "file",
@@ -3615,13 +3615,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"3.5.0\"}, \"name\": \"@inlang/paraglide-js\", \"time\": {\"3.5.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.5.0\": {\"dist\": {\"integrity\": \"sha512-/Fu9qVrlUWBnN8l0IRqXJ+rlay8/KsL5sDkLTiM0rMhKW+HgFPaumDZUNwiC3UrHN6KoGoALFa3wlRYr99Wt1g==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/paraglide-js/-/paraglide-js-3.5.0.tgz\"}, \"name\": \"@inlang/paraglide-js\", \"version\": \"3.5.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"3.5.1\"}, \"name\": \"@inlang/paraglide-js\", \"time\": {\"3.5.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.5.1\": {\"dist\": {\"integrity\": \"sha512-zm5ybmb7LFY1K/6LwP4ePJ0BX0zrNH7+xqT4pv+Qsw1KE/IrMKoqLXl8K9YN3qQunD+wRXM+08nAWDjHfQ7ozw==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/paraglide-js/-/paraglide-js-3.5.1.tgz\"}, \"name\": \"@inlang/paraglide-js\", \"version\": \"3.5.1\"}}}",
     "dest": "npm-registry/@inlang/paraglide-js",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.6.3\"}, \"name\": \"@inlang/plugin-message-format\", \"time\": {\"4.6.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.6.3\": {\"dist\": {\"integrity\": \"sha512-u0a2x8MhSyEEcejltcgANhKWVfiH/vJG7YtIMxhucKBEGhTfmfl4xw4WTffOovBEItQE7MK6FihPsnYDix3qxQ==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/plugin-message-format/-/plugin-message-format-4.6.3.tgz\"}, \"name\": \"@inlang/plugin-message-format\", \"version\": \"4.6.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.6.4\"}, \"name\": \"@inlang/plugin-message-format\", \"time\": {\"4.6.4\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.6.4\": {\"dist\": {\"integrity\": \"sha512-A/F719Epcf0FUqt8t5TNP7ohsAgJbadNvgrP+C47gz22mmREHDogt0dzJYlCn3OgwaHteyvXrVGQFWpiEWvm6A==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/plugin-message-format/-/plugin-message-format-4.6.4.tgz\"}, \"name\": \"@inlang/plugin-message-format\", \"version\": \"4.6.4\"}}}",
     "dest": "npm-registry/@inlang/plugin-message-format",
     "dest-filename": "packument.json"
   },
@@ -3633,7 +3633,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.3.1\"}, \"name\": \"@inlang/sdk\", \"time\": {\"4.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.3.1\": {\"dist\": {\"integrity\": \"sha512-l44ZFnTrPXUbrjBKwuFdXtjhm15LarlvDtWG7sHaCkgiAT7Mx3IPbwgPtD+ULFg05nRTbRrfMPyg9UuKbPW11Q==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.3.1.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.3.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.3.2\"}, \"name\": \"@inlang/sdk\", \"time\": {\"4.3.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.3.2\": {\"dist\": {\"integrity\": \"sha512-ejqbb5u6ELbkVeWvPZVgpsfNfr+O+zfCGAUE2HRKNg/k7Hmc0FV1KCLWYQliyYoRZ63eafmQvOPqw6Z2izdr8g==\", \"tarball\": \"http://127.0.0.1:4873/@inlang/sdk/-/sdk-4.3.2.tgz\"}, \"name\": \"@inlang/sdk\", \"version\": \"4.3.2\"}}}",
     "dest": "npm-registry/@inlang/sdk",
     "dest-filename": "packument.json"
   },
@@ -4275,7 +4275,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"22.20.5\"}, \"name\": \"@types/node\", \"time\": {\"22.20.5\": \"2000-01-01T00:00:00.000Z\", \"26.6.11\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"22.20.5\": {\"dist\": {\"integrity\": \"sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-22.20.5.tgz\"}, \"name\": \"@types/node\", \"version\": \"22.20.5\"}, \"26.6.11\": {\"dist\": {\"integrity\": \"sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-26.6.11.tgz\"}, \"name\": \"@types/node\", \"version\": \"26.6.11\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"22.20.5\"}, \"name\": \"@types/node\", \"time\": {\"22.20.5\": \"2000-01-01T00:00:00.000Z\", \"26.6.12\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"22.20.5\": {\"dist\": {\"integrity\": \"sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-22.20.5.tgz\"}, \"name\": \"@types/node\", \"version\": \"22.20.5\"}, \"26.6.12\": {\"dist\": {\"integrity\": \"sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==\", \"tarball\": \"http://127.0.0.1:4873/@types/node/-/node-26.6.12.tgz\"}, \"name\": \"@types/node\", \"version\": \"26.6.12\"}}}",
     "dest": "npm-registry/@types/node",
     "dest-filename": "packument.json"
   },
@@ -4587,13 +4587,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"2.1.2\"}, \"name\": \"bcp-47\", \"time\": {\"2.1.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.1.2\": {\"dist\": {\"integrity\": \"sha512-wsv86UuNFuPnVieKLyECTT+CP1WSAHeoIg5P3xu2kA9Z+7fVPoKt7dxzSeEhtJel0AI+NW3fIW3KtTKQKUCngg==\", \"tarball\": \"http://127.0.0.1:4873/bcp-47/-/bcp-47-2.1.2.tgz\"}, \"name\": \"bcp-47\", \"version\": \"2.1.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"3.0.1\"}, \"name\": \"bcp-47\", \"time\": {\"3.0.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.0.1\": {\"dist\": {\"integrity\": \"sha512-yQfnwU37ZGoP8z+g4rKCp9JtsrFWlWxI3xJXo/M47HX5YBibBzFjlYUUho7gtaOdZ+mtEqEpbJbw68nI6WoKqA==\", \"tarball\": \"http://127.0.0.1:4873/bcp-47/-/bcp-47-3.0.1.tgz\"}, \"name\": \"bcp-47\", \"version\": \"3.0.1\"}}}",
     "dest": "npm-registry/bcp-47",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"2.0.3\"}, \"name\": \"bcp-47-match\", \"time\": {\"2.0.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.0.3\": {\"dist\": {\"integrity\": \"sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==\", \"tarball\": \"http://127.0.0.1:4873/bcp-47-match/-/bcp-47-match-2.0.3.tgz\"}, \"name\": \"bcp-47-match\", \"version\": \"2.0.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"3.0.0\"}, \"name\": \"bcp-47-match\", \"time\": {\"3.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.0.0\": {\"dist\": {\"integrity\": \"sha512-uwPxc1+D4ARZZXFRL5PDUv4QwUXVTXM58FarV9lL0I1iOmSBqWEaRyjxYHtDAb5ine+cOmX2WxqJAz1JRQ8yyQ==\", \"tarball\": \"http://127.0.0.1:4873/bcp-47-match/-/bcp-47-match-3.0.0.tgz\"}, \"name\": \"bcp-47-match\", \"version\": \"3.0.0\"}}}",
     "dest": "npm-registry/bcp-47-match",
     "dest-filename": "packument.json"
   },
@@ -5355,7 +5355,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"31.0.1\"}, \"name\": \"jsdom\", \"time\": {\"31.0.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"31.0.1\": {\"dist\": {\"integrity\": \"sha512-CbhJL8ZQg3eKswxSZth4QO9tW0jPIhmR0vtSXQSbKSfWbwIT6hoRc17wdHIVTQ43KI0mdV5iTJr3281IDgVZ5g==\", \"tarball\": \"http://127.0.0.1:4873/jsdom/-/jsdom-31.0.1.tgz\"}, \"name\": \"jsdom\", \"version\": \"31.0.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"31.2.0\"}, \"name\": \"jsdom\", \"time\": {\"31.2.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"31.2.0\": {\"dist\": {\"integrity\": \"sha512-caXr7Roz//+6iDEMOs+qZr0Fs9CPMx2AErFoDQmmGA14mM4iefbbcikeY5odc8OtlqLaObaB/5P1nlgNzkh9RA==\", \"tarball\": \"http://127.0.0.1:4873/jsdom/-/jsdom-31.2.0.tgz\"}, \"name\": \"jsdom\", \"version\": \"31.2.0\"}}}",
     "dest": "npm-registry/jsdom",
     "dest-filename": "packument.json"
   },
@@ -5517,7 +5517,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"11.5.3\"}, \"name\": \"lru-cache\", \"time\": {\"11.5.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"11.5.3\": {\"dist\": {\"integrity\": \"sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==\", \"tarball\": \"http://127.0.0.1:4873/lru-cache/-/lru-cache-11.5.3.tgz\"}, \"name\": \"lru-cache\", \"version\": \"11.5.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"11.6.0\"}, \"name\": \"lru-cache\", \"time\": {\"11.6.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"11.6.0\": {\"dist\": {\"integrity\": \"sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==\", \"tarball\": \"http://127.0.0.1:4873/lru-cache/-/lru-cache-11.6.0.tgz\"}, \"name\": \"lru-cache\", \"version\": \"11.6.0\"}}}",
     "dest": "npm-registry/lru-cache",
     "dest-filename": "packument.json"
   },
@@ -6099,7 +6099,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"6.0.2\"}, \"name\": \"tough-cookie\", \"time\": {\"6.0.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.0.2\": {\"dist\": {\"integrity\": \"sha512-exgYmnmL/sJpR3upZfXG5PoatXQii55xAiXGXzY+sROLZ/Y+SLcp9PgJNI9Vz37HpQ74WvDcLT8eqm+kV3FzrA==\", \"tarball\": \"http://127.0.0.1:4873/tough-cookie/-/tough-cookie-6.0.2.tgz\"}, \"name\": \"tough-cookie\", \"version\": \"6.0.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"6.1.1\"}, \"name\": \"tough-cookie\", \"time\": {\"6.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.1.1\": {\"dist\": {\"integrity\": \"sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==\", \"tarball\": \"http://127.0.0.1:4873/tough-cookie/-/tough-cookie-6.1.1.tgz\"}, \"name\": \"tough-cookie\", \"version\": \"6.1.1\"}}}",
     "dest": "npm-registry/tough-cookie",
     "dest-filename": "packument.json"
   },
@@ -6135,7 +6135,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.30.1\"}, \"name\": \"undici\", \"time\": {\"7.30.1\": \"2000-01-01T00:00:00.000Z\", \"8.12.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.30.1\": {\"dist\": {\"integrity\": \"sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==\", \"tarball\": \"http://127.0.0.1:4873/undici/-/undici-7.30.1.tgz\"}, \"name\": \"undici\", \"version\": \"7.30.1\"}, \"8.12.3\": {\"dist\": {\"integrity\": \"sha512-+fdndUTwBP86cVjihTp21hZHo7d6oj1c/47XPA3lL8mM0XHs+C4EkcjmgRsFnFk2f/UONGDy9ItBItmXsLOQHw==\", \"tarball\": \"http://127.0.0.1:4873/undici/-/undici-8.12.3.tgz\"}, \"name\": \"undici\", \"version\": \"8.12.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"7.30.1\"}, \"name\": \"undici\", \"time\": {\"7.30.1\": \"2000-01-01T00:00:00.000Z\", \"8.14.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.30.1\": {\"dist\": {\"integrity\": \"sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==\", \"tarball\": \"http://127.0.0.1:4873/undici/-/undici-7.30.1.tgz\"}, \"name\": \"undici\", \"version\": \"7.30.1\"}, \"8.14.1\": {\"dist\": {\"integrity\": \"sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==\", \"tarball\": \"http://127.0.0.1:4873/undici/-/undici-8.14.1.tgz\"}, \"name\": \"undici\", \"version\": \"8.14.1\"}}}",
     "dest": "npm-registry/undici",
     "dest-filename": "packument.json"
   },
@@ -6267,7 +6267,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"17.3.0\"}, \"name\": \"whatwg-url\", \"time\": {\"17.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"17.3.0\": {\"dist\": {\"integrity\": \"sha512-KwOAJrpf+GTgBvcBQJcP38sMF0DsQKdwtG+TxM2pW44P6E5k0hDbWrDmyuJDIF0Uef0aQq0ZoJs+5oI+k8ddhg==\", \"tarball\": \"http://127.0.0.1:4873/whatwg-url/-/whatwg-url-17.3.0.tgz\"}, \"name\": \"whatwg-url\", \"version\": \"17.3.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"17.3.2\"}, \"name\": \"whatwg-url\", \"time\": {\"17.3.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"17.3.2\": {\"dist\": {\"integrity\": \"sha512-geKklwTwLAni5atRuPoIyfEM4UnKir8/tK6UuloFwdtsZzf/7AHzqlKg0CAuY+ofhevq26WEub66RWVn9TTAAg==\", \"tarball\": \"http://127.0.0.1:4873/whatwg-url/-/whatwg-url-17.3.2.tgz\"}, \"name\": \"whatwg-url\", \"version\": \"17.3.2\"}}}",
     "dest": "npm-registry/whatwg-url",
     "dest-filename": "packument.json"
   },
