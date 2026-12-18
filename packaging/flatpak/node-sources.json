@@ -2689,10 +2689,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-    "sha512": "63bfca0ec6fc2e3a28669c1aa86cae94ee8342592c8029dc7211c693eb19218e1206f52870c044147e54af57c8e1d57e26f974c3a723bee71a222e34a6e462a0",
+    "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+    "sha512": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827",
     "dest": "npm-registry/semver/-",
-    "dest-filename": "semver-7.8.5.tgz"
+    "dest-filename": "semver-7.8.6.tgz"
   },
   {
     "type": "file",
@@ -5865,7 +5865,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.8.5\"}, \"name\": \"semver\", \"time\": {\"7.8.5\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.8.5\": {\"dist\": {\"integrity\": \"sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==\", \"tarball\": \"http://127.0.0.1:4873/semver/-/semver-7.8.5.tgz\"}, \"name\": \"semver\", \"version\": \"7.8.5\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"7.8.6\"}, \"name\": \"semver\", \"time\": {\"7.8.6\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.8.6\": {\"dist\": {\"integrity\": \"sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==\", \"tarball\": \"http://127.0.0.1:4873/semver/-/semver-7.8.6.tgz\"}, \"name\": \"semver\", \"version\": \"7.8.6\"}}}",
     "dest": "npm-registry/semver",
     "dest-filename": "packument.json"
   },
