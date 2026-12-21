@@ -3666,14 +3666,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/keepass/keepass-0.18.7.crate",
-        "sha256": "eddff4785d4b72b8cde3fbb33a350d83e8309281a1569f9d0f50898fdad29e78",
-        "dest": "cargo/vendor/keepass-0.18.7"
+        "url": "https://static.crates.io/crates/keepass/keepass-0.18.9.crate",
+        "sha256": "e303e46dcd05900df6faee121650bfcdaf993aa8dbcd7eda87096cdcd4b45bbb",
+        "dest": "cargo/vendor/keepass-0.18.9"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"eddff4785d4b72b8cde3fbb33a350d83e8309281a1569f9d0f50898fdad29e78\", \"files\": {}}",
-        "dest": "cargo/vendor/keepass-0.18.7",
+        "contents": "{\"package\": \"e303e46dcd05900df6faee121650bfcdaf993aa8dbcd7eda87096cdcd4b45bbb\", \"files\": {}}",
+        "dest": "cargo/vendor/keepass-0.18.9",
         "dest-filename": ".cargo-checksum.json"
     },
     {
