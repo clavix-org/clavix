@@ -1163,6 +1163,13 @@
   },
   {
     "type": "file",
+    "url": "https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz",
+    "sha512": "b21c7ba10d00c1e9ff05121d92392fcf9e0f9c4108fc48f05c3488669f3afca29d6da7c78750dffd16060619f885b7b6fae282f459d3e540847723f3dda8bd85",
+    "dest": "npm-registry/character-entities/-",
+    "dest-filename": "character-entities-2.0.2.tgz"
+  },
+  {
+    "type": "file",
     "url": "https://registry.npmjs.org/chardet/-/chardet-2.2.0.tgz",
     "sha512": "add75e95660d3d1ad7aba3ed3443764b77fab7d20bcefa9a379a55822e24aadf631d06972226a5f4fce70798923d595048b35a687db622d5b3dc426d435d3e38",
     "dest": "npm-registry/chardet/-",
@@ -2066,10 +2073,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/jsdom/-/jsdom-31.2.0.tgz",
-    "sha512": "71a5ebed1a33ffffba88310c3acfaa66bd05b3d08f331d8012b1680d09a6180d7898ce2279f6db72291e639a1d73c3ad96a2da39b681ff93f59e580dce487d44",
+    "url": "https://registry.npmjs.org/jsdom/-/jsdom-31.3.0.tgz",
+    "sha512": "8727f61c057b7a98521031499890c480da8f6f7d3775350b7008122569db34ccd277545c6a3fc2359e8d50a9c0ddbe7d5af94c9eae23b9f4c9d71f53358d5f99",
     "dest": "npm-registry/jsdom/-",
-    "dest-filename": "jsdom-31.2.0.tgz"
+    "dest-filename": "jsdom-31.3.0.tgz"
   },
   {
     "type": "file",
@@ -2962,17 +2969,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/tldts-core/-/tldts-core-7.4.18.tgz",
-    "sha512": "288d8f2af0a6bd023fc43eb2a4faa45348bba3135747f3b9f112d1687478b2fb20554436244fd70bc06d31b1ba3d27a10f6ec8f2c64945c0b50129c2cba969de",
+    "url": "https://registry.npmjs.org/tldts-core/-/tldts-core-7.6.9.tgz",
+    "sha512": "660fc4f846b881daff2324ca45bea86484797b90e6b47671c1a6194ddd6b78ed3317af138261416c19559a67b0ce64feaa9159f54f6328a47f78b95385c0618d",
     "dest": "npm-registry/tldts-core/-",
-    "dest-filename": "tldts-core-7.4.18.tgz"
+    "dest-filename": "tldts-core-7.6.9.tgz"
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/tldts/-/tldts-7.4.18.tgz",
-    "sha512": "b289b103cc4a014ce50319744d7fe33126086d13452151a723dea954624f78c73906c1e67d55e7ea63894fa53ef842e7974e1e19fce97dc12e65ef168804a45e",
+    "url": "https://registry.npmjs.org/tldts/-/tldts-7.6.9.tgz",
+    "sha512": "f9f67524754fd6ff10567810576b21e84de06a3086eb1077af0f20b5e02e77f27313bcd09fc4c7200e380ed833e66687eec8d7a5ce8c1dae5ded0dd058194289",
     "dest": "npm-registry/tldts/-",
-    "dest-filename": "tldts-7.4.18.tgz"
+    "dest-filename": "tldts-7.6.9.tgz"
   },
   {
     "type": "file",
@@ -4647,6 +4654,12 @@
   },
   {
     "type": "inline",
+    "contents": "{\"dist-tags\": {\"latest\": \"2.0.2\"}, \"name\": \"character-entities\", \"time\": {\"2.0.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.0.2\": {\"dist\": {\"integrity\": \"sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==\", \"tarball\": \"http://127.0.0.1:4873/character-entities/-/character-entities-2.0.2.tgz\"}, \"name\": \"character-entities\", \"version\": \"2.0.2\"}}}",
+    "dest": "npm-registry/character-entities",
+    "dest-filename": "packument.json"
+  },
+  {
+    "type": "inline",
     "contents": "{\"dist-tags\": {\"latest\": \"2.2.0\"}, \"name\": \"chardet\", \"time\": {\"2.2.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.2.0\": {\"dist\": {\"integrity\": \"sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==\", \"tarball\": \"http://127.0.0.1:4873/chardet/-/chardet-2.2.0.tgz\"}, \"name\": \"chardet\", \"version\": \"2.2.0\"}}}",
     "dest": "npm-registry/chardet",
     "dest-filename": "packument.json"
@@ -5355,7 +5368,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"31.2.0\"}, \"name\": \"jsdom\", \"time\": {\"31.2.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"31.2.0\": {\"dist\": {\"integrity\": \"sha512-caXr7Roz//+6iDEMOs+qZr0Fs9CPMx2AErFoDQmmGA14mM4iefbbcikeY5odc8OtlqLaObaB/5P1nlgNzkh9RA==\", \"tarball\": \"http://127.0.0.1:4873/jsdom/-/jsdom-31.2.0.tgz\"}, \"name\": \"jsdom\", \"version\": \"31.2.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"31.3.0\"}, \"name\": \"jsdom\", \"time\": {\"31.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"31.3.0\": {\"dist\": {\"integrity\": \"sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ==\", \"tarball\": \"http://127.0.0.1:4873/jsdom/-/jsdom-31.3.0.tgz\"}, \"name\": \"jsdom\", \"version\": \"31.3.0\"}}}",
     "dest": "npm-registry/jsdom",
     "dest-filename": "packument.json"
   },
@@ -6081,13 +6094,13 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.4.18\"}, \"name\": \"tldts\", \"time\": {\"7.4.18\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.4.18\": {\"dist\": {\"integrity\": \"sha512-somxA8xKAUzlAxl0TX/jMSYIbRNFIVGnI96pVGJPeMc5BsHmfVXn6mOJT6U++ELnl04eGfzpfcEuZe8WiASkXg==\", \"tarball\": \"http://127.0.0.1:4873/tldts/-/tldts-7.4.18.tgz\"}, \"name\": \"tldts\", \"version\": \"7.4.18\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"7.6.9\"}, \"name\": \"tldts\", \"time\": {\"7.6.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.6.9\": {\"dist\": {\"integrity\": \"sha512-+fZ1JHVP1v8QVngQV2sh6E3gajCG6xB3rw8gteAud/JzE7zQn8THIA44Dtgz5maH7sjXpc6MHa5d7Q3QWBlCiQ==\", \"tarball\": \"http://127.0.0.1:4873/tldts/-/tldts-7.6.9.tgz\"}, \"name\": \"tldts\", \"version\": \"7.6.9\"}}}",
     "dest": "npm-registry/tldts",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.4.18\"}, \"name\": \"tldts-core\", \"time\": {\"7.4.18\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.4.18\": {\"dist\": {\"integrity\": \"sha512-KI2PKvCmvQI/xD6ypPqkU0i7oxNXR/O58RLRaHR4svsgVUQ2JE/XC8BtMbG6PSehD27I8sZJRcC1ASnCy6lp3g==\", \"tarball\": \"http://127.0.0.1:4873/tldts-core/-/tldts-core-7.4.18.tgz\"}, \"name\": \"tldts-core\", \"version\": \"7.4.18\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"7.6.9\"}, \"name\": \"tldts-core\", \"time\": {\"7.6.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.6.9\": {\"dist\": {\"integrity\": \"sha512-Zg/E+Ea4gdr/IyTKRb6oZIR5e5DmtHZxwaYZTd1reO0zF68TgmFBbBlVmmewzmT+qpFZ9U9jKKR/eLlThcBhjQ==\", \"tarball\": \"http://127.0.0.1:4873/tldts-core/-/tldts-core-7.6.9.tgz\"}, \"name\": \"tldts-core\", \"version\": \"7.6.9\"}}}",
     "dest": "npm-registry/tldts-core",
     "dest-filename": "packument.json"
   },
