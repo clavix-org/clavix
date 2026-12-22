@@ -1555,13 +1555,6 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/entities/-/entities-6.0.1.tgz",
-    "sha512": "68df7b357585e805814da85f54e22b07f352864ce2e47ec5f6bd6cf660f77038f82a8e5fdaa86156860c89b5c5ec694bbde6ff0f68a859acbc97123ded57a7de",
-    "dest": "npm-registry/entities/-",
-    "dest-filename": "entities-6.0.1.tgz"
-  },
-  {
-    "type": "file",
     "url": "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz",
     "sha512": "4d6ae02ce1544131fdf78614ca5d724f8bb26af6399cd0799ae7dff91b566aa3550802b8d3c6f96679db34050458b4c2a6e9bdc3a6ab4fbd22d57750e1478e3c",
     "dest": "npm-registry/entities/-",
@@ -2413,13 +2406,6 @@
     "sha512": "84c7156db50971098ff2b511594758ad3d5f951881881563abf4581a0b89a435202174aa7582a51340b1b6199d316a1294102e2f96d405aef7834a6db52cbb1f",
     "dest": "npm-registry/parse5-parser-stream/-",
     "dest-filename": "parse5-parser-stream-8.1.1.tgz"
-  },
-  {
-    "type": "file",
-    "url": "https://registry.npmjs.org/parse5/-/parse5-7.3.0.tgz",
-    "sha512": "2089ef53b7da6e5df8aa68bd818f17395c61632332b87db150da5bdaaf3f63eef9e762a57a3911beabc3d7d9cca145bfb901866ea36903a4ee7eee452f905983",
-    "dest": "npm-registry/parse5/-",
-    "dest-filename": "parse5-7.3.0.tgz"
   },
   {
     "type": "file",
@@ -4948,7 +4934,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"4.5.0\"}, \"name\": \"entities\", \"time\": {\"4.5.0\": \"2000-01-01T00:00:00.000Z\", \"6.0.1\": \"2000-01-01T00:00:00.000Z\", \"7.0.1\": \"2000-01-01T00:00:00.000Z\", \"9.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.5.0\": {\"dist\": {\"integrity\": \"sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-4.5.0.tgz\"}, \"name\": \"entities\", \"version\": \"4.5.0\"}, \"6.0.1\": {\"dist\": {\"integrity\": \"sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-6.0.1.tgz\"}, \"name\": \"entities\", \"version\": \"6.0.1\"}, \"7.0.1\": {\"dist\": {\"integrity\": \"sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-7.0.1.tgz\"}, \"name\": \"entities\", \"version\": \"7.0.1\"}, \"9.0.0\": {\"dist\": {\"integrity\": \"sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-9.0.0.tgz\"}, \"name\": \"entities\", \"version\": \"9.0.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.5.0\"}, \"name\": \"entities\", \"time\": {\"4.5.0\": \"2000-01-01T00:00:00.000Z\", \"7.0.1\": \"2000-01-01T00:00:00.000Z\", \"9.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.5.0\": {\"dist\": {\"integrity\": \"sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-4.5.0.tgz\"}, \"name\": \"entities\", \"version\": \"4.5.0\"}, \"7.0.1\": {\"dist\": {\"integrity\": \"sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-7.0.1.tgz\"}, \"name\": \"entities\", \"version\": \"7.0.1\"}, \"9.0.0\": {\"dist\": {\"integrity\": \"sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==\", \"tarball\": \"http://127.0.0.1:4873/entities/-/entities-9.0.0.tgz\"}, \"name\": \"entities\", \"version\": \"9.0.0\"}}}",
     "dest": "npm-registry/entities",
     "dest-filename": "packument.json"
   },
@@ -5680,7 +5666,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.3.0\"}, \"name\": \"parse5\", \"time\": {\"7.3.0\": \"2000-01-01T00:00:00.000Z\", \"8.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.3.0\": {\"dist\": {\"integrity\": \"sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==\", \"tarball\": \"http://127.0.0.1:4873/parse5/-/parse5-7.3.0.tgz\"}, \"name\": \"parse5\", \"version\": \"7.3.0\"}, \"8.1.1\": {\"dist\": {\"integrity\": \"sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==\", \"tarball\": \"http://127.0.0.1:4873/parse5/-/parse5-8.1.1.tgz\"}, \"name\": \"parse5\", \"version\": \"8.1.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"8.1.1\"}, \"name\": \"parse5\", \"time\": {\"8.1.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"8.1.1\": {\"dist\": {\"integrity\": \"sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==\", \"tarball\": \"http://127.0.0.1:4873/parse5/-/parse5-8.1.1.tgz\"}, \"name\": \"parse5\", \"version\": \"8.1.1\"}}}",
     "dest": "npm-registry/parse5",
     "dest-filename": "packument.json"
   },
