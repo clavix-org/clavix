@@ -575,6 +575,7 @@
   "editor_custom_fields": "Champs personnalisés",
   "editor_field_add": "Ajouter un champ",
   "editor_field_remove": "Supprimer ce champ",
+  "editor_field_reorder": "Glisser pour déplacer (↑/↓ au clavier)",
   "editor_field_type": "Type de champ",
   "editor_field_name": "Nom",
   "editor_field_value": "Valeur",

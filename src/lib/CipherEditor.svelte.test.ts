@@ -185,6 +185,127 @@ describe("CipherEditor custom fields", () => {
   });
 });
 
+// jsdom has no DragEvent, so the drag gesture itself is checked by hand;
+// these go through the keyboard path, which shares `moveField` with it.
+describe("CipherEditor custom field reordering", () => {
+  const THREE_FIELDS = [
+    { kind: 0, name: "Codice cliente", value: "12345", linkedId: null },
+    { kind: 1, name: "PIN", value: "9876", linkedId: null },
+    { kind: 0, name: "Filiale", value: "Milano", linkedId: null },
+  ];
+
+  function mountWith(fields: typeof THREE_FIELDS, onSubmit = vi.fn().mockResolvedValue(undefined)) {
+    const mounted = mount({
+      mode: "edit" as const,
+      onSubmit,
+      initial: { ...EMPTY_EDITOR_INITIAL, id: "abc", name: "Bank", fields },
+    });
+    return { ...mounted, onSubmit };
+  }
+
+  function handles(container: HTMLElement): HTMLButtonElement[] {
+    return [...container.querySelectorAll<HTMLButtonElement>(".drag-handle")];
+  }
+
+  /** ↑/↓ on a grip, then let the move and the refocus settle. */
+  async function press(handle: HTMLElement, key: "ArrowUp" | "ArrowDown") {
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+    await tick();
+    await tick();
+  }
+
+  function names(container: HTMLElement): string[] {
+    return [...fieldRows(container)].map(
+      (row) => (row.querySelector('input[aria-label="Nom"]') as HTMLInputElement).value,
+    );
+  }
+
+  function valueInput(row: HTMLElement): HTMLInputElement {
+    return row.querySelector('input[aria-label="Valeur"]') as HTMLInputElement;
+  }
+
+  async function submit(container: HTMLElement) {
+    (container.querySelector("form") as HTMLFormElement).dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+    await tick();
+  }
+
+  it("gives every row a grip", async () => {
+    const { container } = mountWith(THREE_FIELDS);
+    await tick();
+    const grips = handles(container);
+    expect(grips.length).toBe(3);
+    expect(grips.every((g) => g.draggable)).toBe(true);
+  });
+
+  it("submits the fields in their new order", async () => {
+    const { container, onSubmit } = mountWith(THREE_FIELDS);
+    await tick();
+    await press(handles(container)[1], "ArrowUp");
+    expect(names(container)).toEqual(["PIN", "Codice cliente", "Filiale"]);
+
+    await submit(container);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0][0].fields).toEqual([
+      THREE_FIELDS[1],
+      THREE_FIELDS[0],
+      THREE_FIELDS[2],
+    ]);
+  });
+
+  it("keeps focus on the grip of the field that moved", async () => {
+    const { container } = mountWith(THREE_FIELDS);
+    await tick();
+    handles(container)[0].focus();
+    await press(handles(container)[0], "ArrowDown");
+    expect(document.activeElement).toBe(handles(container)[1]);
+    // A second press keeps moving the same field.
+    await press(handles(container)[1], "ArrowDown");
+    expect(names(container)).toEqual(["PIN", "Filiale", "Codice cliente"]);
+  });
+
+  it("does nothing past either end", async () => {
+    const { container, onCancel, backdrop } = mountWith(THREE_FIELDS);
+    await tick();
+    await press(handles(container)[0], "ArrowUp");
+    await press(handles(container)[2], "ArrowDown");
+    expect(names(container)).toEqual(["Codice cliente", "PIN", "Filiale"]);
+    // Nothing moved, so the form is still clean.
+    backdrop.click();
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts a reorder as an unsaved change", async () => {
+    const { container, onCancel, backdrop } = mountWith(THREE_FIELDS);
+    await tick();
+    await press(handles(container)[2], "ArrowUp");
+    backdrop.click();
+    expect(onCancel).not.toHaveBeenCalled();
+  });
+
+  it("keeps a revealed hidden field revealed, and its neighbour masked", async () => {
+    const { container } = mountWith([
+      { kind: 1, name: "A", value: "aaa", linkedId: null },
+      { kind: 1, name: "B", value: "bbb", linkedId: null },
+    ]);
+    await tick();
+    const show = [...fieldRows(container)[1].querySelectorAll("button")].find(
+      (b) => b.textContent?.trim() === "Afficher",
+    ) as HTMLButtonElement;
+    show.click();
+    await tick();
+    expect(valueInput(fieldRows(container)[1]).type).toBe("text");
+
+    await press(handles(container)[1], "ArrowUp");
+    const [first, second] = fieldRows(container);
+    expect(valueInput(first).value).toBe("bbb");
+    expect(valueInput(first).type).toBe("text");
+    expect(valueInput(second).value).toBe("aaa");
+    expect(valueInput(second).type).toBe("password");
+  });
+});
+
 describe("CipherEditor inline presentation", () => {
   it("renders in place, without backdrop or dialog role", async () => {
     const { container } = mount({ inline: true, mode: "edit" });
