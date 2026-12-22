@@ -12,4 +12,11 @@ value: string | null,
 /**
  * True when the value was withheld because the field is hidden.
  */
-hidden: boolean, };
+hidden: boolean, 
+/**
+ * Which built-in field a linked field (kind 3) points at, e.g. 100
+ * username, 101 password. Plaintext metadata, not a secret. The
+ * editor has to send it back, or saving an item turns a link
+ * another client set up into a dangling linked field.
+ */
+linkedId: number | null, };

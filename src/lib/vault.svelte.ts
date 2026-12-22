@@ -581,7 +581,9 @@ export class VaultController {
           value: field.hidden
             ? ((await api.revealField(id, `custom:${index}`)) ?? "")
             : (field.value ?? ""),
-          linkedId: null,
+          // The PUT replaces the whole cipher: a link dropped here is a
+          // link deleted from every client, not just hidden in this one.
+          linkedId: field.linkedId,
         });
       }
       if (this.detail.login?.hasPassword) {
