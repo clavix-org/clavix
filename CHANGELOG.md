@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * **editor:** drag to reorder custom fields ([#648](https://github.com/clavix-org/clavix/issues/648)) ([138d18e](https://github.com/clavix-org/clavix/commit/138d18e2f8f13f144b95fadfead66f44f42ed4a5))
 
+
+### Bug Fixes
+
+* **editor:** keep linked custom fields linked across an edit: saving an item from Clavix no longer removes a link that another Bitwarden client had set up, such as a "PIN" field pointing at the password ([#648](https://github.com/clavix-org/clavix/issues/648)) ([138d18e](https://github.com/clavix-org/clavix/commit/138d18e2f8f13f144b95fadfead66f44f42ed4a5))
+
 ## [0.41.1](https://github.com/clavix-org/clavix/compare/v0.41.0...v0.41.1) (2026-12-11)
 
 
