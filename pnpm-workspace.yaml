@@ -77,6 +77,27 @@ overrides:
   # Safe as an unscoped range: deepmerge-ts is not a direct dependency and the
   # tree carries exactly one copy, so this cannot downgrade anything of ours.
   deepmerge-ts@<8.0.0: ^8.0.0
+  # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (high), GHSA-qx47-vpjg-465w,
+  # GHSA-f3vc-4w2g-4762 and GHSA-5pwf-qwq7-cwxj (moderate): quadratic work
+  # and call-stack overflow on deeply nested or very wide documents. All five
+  # surfaced in the audit on 2026-12-23 (master was green the evening
+  # before) and cover everything up to 4.0.2, with no 3.x backport. The
+  # advisories name 4.0.3 as the patched version, which was never published:
+  # the first release past 4.0.2 is 4.1.0.
+  #
+  # Reached through the wdio chain only: webdriverio > cheerio, and under it
+  # cheerio-select, css-select and htmlparser2, all of which still declare
+  # `domutils: ^3.x`, so Dependabot opens no PR.
+  #
+  # devDependency only — `pnpm audit --prod` is clean — and the documents
+  # walked are our own app's markup under test, never attacker input.
+  #
+  # Crossing the major: 4.0.0 drops the CommonJS build and moves to
+  # domhandler 6 / dom-serializer 3, so the tree now carries those next to
+  # cheerio's own domhandler 5. The nodes are plain objects told apart by
+  # their `type` string, not by class identity, and the E2E suite passes on
+  # the mix. Drop it once cheerio and css-select require domutils >= 4.1.0.
+  domutils@<4.1.0: ^4.1.2
   esbuild@<0.25.0: ^0.25.0
   # GHSA-2vr4-cq9g-pvrc and GHSA-rpw4-54j3-4h4q (fixed in 10.5.1), then
   # GHSA-h3mg-xc3c-68pw (unbounded parse diagnostic) and GHSA-j6r3-76f7-8jcv
