@@ -1471,10 +1471,24 @@
   },
   {
     "type": "file",
+    "url": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
+    "sha512": "a92c32db00480c011c12502b748be8d9321aadf589bb22abb663453d0e3797700378476f5f14dc9a314a6fe5f0fb5af2a250133102c2b1e7159f2a539c57872a",
+    "dest": "npm-registry/dom-serializer/-",
+    "dest-filename": "dom-serializer-3.2.0.tgz"
+  },
+  {
+    "type": "file",
     "url": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
     "sha512": "38b113063eb0d0eb1a801c1d5e73dd37472731f17da2937af5ca3eed9adb7cf1ab7693d5341523d36b298ba07537bc0284b4223e7e02487ff326f5f0e7a8261f",
     "dest": "npm-registry/domelementtype/-",
     "dest-filename": "domelementtype-2.3.0.tgz"
+  },
+  {
+    "type": "file",
+    "url": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
+    "sha512": "ba609089dde329b0e6563c7c8c6696eee532926e031147b2576d613f134ca369d5f79e438544e1c2ac8e203b6b79ea4fdf5865f385fb1b953d65fb16bc80773e",
+    "dest": "npm-registry/domelementtype/-",
+    "dest-filename": "domelementtype-3.0.0.tgz"
   },
   {
     "type": "file",
@@ -1485,10 +1499,17 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz",
-    "sha512": "ea464ac946a3943baa9472955f5c3b832b258fd30f217cc8162cffac6bb7e6e0b5c0c8be90c850c06865e25b7dba70bd55bf4836763d677fd9037f8584048b6b",
+    "url": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
+    "sha512": "818cefb4cef666dc503b44f4e3c91de875926db18234e5307277d0d3572a209e17d8860a1451d9e662afad01137055f1b1139b66e94368a9b2fff47b4cfb6c06",
+    "dest": "npm-registry/domhandler/-",
+    "dest-filename": "domhandler-6.0.1.tgz"
+  },
+  {
+    "type": "file",
+    "url": "https://registry.npmjs.org/domutils/-/domutils-4.1.2.tgz",
+    "sha512": "a1282b2a1f4a686cb102c2524e1424b268001310b51fea67b3a8e247adca62c8663883bde8be66b7bed1c1c8ec553f52c911ff0328cb395a8e44ae3d1d0f9702",
     "dest": "npm-registry/domutils/-",
-    "dest-filename": "domutils-3.2.2.tgz"
+    "dest-filename": "domutils-4.1.2.tgz"
   },
   {
     "type": "file",
@@ -4868,25 +4889,25 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"2.0.0\"}, \"name\": \"dom-serializer\", \"time\": {\"2.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.0.0\": {\"dist\": {\"integrity\": \"sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==\", \"tarball\": \"http://127.0.0.1:4873/dom-serializer/-/dom-serializer-2.0.0.tgz\"}, \"name\": \"dom-serializer\", \"version\": \"2.0.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"2.0.0\"}, \"name\": \"dom-serializer\", \"time\": {\"2.0.0\": \"2000-01-01T00:00:00.000Z\", \"3.2.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.0.0\": {\"dist\": {\"integrity\": \"sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==\", \"tarball\": \"http://127.0.0.1:4873/dom-serializer/-/dom-serializer-2.0.0.tgz\"}, \"name\": \"dom-serializer\", \"version\": \"2.0.0\"}, \"3.2.0\": {\"dist\": {\"integrity\": \"sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==\", \"tarball\": \"http://127.0.0.1:4873/dom-serializer/-/dom-serializer-3.2.0.tgz\"}, \"name\": \"dom-serializer\", \"version\": \"3.2.0\"}}}",
     "dest": "npm-registry/dom-serializer",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"2.3.0\"}, \"name\": \"domelementtype\", \"time\": {\"2.3.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.3.0\": {\"dist\": {\"integrity\": \"sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==\", \"tarball\": \"http://127.0.0.1:4873/domelementtype/-/domelementtype-2.3.0.tgz\"}, \"name\": \"domelementtype\", \"version\": \"2.3.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"2.3.0\"}, \"name\": \"domelementtype\", \"time\": {\"2.3.0\": \"2000-01-01T00:00:00.000Z\", \"3.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"2.3.0\": {\"dist\": {\"integrity\": \"sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==\", \"tarball\": \"http://127.0.0.1:4873/domelementtype/-/domelementtype-2.3.0.tgz\"}, \"name\": \"domelementtype\", \"version\": \"2.3.0\"}, \"3.0.0\": {\"dist\": {\"integrity\": \"sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==\", \"tarball\": \"http://127.0.0.1:4873/domelementtype/-/domelementtype-3.0.0.tgz\"}, \"name\": \"domelementtype\", \"version\": \"3.0.0\"}}}",
     "dest": "npm-registry/domelementtype",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.0.3\"}, \"name\": \"domhandler\", \"time\": {\"5.0.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.0.3\": {\"dist\": {\"integrity\": \"sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==\", \"tarball\": \"http://127.0.0.1:4873/domhandler/-/domhandler-5.0.3.tgz\"}, \"name\": \"domhandler\", \"version\": \"5.0.3\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"5.0.3\"}, \"name\": \"domhandler\", \"time\": {\"5.0.3\": \"2000-01-01T00:00:00.000Z\", \"6.0.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.0.3\": {\"dist\": {\"integrity\": \"sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==\", \"tarball\": \"http://127.0.0.1:4873/domhandler/-/domhandler-5.0.3.tgz\"}, \"name\": \"domhandler\", \"version\": \"5.0.3\"}, \"6.0.1\": {\"dist\": {\"integrity\": \"sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==\", \"tarball\": \"http://127.0.0.1:4873/domhandler/-/domhandler-6.0.1.tgz\"}, \"name\": \"domhandler\", \"version\": \"6.0.1\"}}}",
     "dest": "npm-registry/domhandler",
     "dest-filename": "packument.json"
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"3.2.2\"}, \"name\": \"domutils\", \"time\": {\"3.2.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.2.2\": {\"dist\": {\"integrity\": \"sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==\", \"tarball\": \"http://127.0.0.1:4873/domutils/-/domutils-3.2.2.tgz\"}, \"name\": \"domutils\", \"version\": \"3.2.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.1.2\"}, \"name\": \"domutils\", \"time\": {\"4.1.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.1.2\": {\"dist\": {\"integrity\": \"sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==\", \"tarball\": \"http://127.0.0.1:4873/domutils/-/domutils-4.1.2.tgz\"}, \"name\": \"domutils\", \"version\": \"4.1.2\"}}}",
     "dest": "npm-registry/domutils",
     "dest-filename": "packument.json"
   },
