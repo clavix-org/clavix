@@ -113,6 +113,7 @@ pub fn get_cipher(state: State<'_, AppState>, id: String) -> Result<CipherDetail
                     f.value.as_deref().and_then(decrypt_opt)
                 },
                 hidden,
+                linked_id: f.linked_id,
             }
         })
         .collect();

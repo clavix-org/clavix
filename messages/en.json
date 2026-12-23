@@ -575,6 +575,7 @@
   "editor_custom_fields": "Custom fields",
   "editor_field_add": "Add a field",
   "editor_field_remove": "Remove this field",
+  "editor_field_reorder": "Drag to reorder (↑/↓ from the keyboard)",
   "editor_field_type": "Field type",
   "editor_field_name": "Name",
   "editor_field_value": "Value",

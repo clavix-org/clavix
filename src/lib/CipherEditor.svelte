@@ -7,6 +7,8 @@
   import SuggestInput from "#lib/SuggestInput.svelte";
   import { api } from "#lib/api.ts";
   import { focusOnMount, trapFocus } from "#lib/focus.ts";
+  import { dropTarget, movedIndex, moveItem } from "#lib/reorder.ts";
+  import { tick } from "svelte";
   import type { ClipboardKind } from "#lib/clipboard.svelte.ts";
   import type { Locale, PasswordStrength as Strength, TauriError } from "#lib/types.ts";
 
@@ -312,6 +314,104 @@
     if (next.has(index)) next.delete(index);
     else next.add(index);
     shownFields = next;
+  }
+
+  // Drag-to-reorder for custom fields. Only the grip is draggable, so
+  // selecting text inside a row's inputs keeps working. The order is
+  // all there is to save: Bitwarden stores fields as an array and the
+  // detail panel shows them in that order.
+  let fieldsEl = $state<HTMLFieldSetElement | null>(null);
+  /** Index of the row being dragged; null when no field drag is live. */
+  let dragFrom = $state<number | null>(null);
+  /** Gap the row would land in, as an index into the pre-move list
+   *  (0 = above the first row, `fields.length` = below the last). */
+  let dropGap = $state<number | null>(null);
+
+  /** The insertion line, hidden where dropping would change nothing. */
+  let dropLine = $derived(
+    dragFrom !== null && dropGap !== null && dropTarget(dragFrom, dropGap, false) !== dragFrom
+      ? dropGap
+      : null,
+  );
+
+  function moveField(from: number, to: number) {
+    if (from === to || to < 0 || to >= fields.length) return;
+    moveItem(fields, from, to);
+    // Same reason as in removeField: the reveal set holds indices, and
+    // a revealed field has to stay revealed, not unmask its neighbour.
+    const next = new Set<number>();
+    for (const i of shownFields) next.add(movedIndex(i, from, to));
+    shownFields = next;
+  }
+
+  function onHandleDragStart(event: DragEvent, index: number) {
+    dragFrom = index;
+    dropGap = null;
+    const dt = event.dataTransfer;
+    if (!dt) return;
+    dt.effectAllowed = "move";
+    // Deliberately empty: a row can hold a hidden value, and whatever
+    // goes in here can be dropped into any other application.
+    dt.setData("text/plain", "");
+    // The whole row as the ghost, grabbed where the pointer is, rather
+    // than six dots floating on their own.
+    const row = (event.currentTarget as HTMLElement).closest<HTMLElement>(".custom-field-row");
+    if (row) {
+      const box = row.getBoundingClientRect();
+      dt.setDragImage(row, event.clientX - box.left, event.clientY - box.top);
+    }
+  }
+
+  // On the fieldset rather than on each row, so the margins between
+  // rows and the space around "add a field" are valid drop spots too.
+  function onFieldsDragOver(event: DragEvent) {
+    // A cipher, a folder or a file dragged over the editor is not ours.
+    if (dragFrom === null || !fieldsEl) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+    const rows = fieldsEl.querySelectorAll<HTMLElement>(".custom-field-row");
+    let gap = rows.length;
+    for (const [i, row] of rows.entries()) {
+      const box = row.getBoundingClientRect();
+      if (event.clientY < box.top + box.height / 2) {
+        gap = i;
+        break;
+      }
+    }
+    dropGap = gap;
+  }
+
+  function onFieldsDragLeave(event: DragEvent) {
+    // Moving between two rows fires a leave on the first one; only a
+    // leave out of the whole list hides the insertion line. dragover
+    // fires continuously, so a wrong guess here only flickers.
+    if (!fieldsEl?.contains(event.relatedTarget as Node | null)) dropGap = null;
+  }
+
+  function onFieldsDrop(event: DragEvent) {
+    if (dragFrom === null) return;
+    event.preventDefault();
+    if (dropGap !== null) moveField(dragFrom, dropTarget(dragFrom, dropGap, false));
+    endFieldDrag();
+  }
+
+  function endFieldDrag() {
+    dragFrom = null;
+    dropGap = null;
+  }
+
+  // The keyboard path for the same thing: ↑/↓ on a focused grip.
+  async function onHandleKeydown(event: KeyboardEvent, index: number) {
+    const delta = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
+    if (delta === 0) return;
+    event.preventDefault();
+    const to = index + delta;
+    if (to < 0 || to >= fields.length) return;
+    moveField(index, to);
+    // Rows are keyed by index, so focus would stay on the old position
+    // and the next press would move a different field.
+    await tick();
+    fieldsEl?.querySelectorAll<HTMLElement>(".drag-handle")[to]?.focus();
   }
 
   /**
@@ -764,11 +864,36 @@
     </label>
 
     <!-- Custom fields. Every item type can carry them, so this sits
-         outside the per-type blocks. -->
-    <fieldset class="custom-fields">
+         outside the per-type blocks. The whole list is the drop target;
+         the grip on each row is the drag source and, with ↑/↓, the
+         keyboard path to the same move. -->
+    <fieldset
+      class="custom-fields"
+      bind:this={fieldsEl}
+      ondragover={onFieldsDragOver}
+      ondragleave={onFieldsDragLeave}
+      ondrop={onFieldsDrop}
+    >
       <legend>{m.editor_custom_fields()}</legend>
       {#each fields as field, index (index)}
-        <div class="custom-field-row">
+        <div
+          class="custom-field-row"
+          class:dragging={dragFrom === index}
+          class:drop-before={dropLine === index}
+          class:drop-after={dropLine === fields.length && index === fields.length - 1}
+        >
+          <button
+            type="button"
+            class="icon-btn drag-handle"
+            draggable="true"
+            title={m.editor_field_reorder()}
+            aria-label={m.editor_field_reorder()}
+            ondragstart={(e) => onHandleDragStart(e, index)}
+            ondragend={endFieldDrag}
+            onkeydown={(e) => onHandleKeydown(e, index)}
+          >
+            <Icon name="grip-vertical" size={14} />
+          </button>
           <select bind:value={field.kind} aria-label={m.editor_field_type()}>
             <option value={0}>{m.editor_field_text()}</option>
             <option value={1}>{m.editor_field_hidden()}</option>
@@ -1205,14 +1330,52 @@
   }
 
 
-  /* Type, name, value, then the buttons. The value column takes the
-     slack so a long secret stays readable in a 560px panel. */
+  /* Grip, type, name, value, then the buttons. The value column takes
+     the slack so a long secret stays readable in a 560px panel. */
   .custom-field-row {
+    position: relative;
     display: grid;
-    grid-template-columns: auto minmax(6rem, 1fr) minmax(6rem, 1.4fr) auto auto;
+    grid-template-columns: auto auto minmax(6rem, 1fr) minmax(6rem, 1.4fr) auto auto;
     align-items: center;
     gap: 0.4rem;
     margin-bottom: 0.4rem;
+  }
+
+  /* Narrower than a plain icon button: it is only a grip, and the
+     name and value columns need the width more. */
+  .drag-handle {
+    width: 1.2rem;
+    cursor: grab;
+  }
+
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+
+  .custom-field-row.dragging {
+    opacity: 0.5;
+  }
+
+  /* The insertion line, drawn in the middle of the 0.4rem gap between
+     rows so it never shifts the layout under the pointer. */
+  .custom-field-row.drop-before::before,
+  .custom-field-row.drop-after::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent-text);
+    pointer-events: none;
+  }
+
+  .custom-field-row.drop-before::before {
+    top: calc(-0.2rem - 1px);
+  }
+
+  .custom-field-row.drop-after::after {
+    bottom: calc(-0.2rem - 1px);
   }
 
   .custom-field-row select,

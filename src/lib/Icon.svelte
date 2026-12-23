@@ -46,6 +46,7 @@
     | "chevron-down" // tree expanded
     | "chevron-up" // sort ascending indicator
     | "more-horizontal" // overflow / column chooser
+    | "grip-vertical" // drag handle (custom field reorder)
     | "x"; // close
 </script>
 
@@ -217,6 +218,13 @@
     <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none" />
     <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
     <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none" />
+  {:else if name === "grip-vertical"}
+    <circle cx="9" cy="5" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="5" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="9" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="9" cy="19" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="19" r="1.5" fill="currentColor" stroke="none" />
   {:else if name === "x"}
     <line x1="6" y1="6" x2="18" y2="18" />
     <line x1="6" y1="18" x2="18" y2="6" />
