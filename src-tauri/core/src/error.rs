@@ -222,6 +222,94 @@ fn classify_auth_message(message: &str) -> Option<&'static str> {
     None
 }
 
+#[derive(Serialize)]
+struct ErrorPayload<'a> {
+    code: &'a str,
+    message: String,
+    data: serde_json::Value,
+}
+
+impl Serialize for Error {
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        let (code, data): (&'static str, serde_json::Value) = match self {
+            Error::InvalidUrl { url } => ("invalid_url", serde_json::json!({ "url": url })),
+            Error::Network { source } => (
+                "network_error",
+                serde_json::json!({ "cause": source.to_string() }),
+            ),
+            Error::InvalidResponse { reason } => {
+                ("invalid_response", serde_json::json!({ "reason": reason }))
+            }
+            Error::HttpStatus { status, message } => (
+                "http_status",
+                serde_json::json!({ "status": status, "message": message }),
+            ),
+            Error::RelayUnreachable { url, cause } => (
+                "relay_unreachable",
+                serde_json::json!({ "url": url, "cause": cause }),
+            ),
+            Error::Phone { kind, reason } => (
+                "phone_error",
+                serde_json::json!({ "kind": kind, "reason": reason }),
+            ),
+            Error::HtmlResponse { status, title } => (
+                "html_response",
+                serde_json::json!({ "status": status, "title": title }),
+            ),
+            Error::AuthFailed { message } => {
+                // Classify the message against known Vaultwarden /
+                // Bitwarden patterns so the renderer can pick a
+                // localised string instead of falling back to the raw
+                // English message. The classifier is purely
+                // additive: anything we don't recognise still
+                // round-trips through `data.message`, so adding a
+                // pattern is safe and removing one only loses the
+                // localisation, not the error itself. See
+                // classify_auth_message + its unit tests below.
+                let reason = classify_auth_message(message);
+                let mut data = serde_json::json!({ "message": message });
+                if let Some(code) = reason {
+                    if let Some(obj) = data.as_object_mut() {
+                        obj.insert("reason".into(), serde_json::Value::from(code));
+                    }
+                }
+                ("auth_failed", data)
+            }
+            Error::Crypto { reason } => ("crypto_error", serde_json::json!({ "reason": reason })),
+            Error::TwoFactorProviderUnsupported { provider } => (
+                "two_factor_provider_unsupported",
+                serde_json::json!({ "provider": provider }),
+            ),
+            Error::NotAuthenticated => ("not_authenticated", serde_json::json!({})),
+            Error::Storage { reason } => ("storage_error", serde_json::json!({ "reason": reason })),
+            Error::SshPassphraseRequired => ("ssh_passphrase_required", serde_json::json!({})),
+            Error::SshWrongPassphrase => ("ssh_wrong_passphrase", serde_json::json!({})),
+            Error::YubikeyNoDevice => ("yubikey_no_device", serde_json::json!({})),
+            Error::YubikeyPinRequired => ("yubikey_pin_required", serde_json::json!({})),
+            Error::YubikeyWrongPin => ("yubikey_wrong_pin", serde_json::json!({})),
+            Error::YubikeyUserCancelled => ("yubikey_user_cancelled", serde_json::json!({})),
+            Error::YubikeyStaleWrap => ("yubikey_stale_wrap", serde_json::json!({})),
+            Error::YubikeyUnwrapFailed => ("yubikey_unwrap_failed", serde_json::json!({})),
+            Error::InvalidMasterPassword => ("invalid_master_password", serde_json::json!({})),
+            Error::ExportWrongPassword => ("export_wrong_password", serde_json::json!({})),
+            Error::ExportMalformed { reason } => {
+                ("export_malformed", serde_json::json!({ "reason": reason }))
+            }
+            Error::ReadOnlySession => ("read_only_session", serde_json::json!({})),
+        };
+
+        ErrorPayload {
+            code,
+            message: self.to_string(),
+            data,
+        }
+        .serialize(serializer)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -325,93 +413,5 @@ mod tests {
     fn classify_returns_none_for_truly_unknown_strings() {
         assert!(classify_auth_message("Some other server message").is_none());
         assert!(classify_auth_message("").is_none());
-    }
-}
-
-#[derive(Serialize)]
-struct ErrorPayload<'a> {
-    code: &'a str,
-    message: String,
-    data: serde_json::Value,
-}
-
-impl Serialize for Error {
-    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
-    where
-        S: Serializer,
-    {
-        let (code, data): (&'static str, serde_json::Value) = match self {
-            Error::InvalidUrl { url } => ("invalid_url", serde_json::json!({ "url": url })),
-            Error::Network { source } => (
-                "network_error",
-                serde_json::json!({ "cause": source.to_string() }),
-            ),
-            Error::InvalidResponse { reason } => {
-                ("invalid_response", serde_json::json!({ "reason": reason }))
-            }
-            Error::HttpStatus { status, message } => (
-                "http_status",
-                serde_json::json!({ "status": status, "message": message }),
-            ),
-            Error::RelayUnreachable { url, cause } => (
-                "relay_unreachable",
-                serde_json::json!({ "url": url, "cause": cause }),
-            ),
-            Error::Phone { kind, reason } => (
-                "phone_error",
-                serde_json::json!({ "kind": kind, "reason": reason }),
-            ),
-            Error::HtmlResponse { status, title } => (
-                "html_response",
-                serde_json::json!({ "status": status, "title": title }),
-            ),
-            Error::AuthFailed { message } => {
-                // Classify the message against known Vaultwarden /
-                // Bitwarden patterns so the renderer can pick a
-                // localised string instead of falling back to the raw
-                // English message. The classifier is purely
-                // additive: anything we don't recognise still
-                // round-trips through `data.message`, so adding a
-                // pattern is safe and removing one only loses the
-                // localisation, not the error itself. See
-                // classify_auth_message + its unit tests below.
-                let reason = classify_auth_message(message);
-                let mut data = serde_json::json!({ "message": message });
-                if let Some(code) = reason {
-                    if let Some(obj) = data.as_object_mut() {
-                        obj.insert("reason".into(), serde_json::Value::from(code));
-                    }
-                }
-                ("auth_failed", data)
-            }
-            Error::Crypto { reason } => ("crypto_error", serde_json::json!({ "reason": reason })),
-            Error::TwoFactorProviderUnsupported { provider } => (
-                "two_factor_provider_unsupported",
-                serde_json::json!({ "provider": provider }),
-            ),
-            Error::NotAuthenticated => ("not_authenticated", serde_json::json!({})),
-            Error::Storage { reason } => ("storage_error", serde_json::json!({ "reason": reason })),
-            Error::SshPassphraseRequired => ("ssh_passphrase_required", serde_json::json!({})),
-            Error::SshWrongPassphrase => ("ssh_wrong_passphrase", serde_json::json!({})),
-            Error::YubikeyNoDevice => ("yubikey_no_device", serde_json::json!({})),
-            Error::YubikeyPinRequired => ("yubikey_pin_required", serde_json::json!({})),
-            Error::YubikeyWrongPin => ("yubikey_wrong_pin", serde_json::json!({})),
-            Error::YubikeyUserCancelled => ("yubikey_user_cancelled", serde_json::json!({})),
-            Error::YubikeyStaleWrap => ("yubikey_stale_wrap", serde_json::json!({})),
-            Error::YubikeyUnwrapFailed => ("yubikey_unwrap_failed", serde_json::json!({})),
-            Error::InvalidMasterPassword => ("invalid_master_password", serde_json::json!({})),
-            Error::ExportWrongPassword => ("export_wrong_password", serde_json::json!({})),
-            Error::ExportMalformed { reason } => {
-                ("export_malformed", serde_json::json!({ "reason": reason }))
-            }
-            Error::ReadOnlySession => ("read_only_session", serde_json::json!({})),
-        };
-
-        ErrorPayload {
-            code,
-            message: self.to_string(),
-            data,
-        }
-        .serialize(serializer)
     }
 }
