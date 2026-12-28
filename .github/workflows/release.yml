@@ -30,8 +30,18 @@ permissions:
   attestations: write
 
 jobs:
+  # Where the macOS build runs: the maintainer's Mac when it is up, a
+  # GitHub-hosted runner otherwise. See pick-macos-runner.yml.
+  pick-macos:
+    name: Pick the macOS runner
+    uses: ./.github/workflows/pick-macos-runner.yml
+    with:
+      fallback: macos-15
+
   build:
     name: Build ${{ matrix.platform }}
+    needs: pick-macos
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -45,7 +55,7 @@ jobs:
           - platform: windows-latest
             tauri-target: ""
             artifact-name: windows
-    runs-on: ${{ matrix.platform }}
+    runs-on: ${{ matrix.platform == 'macos-15' && fromJSON(needs.pick-macos.outputs.runs-on || '"macos-15"') || matrix.platform }}
     timeout-minutes: 60
 
     steps:
@@ -61,7 +71,10 @@ jobs:
         with:
           targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
+      # Not on the self-hosted Mac: its disk persists, so restoring a cache
+      # archive over it would only cost time.
       - name: Rust cache
+        if: runner.environment == 'github-hosted'
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri

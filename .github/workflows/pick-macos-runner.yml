@@ -1,0 +1,81 @@
+name: Pick the macOS runner
+
+# GitHub-hosted macOS runners are the scarce ones. On 2026-12-28 they
+# cancelled a job that takes two minutes eleven times out of thirteen ("The
+# job was not acquired by Runner of type hosted"), which held a security fix
+# and its release back for most of a day, and left v0.42.1 published without
+# its macOS artifacts.
+#
+# This sends the macOS jobs to the maintainer's own Mac (a self-hosted runner
+# labelled `clavix-mac`) when it is up, and to GitHub-hosted runners when it
+# is not. Actions has no built-in fallback: a job aimed at a self-hosted
+# runner that is asleep waits in the queue for a day. So this job decides
+# first, from a heartbeat.
+#
+# The heartbeat is the repository variable MAC_RUNNER_HEARTBEAT, a Unix
+# timestamp the Mac rewrites every two minutes while its runner service is
+# alive. A variable, because reading the runners' status through the API
+# needs an administration token and a workflow's own token cannot have one.
+#
+# Pull requests from forks and from Dependabot never go to the Mac: it is a
+# personal machine, and their code has not been read by anybody yet. This
+# condition is not the protection against a hostile fork, which could just as
+# well edit the workflow; that one is the repository setting that holds every
+# outside contributor's workflow run until a maintainer approves it.
+
+on:
+  workflow_call:
+    inputs:
+      fallback:
+        description: GitHub-hosted runner label to use when the Mac is not available.
+        required: true
+        type: string
+    outputs:
+      runs-on:
+        description: JSON for `runs-on`, either the Mac's labels or the fallback label.
+        value: ${{ jobs.pick.outputs.runs-on }}
+
+permissions: {}
+
+jobs:
+  pick:
+    name: Pick
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      runs-on: ${{ steps.pick.outputs.runs-on }}
+    steps:
+      - name: Pick
+        id: pick
+        env:
+          HEARTBEAT: ${{ vars.MAC_RUNNER_HEARTBEAT }}
+          FALLBACK: ${{ inputs.fallback }}
+          TRUSTED: >-
+            ${{ github.actor != 'dependabot[bot]' &&
+                (github.event_name != 'pull_request' ||
+                 github.event.pull_request.head.repo.full_name == github.repository) }}
+        run: |
+          hosted="\"$FALLBACK\""
+          mac='["self-hosted","macOS","clavix-mac"]'
+          # A heartbeat older than this means the Mac is asleep, off, or its
+          # runner is stopped. It is written every 120 s; 420 s tolerates two
+          # missed writes.
+          max_age=420
+
+          if [ "$TRUSTED" != "true" ]; then
+            echo "Fork or Dependabot run: GitHub-hosted runner."
+            choice="$hosted"
+          elif ! [[ "$HEARTBEAT" =~ ^[0-9]+$ ]]; then
+            echo "No heartbeat: GitHub-hosted runner."
+            choice="$hosted"
+          else
+            age=$(( $(date +%s) - HEARTBEAT ))
+            if [ "$age" -ge 0 ] && [ "$age" -le "$max_age" ]; then
+              echo "Heartbeat is ${age}s old: the Mac."
+              choice="$mac"
+            else
+              echo "Heartbeat is ${age}s old: GitHub-hosted runner."
+              choice="$hosted"
+            fi
+          fi
+          echo "runs-on=$choice" >> "$GITHUB_OUTPUT"
