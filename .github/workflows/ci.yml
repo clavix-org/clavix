@@ -175,9 +175,23 @@ jobs:
   # enforce_admins on — is how you wedge every open PR at once. Land it
   # informational, watch it, then promote it and re-apply protection in a
   # follow-up, as that file's header describes.
+  # Where the macOS half of rust-cross runs: the maintainer's Mac when it is
+  # up, a GitHub-hosted runner otherwise. See pick-macos-runner.yml.
+  pick-macos:
+    name: Pick the macOS runner
+    uses: ./.github/workflows/pick-macos-runner.yml
+    with:
+      fallback: macos-latest
+
   rust-cross:
+    # The name keeps `matrix.os` whatever machine runs the job:
+    # `Rust cross (macos-latest)` is a required check, matched by name.
     name: Rust cross (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    needs: pick-macos
+    # Run even if the pick did not: a required check that is skipped blocks
+    # every pull request, and the fallback below covers a missing output.
+    if: ${{ !cancelled() }}
+    runs-on: ${{ matrix.os == 'macos-latest' && fromJSON(needs.pick-macos.outputs.runs-on || '"macos-latest"') || matrix.os }}
     strategy:
       # Report both platforms even when one fails: a Windows-only break
       # should not hide a macOS-only one on the same push.
@@ -209,10 +223,32 @@ jobs:
         with:
           components: clippy
 
+      # Not on the self-hosted Mac: its disk persists, so restoring a cache
+      # archive over it would only cost time.
       - name: Rust cache
+        if: runner.environment == 'github-hosted'
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+
+      # The Mac is somebody's desktop, where Clavix itself is installed. Two
+      # things follow. The tests get a HOME of their own, so nothing they
+      # write can land in the real one (CARGO_HOME and RUSTUP_HOME are pinned
+      # first, since both default to a path under HOME). And the build
+      # products go outside the checkout, which actions/checkout wipes on
+      # every run, so the next run is incremental.
+      - name: Keep the job out of the Mac's home directory
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/home" "$RUNNER_WORKSPACE/cargo-target"
+          {
+            echo "CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}"
+            echo "RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}"
+            echo "HOME=$RUNNER_TEMP/home"
+            echo "CLAVIX_DATA_HOME=$RUNNER_TEMP/home/clavix-data"
+            echo "CARGO_TARGET_DIR=$RUNNER_WORKSPACE/cargo-target"
+          } >> "$GITHUB_ENV"
 
       - name: cargo clippy (strict)
         run: cargo clippy --all-targets -- -D warnings
