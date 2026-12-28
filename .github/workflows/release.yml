@@ -260,6 +260,27 @@ jobs:
           done
           echo "enabled=true" >> "$GITHUB_OUTPUT"
 
+      # The DMG window layout is written by Finder, on AppleScript's orders.
+      # GitHub-hosted runners allow that out of the box. On the self-hosted
+      # Mac it needs the Automation permission "node -> Finder" (System
+      # Settings > Privacy & Security > Automation), which someone has to
+      # grant once at the screen: the prompt closes itself after two minutes
+      # and nobody sees it on a headless machine. The permission is tied to
+      # the runner's node binary, so a runner update can drop it. Ask Finder
+      # something harmless first and let the build adapt.
+      - name: Can this runner script Finder?
+        id: finder
+        if: runner.os == 'macOS' && runner.environment == 'self-hosted'
+        run: |
+          if osascript -e 'with timeout of 10 seconds' \
+                       -e 'tell application "Finder" to get name of startup disk' \
+                       -e 'end timeout' >/dev/null 2>&1; then
+            echo "scriptable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "scriptable=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Finder cannot be scripted from this runner: the DMG will open in a plain window. Grant node the Automation permission for Finder on the Mac to get the laid-out window back."
+          fi
+
       # With Windows signing on, tauri-action must not run: it publishes the
       # bundles the moment they are built, and the MSI is still unsigned at
       # that point. The steps after it build, verify, then publish instead.
@@ -269,12 +290,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # tauri-action defaults this to true, which makes the bundler lay
-          # the DMG window out by scripting Finder. GitHub-hosted runners
-          # allow that; a self-hosted runner started by launchd cannot be
-          # granted the Automation permission (macOS shows no prompt to a
-          # background service and the AppleEvent times out), so there the
-          # DMG is built without the Finder step. Same contents, plain window.
-          TAURI_BUNDLER_DMG_IGNORE_CI: ${{ runner.environment == 'self-hosted' && 'false' || 'true' }}
+          # the DMG window out by scripting Finder (large icons, Clavix on
+          # the left, Applications on the right). Set to false only when the
+          # probe above says Finder cannot be scripted: the DMG then has the
+          # same contents in a plain window, rather than a failed release.
+          TAURI_BUNDLER_DMG_IGNORE_CI: ${{ steps.finder.outputs.scriptable == 'false' && 'false' || 'true' }}
         with:
           tagName: ${{ steps.tag.outputs.value }}
           releaseName: "Clavix ${{ steps.tag.outputs.value }}"
