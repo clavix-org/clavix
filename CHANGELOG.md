@@ -5,6 +5,13 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.42.1](https://github.com/clavix-org/clavix/compare/v0.42.0...v0.42.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** take zbus 5.19.1 and 6.9.0 for RUSTSEC-2026-0724 ([#660](https://github.com/clavix-org/clavix/issues/660)) ([217ea15](https://github.com/clavix-org/clavix/commit/217ea156458dc119bc43f569533225b138977484))
+
 ## [0.42.0](https://github.com/clavix-org/clavix/compare/v0.41.1...v0.42.0) (2026-12-23)
 
 
