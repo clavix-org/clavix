@@ -6539,40 +6539,40 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/ssh-derive/ssh-derive-0.4.1.crate",
-        "sha256": "0bbc661142a1aa08348e3a44998431cf38fcd253e31209152b8a15d56583cae0",
-        "dest": "cargo/vendor/ssh-derive-0.4.1"
+        "url": "https://static.crates.io/crates/ssh-derive/ssh-derive-0.4.2.crate",
+        "sha256": "1f3ee6c86c2c0ca12fb0d6e0ab534b17fb477ea4a9c80444b5c029f801b925fe",
+        "dest": "cargo/vendor/ssh-derive-0.4.2"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"0bbc661142a1aa08348e3a44998431cf38fcd253e31209152b8a15d56583cae0\", \"files\": {}}",
-        "dest": "cargo/vendor/ssh-derive-0.4.1",
+        "contents": "{\"package\": \"1f3ee6c86c2c0ca12fb0d6e0ab534b17fb477ea4a9c80444b5c029f801b925fe\", \"files\": {}}",
+        "dest": "cargo/vendor/ssh-derive-0.4.2",
         "dest-filename": ".cargo-checksum.json"
     },
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/ssh-encoding/ssh-encoding-0.4.1.crate",
-        "sha256": "19ad4cd75a291e8d11849c57006442be90b7c871e2c0e7ea69ccadd5c44adc3b",
-        "dest": "cargo/vendor/ssh-encoding-0.4.1"
+        "url": "https://static.crates.io/crates/ssh-encoding/ssh-encoding-0.4.3.crate",
+        "sha256": "fb8f66132fd504638c9d9ac637c076e8bf1f2a7f08b5a4391e420cf032f607b0",
+        "dest": "cargo/vendor/ssh-encoding-0.4.3"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"19ad4cd75a291e8d11849c57006442be90b7c871e2c0e7ea69ccadd5c44adc3b\", \"files\": {}}",
-        "dest": "cargo/vendor/ssh-encoding-0.4.1",
+        "contents": "{\"package\": \"fb8f66132fd504638c9d9ac637c076e8bf1f2a7f08b5a4391e420cf032f607b0\", \"files\": {}}",
+        "dest": "cargo/vendor/ssh-encoding-0.4.3",
         "dest-filename": ".cargo-checksum.json"
     },
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/ssh-key/ssh-key-0.7.0.crate",
-        "sha256": "f6bea0e1abf950d9a4512167530a3610fedd97c2c818ef5e14063ee2a4655a27",
-        "dest": "cargo/vendor/ssh-key-0.7.0"
+        "url": "https://static.crates.io/crates/ssh-key/ssh-key-0.7.1.crate",
+        "sha256": "4d3568b7d177c15e3bfe93292648d8178e02069367a4a59721a921e98b993260",
+        "dest": "cargo/vendor/ssh-key-0.7.1"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"f6bea0e1abf950d9a4512167530a3610fedd97c2c818ef5e14063ee2a4655a27\", \"files\": {}}",
-        "dest": "cargo/vendor/ssh-key-0.7.0",
+        "contents": "{\"package\": \"4d3568b7d177c15e3bfe93292648d8178e02069367a4a59721a921e98b993260\", \"files\": {}}",
+        "dest": "cargo/vendor/ssh-key-0.7.1",
         "dest-filename": ".cargo-checksum.json"
     },
     {
