@@ -133,6 +133,15 @@ updates:
       - dependency-name: "@wdio/*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@tauri-apps/*"
+      # TypeScript 7 (the native compiler) is only supported experimentally
+      # by svelte-check (4.8), which refuses to run without a "contentMappers"
+      # entry in tsconfig.json and `@sveltejs/ts-content-mapper`. It also
+      # rejects the `importKey` call in src/lib/totp.ts (TS2769). Lift this
+      # once that support is stable. TypeScript 6 is deliberately not
+      # ignored: `@sveltejs/kit` asks for `^6.0.0 || ^7.1.0`. Past blocked
+      # attempt: PR #659.
+      - dependency-name: typescript
+        versions: [">= 7"]
     groups:
       svelte:
         patterns:
