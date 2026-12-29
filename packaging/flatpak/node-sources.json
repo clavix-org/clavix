@@ -127,10 +127,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.1.tgz",
-    "sha512": "7acc592a4a84dd6ad96cc09a3a7b850f8c0941901f079dccdaaf4a46000aac4d65425e993b22f07caeec97a270fd95b046708e17ae52638364b150808515c0f5",
+    "url": "https://registry.npmjs.org/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-6.0.0.tgz",
+    "sha512": "e748e5365b26177b72eb786263cf2d2ff1021415ee3d8392c594043b138fea76691aa17d17ec8508fcda7ad16ac80a50cdccc0912e69d140cfb985533a051686",
     "dest": "npm-registry/@fontsource/atkinson-hyperlegible/-",
-    "dest-filename": "atkinson-hyperlegible-5.3.1.tgz"
+    "dest-filename": "atkinson-hyperlegible-6.0.0.tgz"
   },
   {
     "type": "file",
@@ -3631,7 +3631,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.3.1\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"time\": {\"5.3.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.3.1\": {\"dist\": {\"integrity\": \"sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==\", \"tarball\": \"http://127.0.0.1:4873/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.1.tgz\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"version\": \"5.3.1\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"6.0.0\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"time\": {\"6.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.0.0\": {\"dist\": {\"integrity\": \"sha512-50jlNlsmF3ty63hiY88tL/ECFBXuPYOSxZQEOxOP6nZpGqF9F+yFCPzaetFqyApQzczAkS5p0UDPuYVTOgUWhg==\", \"tarball\": \"http://127.0.0.1:4873/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-6.0.0.tgz\"}, \"name\": \"@fontsource/atkinson-hyperlegible\", \"version\": \"6.0.0\"}}}",
     "dest": "npm-registry/@fontsource/atkinson-hyperlegible",
     "dest-filename": "packument.json"
   },
