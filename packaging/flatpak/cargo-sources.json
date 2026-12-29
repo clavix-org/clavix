@@ -1443,14 +1443,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/ctap-hid-fido2/ctap-hid-fido2-3.6.1.crate",
-        "sha256": "fe0d3f8b069ea5c3da6d9d0d483a39cd09df25457aff86033ae8f09661be0396",
-        "dest": "cargo/vendor/ctap-hid-fido2-3.6.1"
+        "url": "https://static.crates.io/crates/ctap-hid-fido2/ctap-hid-fido2-3.7.0.crate",
+        "sha256": "5b5a1d046e5ec9f739f91f75c0f2e96c4adb14aa8e1dc7eedd900a2b511c1274",
+        "dest": "cargo/vendor/ctap-hid-fido2-3.7.0"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"fe0d3f8b069ea5c3da6d9d0d483a39cd09df25457aff86033ae8f09661be0396\", \"files\": {}}",
-        "dest": "cargo/vendor/ctap-hid-fido2-3.6.1",
+        "contents": "{\"package\": \"5b5a1d046e5ec9f739f91f75c0f2e96c4adb14aa8e1dc7eedd900a2b511c1274\", \"files\": {}}",
+        "dest": "cargo/vendor/ctap-hid-fido2-3.7.0",
         "dest-filename": ".cargo-checksum.json"
     },
     {
