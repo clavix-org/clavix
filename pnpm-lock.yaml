@@ -42,8 +42,8 @@ importers:
         version: 2.5.4
     devDependencies:
       '@fontsource/atkinson-hyperlegible':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/inter':
         specifier: ^6.0.0
         version: 6.0.0
@@ -361,8 +361,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/atkinson-hyperlegible@5.3.1':
-    resolution: {integrity: sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==}
+  '@fontsource/atkinson-hyperlegible@6.0.0':
+    resolution: {integrity: sha512-50jlNlsmF3ty63hiY88tL/ECFBXuPYOSxZQEOxOP6nZpGqF9F+yFCPzaetFqyApQzczAkS5p0UDPuYVTOgUWhg==}
 
   '@fontsource/inter@6.0.0':
     resolution: {integrity: sha512-Czbu4oqh7nsu/uczFIfuTZue8ErqDNBOeIAb88RxiXkmVIEI2SHxWH/aIMO0XXqKx8FNDvLBAoA6pEgJjMILDw==}
@@ -2865,7 +2865,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/atkinson-hyperlegible@5.3.1': {}
+  '@fontsource/atkinson-hyperlegible@6.0.0': {}
 
   '@fontsource/inter@6.0.0': {}
 

@@ -27,7 +27,7 @@
     "@tauri-apps/plugin-opener": "^2.5.4"
   },
   "devDependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/inter": "^6.0.0",
     "@inlang/paraglide-js": "^3.5.1",
     "@inlang/plugin-message-format": "4.6.4",
