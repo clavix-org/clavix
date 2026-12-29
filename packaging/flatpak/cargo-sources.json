@@ -619,19 +619,6 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/block-modes/block-modes-0.9.1.crate",
-        "sha256": "9e2211b0817f061502a8dd9f11a37e879e79763e3c698d2418cf824d8cb2f21e",
-        "dest": "cargo/vendor/block-modes-0.9.1"
-    },
-    {
-        "type": "inline",
-        "contents": "{\"package\": \"9e2211b0817f061502a8dd9f11a37e879e79763e3c698d2418cf824d8cb2f21e\", \"files\": {}}",
-        "dest": "cargo/vendor/block-modes-0.9.1",
-        "dest-filename": ".cargo-checksum.json"
-    },
-    {
-        "type": "archive",
-        "archive-type": "tar-gzip",
         "url": "https://static.crates.io/crates/block-padding/block-padding-0.4.2.crate",
         "sha256": "710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b",
         "dest": "cargo/vendor/block-padding-0.4.2"
@@ -3653,14 +3640,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/keepass/keepass-0.18.9.crate",
-        "sha256": "e303e46dcd05900df6faee121650bfcdaf993aa8dbcd7eda87096cdcd4b45bbb",
-        "dest": "cargo/vendor/keepass-0.18.9"
+        "url": "https://static.crates.io/crates/keepass/keepass-0.18.11.crate",
+        "sha256": "cbe2bb95d29cc6759831fa77a6a12c1b8f8d86adff9029a3d7991d6c4985584a",
+        "dest": "cargo/vendor/keepass-0.18.11"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"e303e46dcd05900df6faee121650bfcdaf993aa8dbcd7eda87096cdcd4b45bbb\", \"files\": {}}",
-        "dest": "cargo/vendor/keepass-0.18.9",
+        "contents": "{\"package\": \"cbe2bb95d29cc6759831fa77a6a12c1b8f8d86adff9029a3d7991d6c4985584a\", \"files\": {}}",
+        "dest": "cargo/vendor/keepass-0.18.11",
         "dest-filename": ".cargo-checksum.json"
     },
     {
