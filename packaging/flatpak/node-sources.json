@@ -134,10 +134,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.3.2.tgz",
-    "sha512": "23ea57428d5629f7e1162af285b8a3867521a13600cb95976805eb4567bb57330510a5324049d2adb341dc8a20b18a70d6b0f4454366e52ceb579082b81310ef",
+    "url": "https://registry.npmjs.org/@fontsource/inter/-/inter-6.0.0.tgz",
+    "sha512": "0b36eee28aa1ee7b2efee7331487ee4d9b9ef04aea0cd04e78801bf3c471897926548108d921f1587fda20c3b45d7a8ac7c14d0ef2c102803aa448098cc20b0f",
     "dest": "npm-registry/@fontsource/inter/-",
-    "dest-filename": "inter-5.3.2.tgz"
+    "dest-filename": "inter-6.0.0.tgz"
   },
   {
     "type": "file",
@@ -3637,7 +3637,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"5.3.2\"}, \"name\": \"@fontsource/inter\", \"time\": {\"5.3.2\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"5.3.2\": {\"dist\": {\"integrity\": \"sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==\", \"tarball\": \"http://127.0.0.1:4873/@fontsource/inter/-/inter-5.3.2.tgz\"}, \"name\": \"@fontsource/inter\", \"version\": \"5.3.2\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"6.0.0\"}, \"name\": \"@fontsource/inter\", \"time\": {\"6.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"6.0.0\": {\"dist\": {\"integrity\": \"sha512-Czbu4oqh7nsu/uczFIfuTZue8ErqDNBOeIAb88RxiXkmVIEI2SHxWH/aIMO0XXqKx8FNDvLBAoA6pEgJjMILDw==\", \"tarball\": \"http://127.0.0.1:4873/@fontsource/inter/-/inter-6.0.0.tgz\"}, \"name\": \"@fontsource/inter\", \"version\": \"6.0.0\"}}}",
     "dest": "npm-registry/@fontsource/inter",
     "dest-filename": "packument.json"
   },
