@@ -1807,10 +1807,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
-    "sha512": "6ffe969e9e3861a0d612382c51db8f78eab65ffd7f66f851a523b0288e7e4290ad2ca1a90b274c5ee4037268aa14e568b133a823e83bbd7c19ae6a73f5b53d2f",
+    "url": "https://registry.npmjs.org/glob/-/glob-15.0.20.tgz",
+    "sha512": "cdb843a14e69a252f01c2b3e1ccb46c63f4999c3ad22efe166ed672769791cfa46ffade6e7f44dfa1c5b6eb910e3cd9861381c38b894d172fcb53b8700256bcd",
     "dest": "npm-registry/glob/-",
-    "dest-filename": "glob-14.0.9.tgz"
+    "dest-filename": "glob-15.0.20.tgz"
   },
   {
     "type": "file",
@@ -2276,13 +2276,6 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
-    "sha512": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0",
-    "dest": "npm-registry/minipass/-",
-    "dest-filename": "minipass-7.1.3.tgz"
-  },
-  {
-    "type": "file",
     "url": "https://registry.npmjs.org/mitt/-/mitt-3.0.1.tgz",
     "sha512": "bca8af0137ebf7b976fd00426009176036eb2163ccd8820a125ed83e18c2bca946de4136826fae068ea71172b7339fc57e1fc52e9284c73390dc926824614a07",
     "dest": "npm-registry/mitt/-",
@@ -2465,10 +2458,10 @@
   },
   {
     "type": "file",
-    "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
-    "sha512": "d694db42a1f5c08c0c8bf7a5790e657854d30a4cc5b0f7205cd8f0380f181865bf5b8fe41d3dddb2c13b67a347fb3baa34b3b3381d2e683eb5ca5edc01c56182",
+    "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
+    "sha512": "32fe9f63913273c3da1780730586c059a4f3a5c17c9c4cc517d3ba85156e88f23b4dd260e47615b6a8248a53fc1db1801e97c7cc8e63b65681f060ca14c02bdd",
     "dest": "npm-registry/path-scurry/-",
-    "dest-filename": "path-scurry-3.0.0.tgz"
+    "dest-filename": "path-scurry-4.1.8.tgz"
   },
   {
     "type": "file",
@@ -5155,7 +5148,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"14.0.9\"}, \"name\": \"glob\", \"time\": {\"14.0.9\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"14.0.9\": {\"dist\": {\"integrity\": \"sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==\", \"tarball\": \"http://127.0.0.1:4873/glob/-/glob-14.0.9.tgz\"}, \"name\": \"glob\", \"version\": \"14.0.9\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"15.0.20\"}, \"name\": \"glob\", \"time\": {\"15.0.20\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"15.0.20\": {\"dist\": {\"integrity\": \"sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==\", \"tarball\": \"http://127.0.0.1:4873/glob/-/glob-15.0.20.tgz\"}, \"name\": \"glob\", \"version\": \"15.0.20\"}}}",
     "dest": "npm-registry/glob",
     "dest-filename": "packument.json"
   },
@@ -5569,12 +5562,6 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"7.1.3\"}, \"name\": \"minipass\", \"time\": {\"7.1.3\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"7.1.3\": {\"dist\": {\"integrity\": \"sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==\", \"tarball\": \"http://127.0.0.1:4873/minipass/-/minipass-7.1.3.tgz\"}, \"name\": \"minipass\", \"version\": \"7.1.3\"}}}",
-    "dest": "npm-registry/minipass",
-    "dest-filename": "packument.json"
-  },
-  {
-    "type": "inline",
     "contents": "{\"dist-tags\": {\"latest\": \"3.0.1\"}, \"name\": \"mitt\", \"time\": {\"3.0.1\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.0.1\": {\"dist\": {\"integrity\": \"sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==\", \"tarball\": \"http://127.0.0.1:4873/mitt/-/mitt-3.0.1.tgz\"}, \"name\": \"mitt\", \"version\": \"3.0.1\"}}}",
     "dest": "npm-registry/mitt",
     "dest-filename": "packument.json"
@@ -5719,7 +5706,7 @@
   },
   {
     "type": "inline",
-    "contents": "{\"dist-tags\": {\"latest\": \"3.0.0\"}, \"name\": \"path-scurry\", \"time\": {\"3.0.0\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"3.0.0\": {\"dist\": {\"integrity\": \"sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==\", \"tarball\": \"http://127.0.0.1:4873/path-scurry/-/path-scurry-3.0.0.tgz\"}, \"name\": \"path-scurry\", \"version\": \"3.0.0\"}}}",
+    "contents": "{\"dist-tags\": {\"latest\": \"4.1.8\"}, \"name\": \"path-scurry\", \"time\": {\"4.1.8\": \"2000-01-01T00:00:00.000Z\"}, \"versions\": {\"4.1.8\": {\"dist\": {\"integrity\": \"sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==\", \"tarball\": \"http://127.0.0.1:4873/path-scurry/-/path-scurry-4.1.8.tgz\"}, \"name\": \"path-scurry\", \"version\": \"4.1.8\"}}}",
     "dest": "npm-registry/path-scurry",
     "dest-filename": "packument.json"
   },
