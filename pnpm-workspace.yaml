@@ -146,8 +146,14 @@ overrides:
   # long wildcards, a regression inside 11.0.x), GHSA-c859-jr93-m5j4 and
   # GHSA-hqmv-qgp3-jx75 (moderate). Same shape as js-yaml: the ranges already
   # admitted the fixes, but the lockfile sat on 14.0.3 / 11.0.3.
-  glob@>=9.0.0 <14.0.6: ^14.0.6
-  minimatch@<11.0.8: ^11.0.8
+  #
+  # Raised again on 2026-12-30, still within the same majors: glob to 14.0.9
+  # for GHSA-c2rc-mfgr-7g6v and GHSA-hp5p-9wvv-f553 (moderate, absolute
+  # `ignore` patterns bypassed), minimatch to 11.0.25 for GHSA-p9q2-3w37-w9wr
+  # (moderate, slow pattern compile), GHSA-49wm-jrhm-7jr8 and
+  # GHSA-2mvf-44v5-7m6v (low, cache key collisions).
+  glob@>=9.0.0 <14.0.9: ^14.0.9
+  minimatch@<11.0.25: ^11.0.25
   # GHSA-2v37-7h3g-55p8, reached only through vite > postcss at build time.
   nanoid@<3.3.17: ^3.3.17
   # GHSA-wp8c-jm64-5g84 (high) — denial of service through incorrect
@@ -186,8 +192,10 @@ overrides:
   uuid@<14.0.0: ^14.0.0
   # Raised from 8.21.0 for GHSA-37g9-w4hg-h9qr (high, memory exhaustion via
   # unbounded automatic pong responses), fixed in 8.23.0. Reached through
-  # the wdio chain and jsdom; dev/test only.
-  ws@<8.23.0: ^8.23.0
+  # the wdio chain and jsdom; dev/test only. Raised to 8.23.2 for
+  # GHSA-rx28-c24h-x234 (high, memory exhaustion via retained backing
+  # buffers), published 2026-12-30.
+  ws@<8.23.2: ^8.23.2
 
 # Advisories with no reachable fix go in an `auditConfig.ignoreGhsas` list
 # here. The three entries this file used to carry (extract-zip
