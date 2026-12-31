@@ -5,6 +5,15 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.42.2](https://github.com/clavix-org/clavix/compare/v0.42.1...v0.42.2) (2026-12-31)
+
+Maintenance release, mostly for Linux, no change in behaviour. Two advisories on zbus and zvariant (RUSTSEC-2026-0740 and RUSTSEC-2026-0741) are denials of service on D-Bus: a crafted message can end a program's connection to the bus, make it panic or make it use a lot of memory. For Clavix the sender has to be a program already running in your own session, and the effect is a tray menu that stops answering, a second launch that no longer reaches the running window, or high memory use, until the app is restarted. The vault, its keys and the SSH agent do not go through D-Bus and were not exposed. Windows and macOS builds do not contain zbus. On every platform, this release also carries routine updates of the security key (ctap-hid-fido2) and KeePass (keepass) libraries and of the bundled fonts.
+
+
+### Bug Fixes
+
+* **deps:** take zbus 6.10.0 and 5.19.2 for RUSTSEC-2026-0740 and 0741 ([#673](https://github.com/clavix-org/clavix/issues/673)) ([31ba8c8](https://github.com/clavix-org/clavix/commit/31ba8c898a8b91a0f3477d31a4f852f7386bfb2e))
+
 ## [0.42.1](https://github.com/clavix-org/clavix/compare/v0.42.0...v0.42.1) (2026-12-28)
 
 Maintenance release for Linux, no change in behaviour. The zbus advisory (RUSTSEC-2026-0724) is a denial of service on D-Bus: a message with a header field zbus does not know made it stop reading from the bus. For Clavix that means a program already running in your own session could make the tray menu and the hand-off of a second launch to the running window stop answering until the app is restarted. The vault, its keys and the SSH agent do not go through D-Bus and were never exposed. Windows and macOS builds do not contain zbus and are unchanged apart from the version number. This release also carries routine dependency updates (tokio, uuid, thiserror, ssh-key, Svelte and Vite).
