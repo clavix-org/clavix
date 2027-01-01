@@ -5,7 +5,7 @@ import { tick } from "svelte";
 
 import CipherList from "./CipherList.svelte";
 import { DragController } from "./drag.svelte";
-import { faviconMisses } from "./favicon-misses.svelte";
+import { SETTLE_MS, siteIcons } from "./site-icons";
 import type { CipherSummary } from "./types";
 
 // jsdom has no ResizeObserver; the list only uses it to size its window.
@@ -254,15 +254,26 @@ describe("site icons", () => {
   const OK = "https://vault.example.com/icons/ok.example/icon.png";
   const GONE = "https://vault.example.com/icons/gone.example/icon.png";
 
-  beforeEach(() => faviconMisses.clear());
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    siteIcons.clear();
+  });
   afterEach(() => {
     vi.useRealTimers();
-    faviconMisses.clear();
+    siteIcons.clear();
   });
+
+  async function settle() {
+    await flush();
+    vi.advanceTimersByTime(SETTLE_MS);
+    await flush();
+  }
 
   async function failFirstIcon() {
     const { container, rows } = mount({ items, storedAccount });
     await flush();
+    expect(sources(container)).toEqual([]);
+    await settle();
     expect(sources(container)).toEqual([GONE, OK]);
     container.querySelector(".cipher-icon img")!.dispatchEvent(new Event("error"));
     await flush();
@@ -274,16 +285,15 @@ describe("site icons", () => {
   it("does not ask again for an icon that failed when the row comes back", async () => {
     await failFirstIcon();
     const { container } = mount({ items, storedAccount });
-    await flush();
+    await settle();
     expect(sources(container)).toEqual([OK]);
   });
 
   it("asks again once the failure is an hour old", async () => {
-    vi.useFakeTimers({ toFake: ["Date"] });
     await failFirstIcon();
     vi.setSystemTime(Date.now() + 60 * 60 * 1000);
     const { container } = mount({ items, storedAccount });
-    await flush();
+    await settle();
     expect(sources(container)).toEqual([GONE, OK]);
   });
 });

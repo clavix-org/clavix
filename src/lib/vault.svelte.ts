@@ -1,5 +1,5 @@
 import { api } from "./api";
-import { faviconMisses } from "./favicon-misses.svelte";
+import { siteIcons } from "./site-icons";
 import { applyVaultFilters } from "./filter";
 import { formatError } from "./format";
 import { provisionalDetail } from "./detail";
@@ -176,7 +176,7 @@ export class VaultController {
 
   /** Resets state on lock/logout. */
   reset() {
-    faviconMisses.clear();
+    siteIcons.clear();
     this.summary = null;
     this.detail = null;
     this.editorOpen = false;
