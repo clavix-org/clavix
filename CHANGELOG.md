@@ -5,6 +5,13 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.42.4](https://github.com/clavix-org/clavix/compare/v0.42.3...v0.42.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* **list:** spread out site icon requests and cap the failures ([#679](https://github.com/clavix-org/clavix/issues/679)) ([f70d0ce](https://github.com/clavix-org/clavix/commit/f70d0cefcbd0260a1c90e60ca5e0145473c386a8)), refs [#678](https://github.com/clavix-org/clavix/issues/678)
+
 ## [0.42.3](https://github.com/clavix-org/clavix/compare/v0.42.2...v0.42.3) (2027-01-01)
 
 Scrolling the item list no longer asks the server again for site icons it does not have. Each row coming back into view repeated the request, and a reverse proxy that counts 404s could ban your address, which then blocked sync with a 403 error. Missing icons are now retried after an hour, or after the vault is locked. The list of missing icons stays in memory and is never written to disk. On Linux, this release also updates zbus for RUSTSEC-2026-0752, a deadlock that can stop a D-Bus service from answering calls.
