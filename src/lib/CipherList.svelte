@@ -2,6 +2,7 @@
   import { tick } from "svelte";
   import * as m from "#lib/paraglide/messages.js";
   import Icon from "./Icon.svelte";
+  import { faviconMisses } from "./favicon-misses.svelte";
   import { focusOnMount } from "./focus";
   import { cipherTypeIconName, cipherTypeLabel, faviconUrl } from "./format";
   import type { DragController } from "./drag.svelte";
@@ -538,21 +539,13 @@
                 ondragend={onCipherDragEnd}
               >
                 <span class="cipher-icon" title={cipherTypeLabel(c.kind)}>
-                  {#if fav}
+                  {#if fav && !faviconMisses.has(fav)}
                     <img
                       src={fav}
                       alt=""
                       loading="lazy"
-                      onerror={(e) => {
-                        const img = e.currentTarget as HTMLImageElement;
-                        img.style.display = "none";
-                        const fallback = img.nextElementSibling as HTMLElement | null;
-                        if (fallback) fallback.style.display = "inline-flex";
-                      }}
+                      onerror={() => faviconMisses.add(fav)}
                     />
-                    <span class="icon-fallback" style:display="none">
-                      <Icon name={cipherTypeIconName(c.kind)} size={16} />
-                    </span>
                   {:else}
                     <span class="icon-fallback">
                       <Icon name={cipherTypeIconName(c.kind)} size={16} />

@@ -5,6 +5,7 @@ import { tick } from "svelte";
 
 import CipherList from "./CipherList.svelte";
 import { DragController } from "./drag.svelte";
+import { faviconMisses } from "./favicon-misses.svelte";
 import type { CipherSummary } from "./types";
 
 // jsdom has no ResizeObserver; the list only uses it to size its window.
@@ -238,5 +239,51 @@ describe("CipherList search field", () => {
     expect(search.getAttribute("autocapitalize")).toBe("off");
     expect(search.getAttribute("spellcheck")).toBe("false");
     expect(search.getAttribute("autocomplete")).toBe("off");
+  });
+});
+
+describe("site icons", () => {
+  const storedAccount = { serverUrl: "https://vault.example.com", email: "a@b" };
+  const site = (id: string, host: string) => ({
+    ...item(id, host),
+    primaryUri: `https://${host}`,
+  });
+  const items = [site("a", "gone.example"), site("b", "ok.example")];
+  const sources = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll<HTMLImageElement>(".cipher-icon img")).map((i) => i.src);
+  const OK = "https://vault.example.com/icons/ok.example/icon.png";
+  const GONE = "https://vault.example.com/icons/gone.example/icon.png";
+
+  beforeEach(() => faviconMisses.clear());
+  afterEach(() => {
+    vi.useRealTimers();
+    faviconMisses.clear();
+  });
+
+  async function failFirstIcon() {
+    const { container, rows } = mount({ items, storedAccount });
+    await flush();
+    expect(sources(container)).toEqual([GONE, OK]);
+    container.querySelector(".cipher-icon img")!.dispatchEvent(new Event("error"));
+    await flush();
+    expect(sources(container)).toEqual([OK]);
+    expect(rows()[0].querySelector(".icon-fallback")).not.toBeNull();
+    cleanup();
+  }
+
+  it("does not ask again for an icon that failed when the row comes back", async () => {
+    await failFirstIcon();
+    const { container } = mount({ items, storedAccount });
+    await flush();
+    expect(sources(container)).toEqual([OK]);
+  });
+
+  it("asks again once the failure is an hour old", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    await failFirstIcon();
+    vi.setSystemTime(Date.now() + 60 * 60 * 1000);
+    const { container } = mount({ items, storedAccount });
+    await flush();
+    expect(sources(container)).toEqual([GONE, OK]);
   });
 });
