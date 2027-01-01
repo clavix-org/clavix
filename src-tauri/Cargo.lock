@@ -776,7 +776,7 @@ dependencies = [
 
 [[package]]
 name = "clavix"
-version = "0.42.3"
+version = "0.42.4"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
