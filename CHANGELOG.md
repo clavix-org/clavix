@@ -5,6 +5,14 @@ All notable changes to Clavix are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.42.3](https://github.com/clavix-org/clavix/compare/v0.42.2...v0.42.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** take zbus 6.12.0 and 5.19.3 for RUSTSEC-2026-0752 ([#676](https://github.com/clavix-org/clavix/issues/676)) ([aa23aa6](https://github.com/clavix-org/clavix/commit/aa23aa63ca258662e49b459b07fb6df3372cd351))
+* **list:** stop asking again for site icons that failed to load ([#675](https://github.com/clavix-org/clavix/issues/675)) ([e0d916a](https://github.com/clavix-org/clavix/commit/e0d916a4ecd2034f2d2c9ff9a7a4209112a77b7d))
+
 ## [0.42.2](https://github.com/clavix-org/clavix/compare/v0.42.1...v0.42.2) (2026-12-31)
 
 Maintenance release, mostly for Linux, no change in behaviour. Two advisories on zbus and zvariant (RUSTSEC-2026-0740 and RUSTSEC-2026-0741) are denials of service on D-Bus: a crafted message can end a program's connection to the bus, make it panic or make it use a lot of memory. For Clavix the sender has to be a program already running in your own session, and the effect is a tray menu that stops answering, a second launch that no longer reaches the running window, or high memory use, until the app is restarted. The vault, its keys and the SSH agent do not go through D-Bus and were not exposed. Windows and macOS builds do not contain zbus. On every platform, this release also carries routine updates of the security key (ctap-hid-fido2) and KeePass (keepass) libraries and of the bundled fonts.
