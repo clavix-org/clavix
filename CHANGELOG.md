@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.42.4](https://github.com/clavix-org/clavix/compare/v0.42.3...v0.42.4) (2027-01-01)
 
+Scrolling quickly through a large vault no longer requests the icon of every site on the way. An icon is now requested once its row has stayed in view for a moment, and Clavix pauses after 20 failed icons in a minute, so that a reverse proxy counting errors is less likely to ban your address and block sync. During a pause, items show the generic icon, and the real ones appear within a minute.
+
 
 ### Bug Fixes
 
