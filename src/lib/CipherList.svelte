@@ -2,7 +2,7 @@
   import { tick } from "svelte";
   import * as m from "#lib/paraglide/messages.js";
   import Icon from "./Icon.svelte";
-  import { faviconMisses } from "./favicon-misses.svelte";
+  import SiteIcon from "./SiteIcon.svelte";
   import { focusOnMount } from "./focus";
   import { cipherTypeIconName, cipherTypeLabel, faviconUrl } from "./format";
   import type { DragController } from "./drag.svelte";
@@ -514,7 +514,6 @@
           style:transform="translateY({virtualWindow.offsetY}px)"
         >
           {#each virtualWindow.items as c, i (c.id)}
-            {@const fav = faviconUrl(c, storedAccount)}
             <li style:height="{ROW_HEIGHT}px">
               <button
                 type="button"
@@ -539,18 +538,7 @@
                 ondragend={onCipherDragEnd}
               >
                 <span class="cipher-icon" title={cipherTypeLabel(c.kind)}>
-                  {#if fav && !faviconMisses.has(fav)}
-                    <img
-                      src={fav}
-                      alt=""
-                      loading="lazy"
-                      onerror={() => faviconMisses.add(fav)}
-                    />
-                  {:else}
-                    <span class="icon-fallback">
-                      <Icon name={cipherTypeIconName(c.kind)} size={16} />
-                    </span>
-                  {/if}
+                  <SiteIcon url={faviconUrl(c, storedAccount)} kind={c.kind} />
                 </span>
                 <span class="col-name" title={c.name}>
                   {c.name}
